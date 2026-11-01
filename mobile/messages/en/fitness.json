@@ -1,0 +1,652 @@
+{
+  "addWorkout": {
+    "title": "Add Workout",
+    "subtitle": "Choose how you want to add your workout",
+    "loading": "Processing...",
+    "options": {
+      "gallery": {
+        "title": "Select from Gallery",
+        "description": "Choose a photo from your gallery"
+      },
+      "manual": {
+        "title": "Add Manually",
+        "description": "Enter workout details manually"
+      }
+    }
+  },
+  "addPlan": {
+    "title": "Generate Workout Plan",
+    "goalLabel": "Goal",
+    "goalPlaceholder": "Select your goal",
+    "environmentsLabel": "Environments",
+    "bodyPartsLabel": "Body parts to target",
+    "equipmentLabel": "Available equipment",
+    "advancedOptions": "Advanced Options",
+    "sessionsPerWeekLabel": "Sessions per week",
+    "sessionsPerWeekPlaceholder": "Select sessions per week",
+    "levelLabel": "Fitness level",
+    "levelPlaceholder": "Select your level",
+    "durationLabel": "Plan duration",
+    "durationPlaceholder": "Select duration",
+    "notesLabel": "Notes (optional)",
+    "notesPlaceholder": "Any specific requirements or preferences...",
+    "stepLoadingProfile": "Loading your profile",
+    "stepAnalyzing": "Analyzing requirements",
+    "stepGeneratingWorkouts": "Generating workouts",
+    "stepCreatingNutrition": "Creating nutrition plan",
+    "stepConstructing": "Constructing ideal plan for you",
+    "aiGenerating": "Generating your plan...",
+    "aiDescription": "AI is creating a personalized workout plan for you",
+    "reviewTitle": "Review Generated Plan",
+    "reviewPlaceholder": "Plan review will be implemented here",
+    "noPlan": "No plan generated",
+    "weeks": "weeks",
+    "sessionsPerWeek": "Sessions/week",
+    "totalWorkouts": "Total workouts",
+    "exercises": "Exercises",
+    "workoutTypes": "Workout Types",
+    "strength": "Strength",
+    "cardio": "Cardio",
+    "nutritionPlan": "Nutrition Plan",
+    "calories": "Calories/day",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fats": "Fats",
+    "meals": "Meals",
+    "weeklySchedule": "Weekly Schedule",
+    "min": "min",
+    "environments": {
+      "home": "Home",
+      "gym": "Gym",
+      "outdoor": "Outdoor"
+    },
+    "goalOptions": {
+      "CARDIO_EXERCISE_FOR_FAT_LOSS": "Cardio for fat loss",
+      "STRENGTH_TRAINING_FOR_MUSCLE_GAIN": "Strength for muscle gain",
+      "HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS": "HIIT for fat loss",
+      "FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS": "Functional training"
+    },
+    "levelOptions": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "sessionsPerWeekOption_one": "{count} session",
+    "sessionsPerWeekOption_other": "{count} sessions",
+    "durationOption_one": "{weeks} week",
+    "durationOption_other": "{weeks} weeks",
+    "equipment": {
+      "stepmill_machine": "Stepmill machine",
+      "elliptical_machine": "Elliptical machine",
+      "trap_bar": "Trap bar",
+      "tire": "Tire",
+      "stationary_bike": "Stationary bike",
+      "wheel_roller": "Wheel roller",
+      "smith_machine": "Smith machine",
+      "hammer": "Hammer",
+      "skierg_machine": "SkiErg machine",
+      "roller": "Roller",
+      "resistance_band": "Resistance band",
+      "bosu_ball": "Bosu ball",
+      "weighted": "Weighted equipment",
+      "olympic_barbell": "Olympic barbell",
+      "kettlebell": "Kettlebell",
+      "upper_body_ergometer": "Upper body ergometer",
+      "sled_machine": "Sled machine",
+      "ez_barbell": "EZ barbell",
+      "dumbbell": "Dumbbell",
+      "rope": "Rope",
+      "barbell": "Barbell",
+      "band": "Band",
+      "stability_ball": "Stability ball",
+      "medicine_ball": "Medicine ball",
+      "assisted": "Assisted machine",
+      "leverage_machine": "Leverage machine",
+      "cable": "Cable machine",
+      "body_weight": "Body weight"
+    }
+  },
+  "bodyPartsSelector": {
+    "defaultLabel": "Body Parts",
+    "front": "Front",
+    "back": "Back",
+    "instructions": "Tap on the body diagram or use the list below to select body parts",
+    "listTitle": "Body Parts List",
+    "selectPrompt": "Tap to select body parts",
+    "selectedCount": "{count} body part selected",
+    "selectedCount_one": "{count} body part selected",
+    "selectedCount_other": "{count} body parts selected"
+  },
+  "bodyParts": {
+    "arms": "Arms",
+    "chest": "Chest",
+    "neck": "Neck",
+    "shoulders": "Shoulders",
+    "waist": "Waist",
+    "upper_legs": "Upper legs",
+    "lower_legs": "Lower legs",
+    "back": "Back",
+    "full_body": "Full body",
+    "cardio": "Cardio"
+  },
+  "planGenerator": {
+    "title": "Generate plan",
+    "subtitle": "Personalized plan based on your profile and preferences",
+    "goal": "Goal",
+    "level": "Level",
+    "equipment": "Equipment",
+    "noEquipment": "None selected",
+    "editEquipment": "Edit equipment",
+    "days": "Preferred days",
+    "noDays": "None selected",
+    "editDays": "Edit days",
+    "constraints": "Constraints",
+    "constraintsPlaceholder": "e.g., knee pain, only 30 min on weekdays",
+    "startDate": "Start date",
+    "pickDate": "Pick a date",
+    "changeDate": "Change",
+    "period": "Period",
+    "periodAuto": "Auto",
+    "periodOption_one": "{count} week",
+    "periodOption_other": "{count} weeks",
+    "addEquipment": "Add equipment",
+    "apply": "Apply",
+    "cancel": "Cancel",
+    "generate": "Generate",
+    "searchEquipment": "Search equipment",
+    "searchDays": "Search days",
+    "generating": {
+      "title": "Generating Your Plan",
+      "subtitle": "AI is creating a personalized workout plan based on your preferences..."
+    },
+    "success": {
+      "title": "Plan Generated!",
+      "subtitle": "Your personalized workout plan is ready. View it now or start later.",
+      "viewPlan": "View Plan",
+      "startLater": "Start Later"
+    },
+    "error": {
+      "title": "Generation Failed",
+      "subtitle": "We couldn't generate your plan. Please try again.",
+      "tryAgain": "Try Again",
+      "retrying": "Retrying...",
+      "editSettings": "Edit Settings"
+    },
+    "toast": {
+      "planGenerated": "Plan generated successfully",
+      "planGenerationFailed": "Failed to generate plan",
+      "planGenerationError": "An error occurred while generating the plan"
+    },
+    "options": {
+      "goals": {
+        "generalFitness": "General fitness",
+        "fatLoss": "Fat loss",
+        "muscleGain": "Muscle gain",
+        "endurance": "Endurance"
+      },
+      "levels": {
+        "beginner": "Beginner",
+        "intermediate": "Intermediate",
+        "advanced": "Advanced"
+      },
+      "equipment": {
+        "bodyweight": "Bodyweight",
+        "dumbbells": "Dumbbells",
+        "kettlebell": "Kettlebell",
+        "barbell": "Barbell",
+        "resistance_bands": "Resistance bands",
+        "treadmill": "Treadmill",
+        "yoga_mat": "Yoga mat"
+      },
+      "days": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "workoutForm": {
+    "bravoMessage": "Bravo for completing your exercise!",
+    "saveStatsMessage": "Save your workout stats to track your progress and maintain your fitness journey",
+    "workoutType": "Workout Type",
+    "duration": "Duration (minutes)",
+    "distance": "Distance (km)",
+    "intensity": "Intensity",
+    "steps": "Steps",
+    "calories": "Calories",
+    "notes": "Notes",
+    "notesPlaceholder": "How did it go?",
+    "date": "Date",
+    "advancedMeasures": "Advanced Measures",
+    "heartRateAvg": "Average Heart Rate (bpm)",
+    "heartRateMax": "Max Heart Rate (bpm)",
+    "averageSpeed": "Average Speed (km/h)",
+    "save": "Save Workout",
+    "saving": "Saving..."
+  },
+  "tabs": {
+    "overview": "Overview",
+    "transactions": "Transactions",
+    "stats": "Stats",
+    "allBudgets": "All Budgets",
+    "dailyPlan": "Daily Plan",
+    "plans": "Plans",
+    "challenges": "Challenges"
+  },
+  "onboarding": {
+    "welcome": {
+      "title": "Welcome to Fitness Buddy",
+      "subtitle": "Let's get you started with your fitness journey",
+      "startButton": "Get Started"
+    },
+    "gender": {
+      "title": "What's your gender?"
+    },
+    "birthYear": {
+      "title": "What year were you born?",
+      "yearOfBirth": "Year of Birth",
+      "tapToChange": "Tap to change",
+      "helperText": "This helps us calculate your age and provide personalized recommendations",
+      "selectYear": "Select Year",
+      "cancel": "Cancel",
+      "apply": "Apply"
+    },
+    "height": {
+      "title": "What's your height?"
+    },
+    "weight": {
+      "title": "What's your current weight?"
+    },
+    "healthCondition": {
+      "title": "Do you have any health conditions?",
+      "placeholder": "e.g., back pain, knee issues, asthma... any health conditions the AI should take into account when creating your plan.",
+      "helperText": "This information helps us provide safer workout recommendations"
+    },
+    "goals": {
+      "title": "What are your fitness goals?"
+    },
+    "next": "Next",
+    "finish": "Finish"
+  },
+  "confirmation": {
+    "title": "Review Workout Data",
+    "subtitle": "We have automatically computed these approximate values for you:",
+    "computedCalories": "Calories",
+    "computedSteps": "Steps",
+    "computedDistance": "Distance",
+    "noComputedData": "No additional data was computed for this workout.",
+    "saveWithout": "Save Without",
+    "saveWith": "Save With Data"
+  },
+  "imageProcessing": {
+    "title": "AI Analysis in Progress",
+    "subtitle": "Extracting workout data from your image...",
+    "description": "Looking for duration, calories, heart rate, and more"
+  },
+  "extractedWorkout": {
+    "workout": "Workout",
+    "extracted": "Extracted",
+    "reviewTitle": "Review Extracted Data",
+    "noData": "No workout data found in the image.",
+    "enterManually": "Enter Manually Instead",
+    "duration": "Duration",
+    "distance": "Distance",
+    "calories": "Calories",
+    "steps": "Steps",
+    "edit": "Edit",
+    "save": "Save Workout",
+    "saving": "Saving..."
+  },
+  "plans": {
+    "workouts": "workouts",
+    "title": "Your Plans",
+    "subtitle": "{count} plans available",
+    "loading": "Loading your plans...",
+    "generatedOn": "Generated {date}",
+    "delete": {
+      "title": "Delete plan",
+      "message": "Are you sure you want to delete this plan?",
+      "success": "Plan deleted successfully"
+    },
+    "emptyState": {
+      "title": "No Plans Yet",
+      "description": "Create personalized workout plans tailored to your goals and preferences with AI assistance."
+    },
+    "generateButton": {
+      "title": "Generate Plan",
+      "subtitle": "with AI"
+    },
+    "progress": {
+      "complete": "{percentage}% Complete",
+      "workouts": "{completed}/{total} workouts",
+      "exercises": "Exercises",
+      "weeks": "Weeks",
+      "time": "Time"
+    },
+    "workoutTypes": {
+      "weightTraining": "Weight Training",
+      "cardioCare": "Cardio & Care",
+      "workoutCount": "{count} workouts"
+    },
+    "goals": {
+      "CARDIO_EXERCISE_FOR_FAT_LOSS": "Cardio for Fat Loss",
+      "STRENGTH_TRAINING_FOR_MUSCLE_GAIN": "Strength Training for Muscle Gain",
+      "HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS": "HIIT for Fat Loss",
+      "FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS": "Functional Training for Overall Fitness"
+    },
+    "levels": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    }
+  },
+  "planDetails": {
+    "calendar": {
+      "title": "Workout Calendar",
+      "completed": "Completed",
+      "partial": "Partial"
+    },
+    "stats": {
+      "overallProgress": "Overall Progress",
+      "workouts": "Workouts",
+      "exercises": "Exercises",
+      "time": "Time",
+      "complete": "Complete",
+      "workoutBreakdown": "Workout Breakdown"
+    }
+  },
+  "exerciseDetails": {
+    "overviewTab": "Overview",
+    "exercisesTab": "Exercises",
+    "week": "Week",
+    "day": "Day",
+    "workouts": "workouts",
+    "duration": "Duration",
+    "min": "min",
+    "target": "Target",
+    "notes": "Notes",
+    "completed": "Completed",
+    "pending": "Pending",
+    "reps": "reps",
+    "rest": "Rest",
+    "equipment": "Equipment",
+    "bodyParts": "Body Parts",
+    "instructions": "Instructions",
+    "tips": "Tips",
+    "setLabel": "Set {index}",
+    "kilometers": "{distance} km",
+    "seconds": "{seconds}s",
+    "markAsCompleted": "Mark as Completed",
+    "markAsIncomplete": "Mark as Incomplete",
+    "exerciseCompleted": "Exercise Completed!",
+    "exerciseCompletedMessage": "Great job! Keep up the good work."
+  },
+  "nutrition": {
+    "tab": "Nutrition",
+    "overview": "Overview",
+    "meals": "Meals",
+    "dailyCalories": "Daily Calories",
+    "target": "Target",
+    "macros": "Macronutrients",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "quickStats": "Quick Stats",
+    "planned": "Planned",
+    "total": "Total",
+    "notes": "Notes",
+    "dailyMeals": "Daily Meals",
+    "addMeal": "Add Meal",
+    "noPlan": "No Nutrition Plan",
+    "noPlanDescription": "This plan doesn't include a nutrition plan yet. Generate a new plan with AI to get personalized meal recommendations.",
+    "foods": "Foods",
+    "caloriesShort": "cal"
+  },
+  "workout": {
+    "exercisesProgress": "{completed} of {total} exercises",
+    "exercises": "Exercises:",
+    "moreExercises": "+{count} more",
+    "duration": "Duration",
+    "distance": "Distance",
+    "exercisesCount": "Exercises",
+    "sets": "Sets",
+    "reps": "Reps",
+    "cardio": "Cardio",
+    "strength": "Strength",
+    "durationMin": "{duration} min",
+    "exercisesMin": "{count} exercises"
+  },
+  "overview": {
+    "subtitle": "Your fitness journey at a glance",
+    "todayProgress": "Today's Progress",
+    "steps": "Steps",
+    "calories": "Calories",
+    "burned": "burned",
+    "duration": "Duration",
+    "distance": "Distance",
+    "thisWeek": "This Week",
+    "workouts": "Workouts",
+    "totalTime": "Total Time",
+    "deviceSync": {
+      "title": "Device Activity",
+      "source": "Data comes directly from your device sensors ({timezone})",
+      "lastSync": {
+        "label": "Last sync",
+        "never": "Never synced"
+      },
+      "status": {
+        "permission": "Allow health permissions to import your device activity.",
+        "ready": "Ready to add {steps} steps ({distance} km) captured since your last sync.",
+        "upToDate": "Everything is up to date. No new device activity yet."
+      },
+      "metrics": {
+        "current": "Device total today",
+        "pending": "Pending sync",
+        "synced": "Already logged: {steps} steps / {distance} km",
+        "distance": "{distance} km",
+        "steps": "steps"
+      },
+      "button": {
+        "sync": "Sync device workout",
+        "syncing": "Syncing...",
+        "upToDate": "Up to date"
+      },
+      "alerts": {
+        "success": "Device workout saved",
+        "error": "Sync failed"
+      },
+      "confirm": {
+        "title": "Sync device activity",
+        "message": "We will only add the new activity recorded since your last sync."
+      }
+    },
+    "activeChallenges": "Active Challenges",
+    "challengesCompleted": "{completed}/{total} completed",
+    "upcomingWorkouts": "Upcoming Workouts",
+    "emptyState": {
+      "title": "Start Your Fitness Journey",
+      "subtitle": "Create a plan or add a workout to see your progress here"
+    }
+  },
+  "suggestedMeals": {
+    "title": "Suggested Meals",
+    "dailyTarget": "{calories} cal daily target"
+  },
+  "challenge": {
+    "thisWeek": "This Week",
+    "thisMonth": "This Month",
+    "completed": "Completed!",
+    "almostThere": "Almost there!",
+    "goodProgress": "Good progress!",
+    "keepGoing": "Keep going!",
+    "left": "left",
+    "challengeLabel": "Challenge",
+    "titles": {
+      "steps": "Steps Challenge",
+      "caloriesBurned": "Calories Challenge",
+      "distanceKm": "Distance Challenge",
+      "durationMin": "Duration Challenge",
+      "walks": "Walks Challenge",
+      "runs": "Runs Challenge",
+      "activities": "Activities Challenge",
+      "workouts": "Workouts Challenge"
+    },
+    "loading": "Loading challenges...",
+    "empty": {
+      "title": "No Challenges Yet",
+      "description": "Create your first fitness challenge to start tracking your progress and staying motivated!",
+      "cta": "Create Challenge"
+    },
+    "listTitle": "My Challenges",
+    "actions": {
+      "add": "Add Challenge"
+    },
+    "types": {
+      "steps": "Steps",
+      "caloriesBurned": "Calories",
+      "distanceKm": "Distance",
+      "durationMin": "Duration",
+      "walks": "Walks",
+      "runs": "Runs",
+      "activities": "Activities",
+      "workouts": "Workouts"
+    },
+    "units": {
+      "steps": "steps",
+      "caloriesBurned": "kcal",
+      "distanceKm": "km",
+      "durationMin": "min",
+      "walks": "walks",
+      "runs": "runs",
+      "activities": "activities",
+      "workouts": "workouts"
+    },
+    "periods": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "status": {
+      "completed": "Completed",
+      "inactive": "Inactive",
+      "onTrack": "On Track",
+      "behind": "Behind"
+    },
+    "labels": {
+      "current": "Current",
+      "target": "Target",
+      "remaining": "Remaining",
+      "percentComplete": "{percent}% complete",
+      "expected": "Expected: {percent}%"
+    },
+    "form": {
+      "editTitle": "Edit Challenge",
+      "newTitle": "New Challenge",
+      "periodLabel": "Period",
+      "typeLabel": "Challenge Type",
+      "targetLabel": "Target Number",
+      "targetPlaceholder": "Enter target number",
+      "createButton": "Create",
+      "updateButton": "Update"
+    },
+    "delete": {
+      "title": "Delete Challenge",
+      "message": "Are you sure you want to delete this challenge?",
+      "success": "Challenge deleted successfully"
+    },
+    "notifications": {
+      "reminderTitle": "{typeLabel}: {current}/{target} - {message}",
+      "reminderBody": "Your {typeLabel} challenge {periodLabel}: {current}/{target}\n{remaining} left to reach your goal!",
+      "completed": "🎉 Amazing! You've completed your challenge! Keep up the great work!",
+      "almostThere": "🔥 You're almost there! Just a little more to reach your goal!",
+      "goodProgress": "💪 Great progress! You're halfway there. Keep pushing forward!",
+      "keepGoing": "🌟 You've got this! Every step counts. Keep going!"
+    }
+  },
+  "errors": {
+    "saveWorkout": "Failed to save workout",
+    "processImages": "Failed to process images",
+    "createChallenge": "Failed to create challenge. Please try again.",
+    "updateChallenge": "Failed to update challenge. Please try again.",
+    "deleteChallenge": "Failed to delete challenge. Please try again.",
+    "deletePlan": "Failed to delete plan. Please try again."
+  },
+  "common": {
+    "loading": "Loading...",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "errorTitle": "Error",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "back": "Back",
+    "edit": "Edit",
+    "apply": "Apply"
+  },
+  "stats": {
+    "title": "Statistics",
+    "description": "Track your fitness progress",
+    "overview": "Overview",
+    "duration": "Duration",
+    "calories": "Calories",
+    "distance": "Distance",
+    "workouts": "Workouts",
+    "steps": "Steps",
+    "avgHeartRate": "Avg Heart Rate",
+    "avgSpeed": "Avg Speed",
+    "avgPace": "Avg Pace",
+    "activities": "Activities",
+    "overviewSection": "Overview",
+    "metrics": {
+      "duration": "Duration",
+      "calories": "Calories",
+      "distance": "Distance",
+      "workouts": "Workouts",
+      "steps": "Steps",
+      "avgHeartRate": "Avg Heart Rate"
+    },
+    "units": {
+      "minutes": "min",
+      "calories": "kcal",
+      "kilometers": "km",
+      "kilometersPerHour": "km/h",
+      "minutesPerKilometer": "min/km",
+      "bpm": "bpm"
+    },
+    "activityTypes": {
+      "running": "Running",
+      "cycling": "Cycling",
+      "swimming": "Swimming",
+      "hiking": "Hiking",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "strength": "Strength",
+      "mobility": "Mobility",
+      "pilates": "Pilates",
+      "other": "Other"
+    },
+    "workoutItem": {
+      "defaultLabel": "Workout",
+      "duration": "{minutes} {unit}",
+      "calories": "{calories} {unit}",
+      "distance": "{distance} {unit}"
+    },
+    "period": {
+      "daily": "Daily",
+      "weekly": "Weekly",
+      "monthly": "Monthly"
+    },
+    "selectDate": "Select Date",
+    "workoutsList": {
+      "title": "Workouts",
+      "heading": "Workouts ({count})",
+      "emptyState": {
+        "title": "No Workouts",
+        "description": "No workouts recorded for this period"
+      }
+    }
+  }
+}

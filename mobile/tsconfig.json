@@ -1,0 +1,15 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@fitness-buddy/models": ["../models/src/index.ts"],
+      "lucide-react-native/dist/esm/icons/*": [
+        "./types/lucide-react-native-icon.d.ts"
+      ]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx", "**/*.d.ts", "nativewind-env.d.ts"]
+}

@@ -1,0 +1,1 @@
+export { FitnessBuddyPage } from "./home";

@@ -1,0 +1,37 @@
+{
+  "fitnessBuddy": {
+    "widget": {
+      "title": "Fitness Buddy",
+      "loading": "Chargement des données fitness...",
+      "open": "ouvrir",
+      "noProfile": "Complétez votre profil pour commencer le suivi",
+      "setupProfile": "Configurer le profil",
+      "todayStats": "Progrès d'aujourd'hui",
+      "workouts": "Entraînements",
+      "calories": "Calories",
+      "minutes": "Minutes",
+      "distance": "Distance",
+      "steps": "Pas",
+      "km": "km",
+      "activeGoals": "Objectifs actifs",
+      "noChallenges": "Aucun objectif actif. Créez-en un pour suivre vos progrès !",
+      "progress": "{{current}} / {{target}}",
+      "completed": "Terminé",
+      "challengeType": {
+        "steps": "Pas",
+        "caloriesBurned": "Calories brûlées",
+        "distanceKm": "Distance (km)",
+        "durationMin": "Durée (min)",
+        "workouts": "Entraînements",
+        "walks": "Marches",
+        "runs": "Courses",
+        "activities": "Activités"
+      },
+      "period": {
+        "daily": "Quotidien",
+        "weekly": "Hebdomadaire",
+        "monthly": "Mensuel"
+      }
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "common": {
+    "continue": "Continuer",
+    "completingSignIn": "Connexion en cours...",
+    "loading": "Chargement...",
+    "error": "Erreur",
+    "success": "Succès",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "apply": "Appliquer",
+    "remove": "Supprimer",
+    "delete": "Supprimer",
+    "disable": "Désactiver",
+    "edit": "Modifier",
+    "search": "Rechercher",
+    "add": "Ajouter",
+    "addCustom": "Ajouter personnalisé",
+    "close": "Fermer",
+    "confirm": "Confirmer",
+    "copy": "Copier",
+    "copied": "Copié",
+    "view": "Voir",
+    "permission-required": "Permission Requise",
+    "seeAll": "Tout Voir",
+    "showLess": "Voir Moins",
+    "showMore": "Afficher plus",
+    "searchPlaceholder": "Rechercher actions, agents, historique...",
+    "noResults": "Aucun résultat trouvé",
+    "adjustSearch": "Essayez d'ajuster vos termes de recherche",
+    "justNow": "À l'instant",
+    "hoursAgo": "il y a {count} heures",
+    "yesterday": "Hier",
+    "daysAgo": "il y a {count} jours"
+  },
+  "auth": {
+    "loading": "Chargement...",
+    "continueAsGuest": "Continuer en tant qu'invité",
+    "guestDisclaimer": {
+      "title": "Fonctionnalités Limitées en Mode Invité",
+      "description": "En tant qu'utilisateur invité, vous aurez un accès limité aux fonctionnalités. Pour une expérience complète, nous recommandons fortement de créer un compte pour accéder à tous les modèles IA, sauvegarder vos conversations et connecter vos outils.",
+      "continueAsGuest": "Continuer en Invité",
+      "createAccount": "Créer un Compte"
+    }
+  },
+  "PWAInstall": {
+    "install": "Installer",
+    "downloadMobileVersion": "Télécharger la Version Mobile",
+    "downloadNow": "Télécharger Maintenant",
+    "enabling": "Activation...",
+    "appInstalled": "App Installée",
+    "addToHomeScreen": "Ajouter à l'Écran d'Accueil",
+    "iosInstructions": "Appuyez sur le <strong>bouton de partage</strong> et sélectionnez <strong>\"Ajouter à l'écran d'accueil\"</strong>",
+    "howToInstall": "Comment Installer ?",
+    "howToInstallMobile": "Comment installer version mobile ?"
+  },
+  "PWAGuide": {
+    "title": "Installer l'App Mobile",
+    "subtitle": "Suivez ces étapes simples pour installer Yuniqa sur votre appareil",
+    "detectedIOS": "Détecté : Appareil iOS",
+    "detectedAndroid": "Détecté : Appareil Android",
+    "chromeTitle": "Pour Chrome et Android",
+    "safariTitle": "Pour iOS Safari",
+    "gotIt": "Compris !",
+    "chrome": {
+      "step1": {
+        "title": "Ouvrir dans Chrome",
+        "description": "Assurez-vous d'utiliser le navigateur Chrome sur votre appareil Android ou ordinateur"
+      },
+      "step2": {
+        "title": "Chercher le Bouton Installer",
+        "description": "Chrome affichera un bouton d'installation dans la barre d'adresse quand l'app sera prête"
+      },
+      "step3": {
+        "title": "Alternative : Menu Chrome",
+        "description": "Si vous ne voyez pas le bouton, appuyez sur les trois points et cherchez 'Ajouter à l'écran d'accueil'"
+      },
+      "installButton": "Installer",
+      "clickHere": "Cliquez sur ce bouton pour installer",
+      "addToHomeScreen": "Ajouter à l'écran d'accueil"
+    },
+    "safari": {
+      "step1": {
+        "title": "Ouvrir Yuniqa.ai dans Safari",
+        "description": "Assurez-vous d'utiliser Safari sur votre iPhone ou iPad (pas Chrome ou autres navigateurs)"
+      },
+      "step2": {
+        "title": "Appuyer sur Partager",
+        "description": "Cherchez le bouton de partage en bas de Safari (carré avec flèche vers le haut)"
+      },
+      "step3": {
+        "title": "Sélectionner 'Ajouter à l'écran d'accueil'",
+        "description": "Faites défiler vers le bas dans le menu de partage et appuyez sur 'Ajouter à l'écran d'accueil'"
+      },
+      "step4": {
+        "title": "Confirmer l'Installation",
+        "description": "Appuyez sur 'Ajouter' en haut à droite pour ajouter l'app à votre écran d'accueil"
+      },
+      "shareButton": "Partager",
+      "shareMenu": "Menu Partage iOS",
+      "addToHomeScreen": "Ajouter à l'écran d'accueil"
+    },
+    "tips": {
+      "title": "💡 Conseils Utiles",
+      "tip1": "L'app fonctionnera hors ligne une fois installée",
+      "tip2": "Vous pouvez la désinstaller comme toute autre app",
+      "tip3": "Elle prend beaucoup moins d'espace qu'une app normale"
+    }
+  }
+}

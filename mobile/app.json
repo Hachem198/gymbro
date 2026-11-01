@@ -1,0 +1,18 @@
+{
+  "expo": {
+    "name": "Fitness Buddy",
+    "slug": "fitness-buddy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fitnessbuddy.app"
+    },
+    "android": {
+      "package": "com.fitnessbuddy.app"
+    },
+    "plugins": ["expo-localization"]
+  }
+}

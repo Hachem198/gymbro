@@ -1,0 +1,13 @@
+packages:
+  - mobile
+  - backend
+  - models
+
+allowBuilds:
+  esbuild: true
+  prisma: true
+  '@prisma/client': true
+  '@prisma/engines': true
+
+patchedDependencies:
+  '@expo/cli@0.24.22': patches/@expo__cli@0.24.22.patch

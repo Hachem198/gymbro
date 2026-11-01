@@ -1,0 +1,108 @@
+{
+  "common": {
+    "continue": "Continue",
+    "completingSignIn": "Completing sign-in...",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "save": "Save",
+    "apply": "Apply",
+    "remove": "Remove",
+    "delete": "Delete",
+    "disable": "Disable",
+    "edit": "Edit",
+    "search": "Search",
+    "add": "Add",
+    "addCustom": "Add custom",
+    "close": "Close",
+    "confirm": "Confirm",
+    "copy": "Copy",
+    "copied": "Copied",
+    "view": "View",
+    "permission-required": "Permission Required",
+    "seeAll": "See All",
+    "showLess": "Show Less",
+    "searchPlaceholder": "Search actions, agents, history...",
+    "noResults": "No results found",
+    "adjustSearch": "Try adjusting your search terms",
+    "justNow": "Just now",
+    "hoursAgo": "{count} hours ago",
+    "yesterday": "Yesterday",
+    "daysAgo": "{count} days ago"
+  },
+  "auth": {
+    "loading": "Loading...",
+    "continueAsGuest": "Continue as Guest",
+    "guestDisclaimer": {
+      "title": "Limited Features in Guest Mode",
+      "description": "As a guest user, you'll have limited access to features and functionality. For the full experience, we highly recommend creating an account to access all AI models, save conversations, and connect your tools.",
+      "continueAsGuest": "Continue as Guest",
+      "createAccount": "Create Account Instead"
+    }
+  },
+  "PWAInstall": {
+    "install": "Install",
+    "downloadMobileVersion": "Download Mobile Version",
+    "downloadNow": "Download Now",
+    "enabling": "Enabling...",
+    "appInstalled": "App Installed",
+    "addToHomeScreen": "Add to Home Screen",
+    "iosInstructions": "Tap the <strong>share button</strong> and select <strong>\"Add to Home Screen\"</strong>",
+    "howToInstall": "How to Install?",
+    "howToInstallMobile": "How to Install Mobile Version?"
+  },
+  "PWAGuide": {
+    "title": "Install Mobile App",
+    "subtitle": "Follow these simple steps to install Yuniqa on your device",
+    "detectedIOS": "Detected: iOS Device",
+    "detectedAndroid": "Detected: Android Device",
+    "chromeTitle": "For Chrome & Android",
+    "safariTitle": "For iOS Safari",
+    "gotIt": "Got it!",
+    "chrome": {
+      "step1": {
+        "title": "Open in Chrome Browser",
+        "description": "Make sure you're using Chrome browser on your Android device or desktop"
+      },
+      "step2": {
+        "title": "Look for Install Button",
+        "description": "Chrome will show an install button in the address bar when the app is ready to install"
+      },
+      "step3": {
+        "title": "Alternative: Use Chrome Menu",
+        "description": "If you don't see the install button, tap the three dots menu and look for 'Add to Home screen'"
+      },
+      "installButton": "Install",
+      "clickHere": "Click this button to install",
+      "addToHomeScreen": "Add to Home screen"
+    },
+    "safari": {
+      "step1": {
+        "title": "Open in Safari Browser",
+        "description": "Make sure you're using Safari browser on your iPhone or iPad (not Chrome or other browsers)"
+      },
+      "step2": {
+        "title": "Tap the Share Button",
+        "description": "Look for the share button at the bottom of Safari (square with arrow pointing up)"
+      },
+      "step3": {
+        "title": "Select 'Add to Home Screen'",
+        "description": "Scroll down in the share menu and tap 'Add to Home Screen'"
+      },
+      "step4": {
+        "title": "Confirm Installation",
+        "description": "Tap 'Add' in the top right corner to add the app to your home screen"
+      },
+      "shareButton": "Share",
+      "shareMenu": "iOS Share Menu",
+      "addToHomeScreen": "Add to Home Screen"
+    },
+    "tips": {
+      "title": "💡 Helpful Tips",
+      "tip1": "The app will work offline once installed",
+      "tip2": "You can uninstall it like any other app",
+      "tip3": "It takes up much less space than a regular app"
+    }
+  }
+}
