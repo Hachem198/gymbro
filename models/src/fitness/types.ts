@@ -66,7 +66,7 @@ export type CardioAgentResult = {
   workouts: Workout[];
 };
 
-export interface FitnessBuddyPlan
+export interface GymbroPlan
   extends Omit<PlanGeneratorAgentResult, "weeklySchedules"> {
   _id: string;
   userId: string;
@@ -119,7 +119,7 @@ export type FitnessWeekSchedule = {
   workouts: FitnessWorkout[];
 };
 
-export interface FitnessBuddyScheduleWorkout {
+export interface GymbroScheduleWorkout {
   _id: string;
   userId: string;
   planId: string;

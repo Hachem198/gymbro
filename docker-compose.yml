@@ -4,11 +4,11 @@ services:
     environment:
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: fitness_buddy
+      POSTGRES_DB: gymbro
     ports:
       - "5432:5432"
     volumes:
-      - fitness_buddy_pg:/var/lib/postgresql/data
+      - gymbro_pg:/var/lib/postgresql/data
 
 volumes:
-  fitness_buddy_pg:
+  gymbro_pg:

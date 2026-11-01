@@ -1,7 +1,7 @@
 {
-  "fitnessBuddy": {
+  "gymbro": {
     "widget": {
-      "title": "Fitness Buddy",
+      "title": "Gymbro",
       "loading": "Loading fitness data...",
       "open": "open",
       "noProfile": "Complete your profile to start tracking",

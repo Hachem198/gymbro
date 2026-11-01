@@ -5,7 +5,7 @@
     "baseUrl": ".",
     "paths": {
       "@/*": ["./*"],
-      "@fitness-buddy/models": ["../models/src/index.ts"],
+      "@gymbro/models": ["../models/src/index.ts"],
       "lucide-react-native/dist/esm/icons/*": [
         "./types/lucide-react-native-icon.d.ts"
       ]

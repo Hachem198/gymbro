@@ -19,7 +19,7 @@ const colors = {
   error: fitnessPalette.destructive,
   warning: fitnessPalette.chart4,
   foreground: fitnessPalette.foreground,
-  fitnessBuddy: fitnessPalette,
+  gymbro: fitnessPalette,
   budgetBuddy: fitnessPalette,
 };
 

@@ -21,13 +21,13 @@ export const StatsCard: React.FC<StatsCardProps> = ({
   subtitle,
 }) => {
   const colors = useThemeColors();
-  const displayIconColor = iconColor || colors.fitnessBuddy.primary;
+  const displayIconColor = iconColor || colors.gymbro.primary;
 
   return (
     <View
       className="flex-1 rounded-2xl p-4"
       style={{
-        backgroundColor: colors.fitnessBuddy.card,
+        backgroundColor: colors.gymbro.card,
         minWidth: 150,
       }}
     >
@@ -40,7 +40,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
         </View>
         <Text
           className="text-xs font-medium"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {label}
         </Text>
@@ -49,14 +49,14 @@ export const StatsCard: React.FC<StatsCardProps> = ({
       <View className="flex-row items-baseline">
         <Text
           className="text-2xl font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {value}
         </Text>
         {unit && (
           <Text
             className="ml-1 text-sm font-medium"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
             {unit}
           </Text>
@@ -66,7 +66,7 @@ export const StatsCard: React.FC<StatsCardProps> = ({
       {subtitle && (
         <Text
           className="mt-1 text-xs"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {subtitle}
         </Text>

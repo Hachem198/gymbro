@@ -72,9 +72,9 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
   const menuOptions: MenuOption[] = [
     {
       icon: "create-outline",
-      title: t("fitnessBuddy.addWorkout.options.manual.title", "Add Manually"),
+      title: t("gymbro.addWorkout.options.manual.title", "Add Manually"),
       description: t(
-        "fitnessBuddy.addWorkout.options.manual.description",
+        "gymbro.addWorkout.options.manual.description",
         "Enter workout details manually",
       ),
       onPress: handleManualPress,
@@ -118,16 +118,16 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
       <View className="mb-6">
         <Text
           className="mb-2 text-xl font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
-          {t("fitnessBuddy.addWorkout.title", "Add Workout")}
+          {t("gymbro.addWorkout.title", "Add Workout")}
         </Text>
         <Text
           className="text-base"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {t(
-            "fitnessBuddy.addWorkout.subtitle",
+            "gymbro.addWorkout.subtitle",
             "Choose how you want to add your workout",
           )}
         </Text>
@@ -149,7 +149,7 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
     <View className="flex-1">
       <View
         className="border-b px-6 pb-2 pt-4"
-        style={{ borderBottomColor: colors.fitnessBuddy.border }}
+        style={{ borderBottomColor: colors.gymbro.border }}
       >
         <View className="flex-row items-center gap-8">
           <TouchableOpacity
@@ -163,20 +163,20 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
             <Icon
               name="chevron-back"
               size={24}
-              color={colors.fitnessBuddy.foreground}
+              color={colors.gymbro.foreground}
             />
             <Text
               className="ml-1 text-base font-medium"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {t("common.back", "Back")}
             </Text>
           </TouchableOpacity>
           <Text
             className="text-lg font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addWorkout.title", "Add Workout")}
+            {t("gymbro.addWorkout.title", "Add Workout")}
           </Text>
         </View>
       </View>

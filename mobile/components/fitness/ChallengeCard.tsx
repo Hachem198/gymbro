@@ -186,47 +186,47 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
   const unitKey = getUnitKey(challenge.type);
 
   const challengeTypeLabel = t(
-    `fitnessBuddy.challenge.types.${typeKey}`,
+    `gymbro.challenge.types.${typeKey}`,
     humanizeKey(typeKey),
   );
   const periodLabel = t(
-    `fitnessBuddy.challenge.periods.${periodKey}`,
+    `gymbro.challenge.periods.${periodKey}`,
     humanizeKey(periodKey),
   );
   const unitFallback = unitKey ? unitFallbacks[unitKey] ?? humanizeKey(unitKey) : "";
   const unitLabel = unitKey
-    ? t(`fitnessBuddy.challenge.units.${unitKey}`, unitFallback)
+    ? t(`gymbro.challenge.units.${unitKey}`, unitFallback)
     : "";
 
   const currentLabel = t(
-    "fitnessBuddy.challenge.labels.current",
+    "gymbro.challenge.labels.current",
     "Current",
   );
   const targetLabel = t(
-    "fitnessBuddy.challenge.labels.target",
+    "gymbro.challenge.labels.target",
     "Target",
   );
   const remainingLabel = t(
-    "fitnessBuddy.challenge.labels.remaining",
+    "gymbro.challenge.labels.remaining",
     "Remaining",
   );
   const percentCompleteLabel = t(
-    "fitnessBuddy.challenge.labels.percentComplete",
+    "gymbro.challenge.labels.percentComplete",
     "{{percent}}% complete",
     { percent: percent.toFixed(1) },
   );
   const expectedLabel = t(
-    "fitnessBuddy.challenge.labels.expected",
+    "gymbro.challenge.labels.expected",
     "Expected: {{percent}}%",
     { percent: expectedPct.toFixed(0) },
   );
-  const editLabel = t("fitnessBuddy.common.edit", "Edit");
-  const deleteLabel = t("fitnessBuddy.common.delete", "Delete");
+  const editLabel = t("gymbro.common.edit", "Edit");
+  const deleteLabel = t("gymbro.common.delete", "Delete");
 
   const status = useMemo(() => {
     if (challenge.isCompleted || current >= target) {
       return {
-        label: t("fitnessBuddy.challenge.status.completed", "Completed"),
+        label: t("gymbro.challenge.status.completed", "Completed"),
         toneBg: "#10B98120",
         toneFg: "#10B981",
         icon: CheckCircle,
@@ -234,24 +234,24 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     }
     if (!challenge.active) {
       return {
-        label: t("fitnessBuddy.challenge.status.inactive", "Inactive"),
-        toneBg: colors.fitnessBuddy.muted + "30",
-        toneFg: colors.fitnessBuddy.mutedForeground,
+        label: t("gymbro.challenge.status.inactive", "Inactive"),
+        toneBg: colors.gymbro.muted + "30",
+        toneFg: colors.gymbro.mutedForeground,
         icon: Clock,
       } as const;
     }
     if (percent + 5 >= expectedPct) {
       return {
-        label: t("fitnessBuddy.challenge.status.onTrack", "On Track"),
+        label: t("gymbro.challenge.status.onTrack", "On Track"),
         toneBg: challengeColor + "1A",
         toneFg: challengeColor,
         icon: Clock,
       } as const;
     }
     return {
-      label: t("fitnessBuddy.challenge.status.behind", "Behind"),
-      toneBg: colors.fitnessBuddy.destructive + "1A",
-      toneFg: colors.fitnessBuddy.destructive,
+      label: t("gymbro.challenge.status.behind", "Behind"),
+      toneBg: colors.gymbro.destructive + "1A",
+      toneFg: colors.gymbro.destructive,
       icon: AlertTriangle,
     } as const;
   }, [
@@ -261,9 +261,9 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
     target,
     percent,
     expectedPct,
-    colors.fitnessBuddy.muted,
-    colors.fitnessBuddy.mutedForeground,
-    colors.fitnessBuddy.destructive,
+    colors.gymbro.muted,
+    colors.gymbro.mutedForeground,
+    colors.gymbro.destructive,
     challengeColor,
     t,
   ]);
@@ -287,15 +287,15 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
           <View>
             <Text
               className="text-lg font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {challengeTypeLabel}
             </Text>
             <View className="flex-row items-center gap-2">
-              <Calendar size={14} color={colors.fitnessBuddy.mutedForeground} />
+              <Calendar size={14} color={colors.gymbro.mutedForeground} />
               <Text
                 className="text-sm"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
                 {periodLabel}
               </Text>
@@ -305,16 +305,16 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
         <View className="flex-row gap-2">
           <TouchableOpacity
             className="rounded-xl px-3 py-2"
-            style={{ backgroundColor: colors.fitnessBuddy.muted + "30" }}
+            style={{ backgroundColor: colors.gymbro.muted + "30" }}
             onPress={() => onEdit(challenge)}
             accessibilityRole="button"
             accessibilityLabel={editLabel}
           >
             <View className="flex-row items-center gap-1">
-              <Edit3 size={16} color={colors.fitnessBuddy.mutedForeground} />
+              <Edit3 size={16} color={colors.gymbro.mutedForeground} />
               <Text
                 className="text-xs"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
                 {editLabel}
               </Text>
@@ -322,16 +322,16 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
           </TouchableOpacity>
           <TouchableOpacity
             className="rounded-xl px-3 py-2"
-            style={{ backgroundColor: colors.fitnessBuddy.destructive + "1A" }}
+            style={{ backgroundColor: colors.gymbro.destructive + "1A" }}
             onPress={() => onDelete(challenge._id)}
             accessibilityRole="button"
             accessibilityLabel={deleteLabel}
           >
             <View className="flex-row items-center gap-1">
-              <Trash2 size={16} color={colors.fitnessBuddy.destructive} />
+              <Trash2 size={16} color={colors.gymbro.destructive} />
               <Text
                 className="text-xs"
-                style={{ color: colors.fitnessBuddy.destructive }}
+                style={{ color: colors.gymbro.destructive }}
               >
                 {deleteLabel}
               </Text>
@@ -352,7 +352,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
             </Text>
             <Text
               className="text-xs"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {currentLabel}
               {unitLabel ? ` • ${unitLabel}` : ""}
@@ -362,7 +362,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
           <View className="items-center">
             <Text
               className="text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               →
             </Text>
@@ -371,13 +371,13 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
           <View className="flex-1 items-end pl-2">
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {target.toLocaleString()}
             </Text>
             <Text
               className="text-xs"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {targetLabel}
               {unitLabel ? ` • ${unitLabel}` : ""}
@@ -388,7 +388,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
         <View className="mb-2">
           <View
             className="h-2 rounded-full"
-            style={{ backgroundColor: colors.fitnessBuddy.background }}
+            style={{ backgroundColor: colors.gymbro.background }}
           >
             <View
               className="h-2 rounded-full"
@@ -405,7 +405,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
             />
             <Text
               className="text-sm font-medium"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {percentCompleteLabel}
             </Text>
@@ -413,12 +413,12 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
           <View className="flex-row items-center gap-2">
             <Text
               className="text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {`${remainingLabel}: `}
               <Text
                 className="font-semibold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {remaining.toLocaleString()}
               </Text>
@@ -450,7 +450,7 @@ export const ChallengeCard: React.FC<ChallengeCardProps> = ({
         </View>
         <Text
           className="text-xs"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {expectedLabel}
         </Text>

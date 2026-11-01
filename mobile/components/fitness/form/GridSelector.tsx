@@ -46,7 +46,7 @@ export const GridSelector: React.FC<GridSelectorProps> = ({
       {label && (
         <Text
           className="mb-4 text-base font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {label}
         </Text>
@@ -60,12 +60,12 @@ export const GridSelector: React.FC<GridSelectorProps> = ({
             style={{
               backgroundColor:
                 selectedValue === option.id
-                  ? colors.fitnessBuddy.primary + "20"
-                  : colors.fitnessBuddy.card,
+                  ? colors.gymbro.primary + "20"
+                  : colors.gymbro.card,
               outlineWidth: selectedValue === option.id ? 1 : 0,
               outlineColor:
                 selectedValue === option.id
-                  ? colors.fitnessBuddy.primary
+                  ? colors.gymbro.primary
                   : "transparent",
               opacity: disabled ? 0.6 : 1,
             }}
@@ -78,8 +78,8 @@ export const GridSelector: React.FC<GridSelectorProps> = ({
                 size={20}
                 color={
                   selectedValue === option.id
-                    ? colors.fitnessBuddy.primary
-                    : colors.fitnessBuddy.mutedForeground
+                    ? colors.gymbro.primary
+                    : colors.gymbro.mutedForeground
                 }
               />
               <Text
@@ -87,8 +87,8 @@ export const GridSelector: React.FC<GridSelectorProps> = ({
                 style={{
                   color:
                     selectedValue === option.id
-                      ? colors.fitnessBuddy.primary
-                      : colors.fitnessBuddy.foreground,
+                      ? colors.gymbro.primary
+                      : colors.gymbro.foreground,
                 }}
               >
                 {option.label}

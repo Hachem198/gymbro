@@ -39,42 +39,42 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
     () => [
       {
         id: "steps",
-        label: t("fitnessBuddy.challenge.types.steps", "Steps"),
+        label: t("gymbro.challenge.types.steps", "Steps"),
         icon: "footsteps-outline",
       },
       {
         id: "caloriesBurned",
-        label: t("fitnessBuddy.challenge.types.caloriesBurned", "Calories"),
+        label: t("gymbro.challenge.types.caloriesBurned", "Calories"),
         icon: "flame-outline",
       },
       {
         id: "distanceKm",
-        label: t("fitnessBuddy.challenge.types.distanceKm", "Distance"),
+        label: t("gymbro.challenge.types.distanceKm", "Distance"),
         icon: "map-outline",
       },
       {
         id: "durationMin",
-        label: t("fitnessBuddy.challenge.types.durationMin", "Duration"),
+        label: t("gymbro.challenge.types.durationMin", "Duration"),
         icon: "time-outline",
       },
       {
         id: "walks",
-        label: t("fitnessBuddy.challenge.types.walks", "Walks"),
+        label: t("gymbro.challenge.types.walks", "Walks"),
         icon: "walk-outline",
       },
       {
         id: "runs",
-        label: t("fitnessBuddy.challenge.types.runs", "Runs"),
+        label: t("gymbro.challenge.types.runs", "Runs"),
         icon: "fitness-outline",
       },
       {
         id: "activities",
-        label: t("fitnessBuddy.challenge.types.activities", "Activities"),
+        label: t("gymbro.challenge.types.activities", "Activities"),
         icon: "list-outline",
       },
       {
         id: "workouts",
-        label: t("fitnessBuddy.challenge.types.workouts", "Workouts"),
+        label: t("gymbro.challenge.types.workouts", "Workouts"),
         icon: "barbell-outline",
       },
     ],
@@ -85,17 +85,17 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
     () => [
       {
         id: "daily",
-        label: t("fitnessBuddy.challenge.periods.daily", "Daily"),
+        label: t("gymbro.challenge.periods.daily", "Daily"),
         icon: "sunny-outline",
       },
       {
         id: "weekly",
-        label: t("fitnessBuddy.challenge.periods.weekly", "Weekly"),
+        label: t("gymbro.challenge.periods.weekly", "Weekly"),
         icon: "calendar-outline",
       },
       {
         id: "monthly",
-        label: t("fitnessBuddy.challenge.periods.monthly", "Monthly"),
+        label: t("gymbro.challenge.periods.monthly", "Monthly"),
         icon: "calendar-number-outline",
       },
     ],
@@ -140,7 +140,7 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
     <View className="flex-1">
       <View
         className="px-6 pb-2 pt-4"
-        style={{ borderBottomColor: colors.fitnessBuddy.border }}
+        style={{ borderBottomColor: colors.gymbro.border }}
       >
         <View className="flex-row items-center gap-8">
           <TouchableOpacity
@@ -149,26 +149,26 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
             activeOpacity={0.7}
             accessible
             accessibilityRole="button"
-            accessibilityLabel={t("fitnessBuddy.common.back", "Back")}
+            accessibilityLabel={t("gymbro.common.back", "Back")}
           >
             <Icon name="chevron-back"
               size={24}
-              color={colors.fitnessBuddy.foreground}
+              color={colors.gymbro.foreground}
             />
             <Text
               className="ml-1 text-base font-medium"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.common.back", "Back")}
+              {t("gymbro.common.back", "Back")}
             </Text>
           </TouchableOpacity>
           <Text
             className="text-lg font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {challenge
-              ? t("fitnessBuddy.challenge.form.editTitle", "Edit Challenge")
-              : t("fitnessBuddy.challenge.form.newTitle", "New Challenge")}
+              ? t("gymbro.challenge.form.editTitle", "Edit Challenge")
+              : t("gymbro.challenge.form.newTitle", "New Challenge")}
           </Text>
         </View>
       </View>
@@ -177,7 +177,7 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
         <View>
           {/* Period */}
           <GridSelector
-            label={t("fitnessBuddy.challenge.form.periodLabel", "Period")}
+            label={t("gymbro.challenge.form.periodLabel", "Period")}
             options={periodOptions}
             selectedValue={selectedPeriod}
             onValueChange={setSelectedPeriod}
@@ -186,7 +186,7 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
 
           {/* Challenge Type */}
           <GridSelector
-            label={t("fitnessBuddy.challenge.form.typeLabel", "Challenge Type")}
+            label={t("gymbro.challenge.form.typeLabel", "Challenge Type")}
             options={challengeTypeOptions}
             selectedValue={selectedType}
             onValueChange={setSelectedType}
@@ -196,13 +196,13 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
           {/* Target Number */}
           <IconInputField
             label={t(
-              "fitnessBuddy.challenge.form.targetLabel",
+              "gymbro.challenge.form.targetLabel",
               "Target Number",
             )}
             value={targetNumber}
             onChange={handleTargetChange}
             placeholder={t(
-              "fitnessBuddy.challenge.form.targetPlaceholder",
+              "gymbro.challenge.form.targetPlaceholder",
               "Enter target number",
             )}
             icon="bonfire-outline"
@@ -213,22 +213,22 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
           <View className="mb-8 flex-row gap-3">
             <TouchableOpacity
               className="flex-1 rounded-2xl p-4"
-              style={{ backgroundColor: colors.fitnessBuddy.muted + "40" }}
+              style={{ backgroundColor: colors.gymbro.muted + "40" }}
               onPress={onCancel}
             >
               <Text
                 className="text-center text-base font-medium"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.common.cancel", "Cancel")}
+                {t("gymbro.common.cancel", "Cancel")}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               className="flex-1 rounded-2xl p-4"
               style={{
                 backgroundColor: isFormValid
-                  ? colors.fitnessBuddy.primary
-                  : colors.fitnessBuddy.muted,
+                  ? colors.gymbro.primary
+                  : colors.gymbro.muted,
               }}
               onPress={handleSubmit}
               disabled={!isFormValid}
@@ -237,13 +237,13 @@ export const ChallengeForm: React.FC<ChallengeFormProps> = ({
                 className="text-center text-base font-medium"
                 style={{
                   color: isFormValid
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground,
                 }}
               >
                 {challenge
-                  ? t("fitnessBuddy.challenge.form.updateButton", "Update")
-                  : t("fitnessBuddy.challenge.form.createButton", "Create")}
+                  ? t("gymbro.challenge.form.updateButton", "Update")
+                  : t("gymbro.challenge.form.createButton", "Create")}
               </Text>
             </TouchableOpacity>
           </View>

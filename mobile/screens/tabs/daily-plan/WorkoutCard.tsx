@@ -8,13 +8,13 @@ import Circle from "lucide-react-native/dist/esm/icons/circle";
 import Dumbbell from "lucide-react-native/dist/esm/icons/dumbbell";
 import HeartPulse from "lucide-react-native/dist/esm/icons/heart-pulse";
 import type {
-  FitnessBuddyScheduleWorkout,
+  GymbroScheduleWorkout,
   FitnessPlanExercise,
 } from "@/lib/types/fitness";
 import { triggerHapticSoft } from "../../../utils/haptics";
 
 interface WorkoutCardProps {
-  workout: FitnessBuddyScheduleWorkout;
+  workout: GymbroScheduleWorkout;
   exercisesDetails: FitnessPlanExercise[];
   completed: number;
   total: number;
@@ -91,13 +91,13 @@ const WorkoutHeader: React.FC<{
       <View className="mb-2">
         <Text
           className="text-[11px] font-semibold uppercase tracking-wide"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {planLabel}
         </Text>
         <Text
           className="text-sm font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
           numberOfLines={1}
         >
           {planName}
@@ -106,10 +106,10 @@ const WorkoutHeader: React.FC<{
     ) : null}
 
     <View className="flex-row items-center gap-2">
-      <TypeIcon size={20} color={colors.fitnessBuddy.primary} />
+      <TypeIcon size={20} color={colors.gymbro.primary} />
       <Text
         className="flex-1 text-lg font-semibold capitalize"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
         numberOfLines={2}
       >
         {workoutName}
@@ -119,8 +119,8 @@ const WorkoutHeader: React.FC<{
     <View className="mt-3 flex-row flex-wrap items-center gap-2">
       <InfoBadge
         label={typeLabel}
-        backgroundColor={colors.fitnessBuddy.primary + "20"}
-        textColor={colors.fitnessBuddy.primary}
+        backgroundColor={colors.gymbro.primary + "20"}
+        textColor={colors.gymbro.primary}
       />
       {showWarning ? (
         <InfoBadge
@@ -142,19 +142,19 @@ const WorkoutProgress: React.FC<{
   <View className="mb-4">
     <View
       className="h-2 w-full overflow-hidden rounded-full"
-      style={{ backgroundColor: colors.fitnessBuddy.muted }}
+      style={{ backgroundColor: colors.gymbro.muted }}
     >
       <View
         className="h-2 rounded-full"
         style={{
           width: `${progressPct}%`,
-          backgroundColor: colors.fitnessBuddy.primary,
+          backgroundColor: colors.gymbro.primary,
         }}
       />
     </View>
     <Text
       className="mt-2 text-xs font-medium"
-      style={{ color: colors.fitnessBuddy.mutedForeground }}
+      style={{ color: colors.gymbro.mutedForeground }}
     >
       {progressLabel}
     </Text>
@@ -169,13 +169,13 @@ const WorkoutStat: React.FC<{
   <View className="min-w-[80px]">
     <Text
       className="text-[11px] font-semibold uppercase tracking-wide"
-      style={{ color: colors.fitnessBuddy.mutedForeground }}
+      style={{ color: colors.gymbro.mutedForeground }}
     >
       {label}
     </Text>
     <Text
       className="mt-1 text-base font-semibold"
-      style={{ color: colors.fitnessBuddy.foreground }}
+      style={{ color: colors.gymbro.foreground }}
     >
       {value}
     </Text>
@@ -214,9 +214,9 @@ const ExerciseStatusItem: React.FC<{
     },
     pending: {
       Icon: Circle,
-      background: colors.fitnessBuddy.muted,
-      iconColor: colors.fitnessBuddy.mutedForeground,
-      labelColor: colors.fitnessBuddy.mutedForeground,
+      background: colors.gymbro.muted,
+      iconColor: colors.gymbro.mutedForeground,
+      labelColor: colors.gymbro.mutedForeground,
     },
     overdue: {
       Icon: AlertTriangle,
@@ -242,7 +242,7 @@ const ExerciseStatusItem: React.FC<{
         <config.Icon size={16} color={config.iconColor} />
         <Text
           className="ml-2 text-sm font-medium capitalize"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
           numberOfLines={2}
         >
           {exercise.name}
@@ -276,7 +276,7 @@ const ExerciseStatusList: React.FC<{
   <View className="mb-4">
     <Text
       className="mb-3 text-xs font-semibold uppercase tracking-wide"
-      style={{ color: colors.fitnessBuddy.mutedForeground }}
+      style={{ color: colors.gymbro.mutedForeground }}
     >
       {title}
     </Text>
@@ -285,7 +285,7 @@ const ExerciseStatusList: React.FC<{
       <View className="rounded-xl bg-transparent px-3 py-2">
         <Text
           className="text-xs"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {emptyLabel}
         </Text>
@@ -321,13 +321,13 @@ const WorkoutNotes: React.FC<{
     <View className="mt-4 rounded-xl bg-transparent">
       <Text
         className="mb-1 text-xs font-semibold uppercase tracking-wide"
-        style={{ color: colors.fitnessBuddy.mutedForeground }}
+        style={{ color: colors.gymbro.mutedForeground }}
       >
         {label}
       </Text>
       <Text
         className="text-sm"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
         {notes}
       </Text>
@@ -397,32 +397,32 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
   const stats = [
     {
       key: "duration",
-      label: t("fitnessBuddy.workout.duration", "Duration"),
+      label: t("gymbro.workout.duration", "Duration"),
       value: formatMinutesToHM(workout.durationMin),
     },
     typeof workout.targetKm === "number"
       ? {
           key: "distance",
-          label: t("fitnessBuddy.workout.distance", "Distance"),
+          label: t("gymbro.workout.distance", "Distance"),
           value: `${workout.targetKm} km`,
         }
       : null,
     {
       key: "exercises",
-      label: t("fitnessBuddy.workout.exercisesCount", "Exercises"),
+      label: t("gymbro.workout.exercisesCount", "Exercises"),
       value: total.toString(),
     },
     totalSets > 0
       ? {
           key: "sets",
-          label: t("fitnessBuddy.workout.sets", "Sets"),
+          label: t("gymbro.workout.sets", "Sets"),
           value: totalSets.toString(),
         }
       : null,
     totalReps > 0
       ? {
           key: "reps",
-          label: t("fitnessBuddy.workout.reps", "Reps"),
+          label: t("gymbro.workout.reps", "Reps"),
           value: totalReps.toString(),
         }
       : null,
@@ -431,39 +431,39 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
       stat !== null,
   );
 
-  const progressLabel = t("fitnessBuddy.workout.exercisesProgress", {
+  const progressLabel = t("gymbro.workout.exercisesProgress", {
     completed,
     total,
     defaultValue: "{{completed}} of {{total}} exercises",
   });
 
-  const planLabel = t("fitnessBuddy.workout.planLabel", {
+  const planLabel = t("gymbro.workout.planLabel", {
     defaultValue: "Plan",
   });
 
-  const warningLabel = t("fitnessBuddy.workout.overdueWarning", {
+  const warningLabel = t("gymbro.workout.overdueWarning", {
     defaultValue: "Missed exercises",
   });
 
   const statusLabels: Record<ExerciseStatus, string> = {
-    completed: t("fitnessBuddy.workout.exerciseStatus.completed", {
+    completed: t("gymbro.workout.exerciseStatus.completed", {
       defaultValue: "Done",
     }),
-    pending: t("fitnessBuddy.workout.exerciseStatus.pending", {
+    pending: t("gymbro.workout.exerciseStatus.pending", {
       defaultValue: "Pending",
     }),
-    overdue: t("fitnessBuddy.workout.exerciseStatus.overdue", {
+    overdue: t("gymbro.workout.exerciseStatus.overdue", {
       defaultValue: "Missed",
     }),
   };
 
-  const exercisesTitle = t("fitnessBuddy.workout.exercises", "Exercises");
+  const exercisesTitle = t("gymbro.workout.exercises", "Exercises");
   const emptyExercisesLabel = t(
-    "fitnessBuddy.workout.noExercisesFound",
+    "gymbro.workout.noExercisesFound",
     "No exercises found for this workout",
   );
 
-  const notesLabel = t("fitnessBuddy.workout.notes", "Notes");
+  const notesLabel = t("gymbro.workout.notes", "Notes");
 
   const firstInteractiveExercise =
     pendingExercises[0]?.detail ?? exercisesWithStatus[0]?.detail;
@@ -480,10 +480,10 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
       <TouchableOpacity
         className="flex-1 rounded-3xl p-4"
         style={{
-          backgroundColor: colors.fitnessBuddy.card,
+          backgroundColor: colors.gymbro.card,
           borderColor: hasOverdueExercises
             ? colors.warning
-            : colors.fitnessBuddy.border,
+            : colors.gymbro.border,
           borderWidth: 0,
         }}
         onPress={handleCardPress}
@@ -496,8 +496,8 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
           TypeIcon={TypeIcon}
           typeLabel={
             workout.type === "cardio"
-              ? t("fitnessBuddy.workout.cardio", "Cardio")
-              : t("fitnessBuddy.workout.strength", "Strength")
+              ? t("gymbro.workout.cardio", "Cardio")
+              : t("gymbro.workout.strength", "Strength")
           }
           colors={colors}
           showWarning={hasOverdueExercises}

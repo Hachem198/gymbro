@@ -92,11 +92,11 @@ export const ExerciseDetailsBottomSheet = forwardRef<
         if (newCompletedState) {
           showSuccessToast(
             t(
-              "fitnessBuddy.exerciseDetails.exerciseCompleted",
+              "gymbro.exerciseDetails.exerciseCompleted",
               "Exercise Completed!",
             ),
             t(
-              "fitnessBuddy.exerciseDetails.exerciseCompletedMessage",
+              "gymbro.exerciseDetails.exerciseCompletedMessage",
               "Great job! Keep up the good work.",
             ),
           );
@@ -131,7 +131,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
           <View
             className="rounded-t-3xl"
             style={{
-              backgroundColor: colors.fitnessBuddy.background,
+              backgroundColor: colors.gymbro.background,
               height: SCREEN_HEIGHT * 0.9,
             }}
           >
@@ -140,7 +140,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
               <View
                 className="h-1 w-12 rounded-full"
                 style={{
-                  backgroundColor: colors.fitnessBuddy.foreground + "30",
+                  backgroundColor: colors.gymbro.foreground + "30",
                 }}
               />
             </View>
@@ -149,23 +149,23 @@ export const ExerciseDetailsBottomSheet = forwardRef<
             <View className="flex-row items-center justify-between px-5 pb-4">
               <Text
                 className="flex-1 pr-3 text-2xl font-bold capitalize"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {exercise.name}
               </Text>
               <TouchableOpacity
                 onPress={() => setVisible(false)}
                 className="h-10 w-10 items-center justify-center rounded-full"
-                style={{ backgroundColor: colors.fitnessBuddy.muted }}
+                style={{ backgroundColor: colors.gymbro.muted }}
               >
-                <X size={20} color={colors.fitnessBuddy.foreground} />
+                <X size={20} color={colors.gymbro.foreground} />
               </TouchableOpacity>
             </View>
 
             <ScrollView showsVerticalScrollIndicator={false}>
               <View
                 className="px-5 pb-8"
-                style={{ backgroundColor: colors.fitnessBuddy.background }}
+                style={{ backgroundColor: colors.gymbro.background }}
               >
                 {/* GIF Preview */}
                 <View className="mb-5">
@@ -179,17 +179,17 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                 {(exercise.sets || exercise.reps || exercise.restTime) && (
                   <View
                     className="mb-6 rounded-2xl p-4"
-                    style={{ backgroundColor: colors.fitnessBuddy.card }}
+                    style={{ backgroundColor: colors.gymbro.card }}
                   >
                     {/* Header row with total sets and optional rest */}
                     <View className="mb-3 flex-row items-center justify-between">
                       <View className="flex-row items-center gap-2">
-                        <Repeat size={16} color={colors.fitnessBuddy.primary} />
+                        <Repeat size={16} color={colors.gymbro.primary} />
                         <Text
                           className="text-sm font-semibold"
-                          style={{ color: colors.fitnessBuddy.foreground }}
+                          style={{ color: colors.gymbro.foreground }}
                         >
-                          {t("fitnessBuddy.workout.sets", "Sets")}
+                          {t("gymbro.workout.sets", "Sets")}
                         </Text>
                       </View>
                       <View className="flex-row items-center gap-2">
@@ -198,12 +198,12 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                             className="rounded-full px-2 py-1"
                             style={{
                               backgroundColor:
-                                colors.fitnessBuddy.primary + "20",
+                                colors.gymbro.primary + "20",
                             }}
                           >
                             <Text
                               className="text-xs font-medium"
-                              style={{ color: colors.fitnessBuddy.primary }}
+                              style={{ color: colors.gymbro.primary }}
                             >
                               {exercise.sets}
                             </Text>
@@ -213,22 +213,22 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                           <View
                             className="flex-row items-center gap-1 rounded-full px-2 py-1"
                             style={{
-                              backgroundColor: colors.fitnessBuddy.muted,
+                              backgroundColor: colors.gymbro.muted,
                             }}
                           >
                             <Timer
                               size={12}
-                              color={colors.fitnessBuddy.mutedForeground}
+                              color={colors.gymbro.mutedForeground}
                             />
                             <Text
                               className="text-xs"
                               style={{
-                                color: colors.fitnessBuddy.mutedForeground,
+                                color: colors.gymbro.mutedForeground,
                               }}
                             >
-                              {t("fitnessBuddy.exerciseDetails.rest")}{" "}
+                              {t("gymbro.exerciseDetails.rest")}{" "}
                               {t(
-                                "fitnessBuddy.exerciseDetails.seconds",
+                                "gymbro.exerciseDetails.seconds",
                                 "{{seconds}}s",
                                 { seconds: exercise.restTime },
                               )}
@@ -247,24 +247,24 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                             key={`${idx}-${repCount}`}
                             className="flex-row items-center gap-2 rounded-xl px-3 py-2"
                             style={{
-                              backgroundColor: colors.fitnessBuddy.background,
+                              backgroundColor: colors.gymbro.background,
                             }}
                           >
                             <Text
                               className="text-[11px] font-medium"
                               style={{
-                                color: colors.fitnessBuddy.mutedForeground,
+                                color: colors.gymbro.mutedForeground,
                               }}
                             >
                               {t(
-                                "fitnessBuddy.exerciseDetails.setLabel",
+                                "gymbro.exerciseDetails.setLabel",
                                 "Set {{index}}",
                                 { index: idx + 1 },
                               )}
                             </Text>
                             <Text
                               className="text-sm font-bold"
-                              style={{ color: colors.fitnessBuddy.foreground }}
+                              style={{ color: colors.gymbro.foreground }}
                             >
                               {repCount}x
                             </Text>
@@ -275,9 +275,9 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                       typeof exercise.sets === "number" && (
                         <Text
                           className="text-xs"
-                          style={{ color: colors.fitnessBuddy.mutedForeground }}
+                          style={{ color: colors.gymbro.mutedForeground }}
                         >
-                          {t("fitnessBuddy.workout.sets", "Sets")}:{" "}
+                          {t("gymbro.workout.sets", "Sets")}:{" "}
                           {exercise.sets}
                         </Text>
                       )
@@ -290,9 +290,9 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                   <View className="mb-5">
                     <ExerciseInfoRow
                       icon={TrendingUp}
-                      label={t("fitnessBuddy.exerciseDetails.target")}
+                      label={t("gymbro.exerciseDetails.target")}
                       value={t(
-                        "fitnessBuddy.exerciseDetails.kilometers",
+                        "gymbro.exerciseDetails.kilometers",
                         "{{distance}} km",
                         { distance: exercise.targetKm },
                       )}
@@ -305,7 +305,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                   <View className="mb-5">
                     <ExerciseInfoRow
                       icon={Package}
-                      label={t("fitnessBuddy.exerciseDetails.equipment")}
+                      label={t("gymbro.exerciseDetails.equipment")}
                       value={exercise.equipments}
                     />
                   </View>
@@ -318,7 +318,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                     <View className="mr-3 flex-1">
                       <ExerciseInfoRow
                         icon={Dumbbell}
-                        label={t("fitnessBuddy.exerciseDetails.bodyParts")}
+                        label={t("gymbro.exerciseDetails.bodyParts")}
                         value={exercise.bodyParts || []}
                       />
                     </View>
@@ -351,7 +351,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                   <View className="mb-5">
                     <ExerciseInstructions
                       instructions={exercise.tips}
-                      title={t("fitnessBuddy.exerciseDetails.tips")}
+                      title={t("gymbro.exerciseDetails.tips")}
                     />
                   </View>
                 )}
@@ -364,7 +364,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                       style={{
                         backgroundColor: optimisticCompleted
                           ? colors.success + "20"
-                          : colors.fitnessBuddy.primary,
+                          : colors.gymbro.primary,
                       }}
                       onPress={handleToggleCompletion}
                       activeOpacity={0.8}
@@ -374,7 +374,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                         color={
                           optimisticCompleted
                             ? colors.success
-                            : colors.fitnessBuddy.background
+                            : colors.gymbro.background
                         }
                       />
                       <Text
@@ -382,16 +382,16 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                         style={{
                           color: optimisticCompleted
                             ? colors.success
-                            : colors.fitnessBuddy.background,
+                            : colors.gymbro.background,
                         }}
                       >
                         {optimisticCompleted
                           ? t(
-                              "fitnessBuddy.exerciseDetails.markAsIncomplete",
+                              "gymbro.exerciseDetails.markAsIncomplete",
                               "Mark as Incomplete",
                             )
                           : t(
-                              "fitnessBuddy.exerciseDetails.markAsCompleted",
+                              "gymbro.exerciseDetails.markAsCompleted",
                               "Mark as Completed",
                             )}
                       </Text>

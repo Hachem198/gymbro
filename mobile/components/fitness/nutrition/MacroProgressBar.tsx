@@ -37,14 +37,14 @@ export const MacroProgressBar: React.FC<MacroProgressBarProps> = ({
           )}
           <Text
             className="text-sm font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {label}
           </Text>
         </View>
         <Text
           className="text-sm font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {current.toFixed(0)} / {target.toFixed(0)} {unit}
         </Text>
@@ -52,7 +52,7 @@ export const MacroProgressBar: React.FC<MacroProgressBarProps> = ({
 
       <View
         className="h-2 rounded-full"
-        style={{ backgroundColor: colors.fitnessBuddy.muted }}
+        style={{ backgroundColor: colors.gymbro.muted }}
       >
         <View
           className="h-2 rounded-full"
@@ -65,7 +65,7 @@ export const MacroProgressBar: React.FC<MacroProgressBarProps> = ({
 
       <Text
         className="mt-1 text-xs"
-        style={{ color: colors.fitnessBuddy.mutedForeground }}
+        style={{ color: colors.gymbro.mutedForeground }}
       >
         {percentage.toFixed(0)}% of daily target
       </Text>

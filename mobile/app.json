@@ -1,17 +1,17 @@
 {
   "expo": {
-    "name": "Fitness Buddy",
-    "slug": "fitness-buddy",
+    "name": "Gymbro",
+    "slug": "gymbro",
     "version": "1.0.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.fitnessbuddy.app"
+      "bundleIdentifier": "com.gymbro.app"
     },
     "android": {
-      "package": "com.fitnessbuddy.app"
+      "package": "com.gymbro.app"
     },
     "plugins": ["expo-localization"]
   }

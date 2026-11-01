@@ -7,8 +7,8 @@ import React, {
   useState,
 } from "react";
 import type {
-  FitnessBuddyPlan,
-  FitnessBuddyScheduleWorkout,
+  GymbroPlan,
+  GymbroScheduleWorkout,
   FitnessPlanExercise,
   FitnessStatsWithChallenges,
 } from "@/lib/types/fitness";
@@ -17,7 +17,7 @@ import {
   useFitnessStore,
 } from "../lib/fitness-store";
 
-const FitnessBuddyContext = createContext<FitnessBuddyContextValue | undefined>(
+const GymbroContext = createContext<GymbroContextValue | undefined>(
   undefined,
 );
 
@@ -28,14 +28,14 @@ interface SuggestedMeal {
   foods: Array<{ name: string; quantity: number; unit: string }>;
 }
 
-interface FitnessBuddyContextValue {
+interface GymbroContextValue {
   showOnboarding: boolean;
   setShowOnboarding: React.Dispatch<React.SetStateAction<boolean>>;
   isGeneratingPlan: boolean;
   setIsGeneratingPlan: React.Dispatch<React.SetStateAction<boolean>>;
   statsWithChallenges: FitnessStatsWithChallenges | undefined;
-  plans: FitnessBuddyPlan[] | undefined;
-  upcomingWorkouts: FitnessBuddyScheduleWorkout[] | undefined;
+  plans: GymbroPlan[] | undefined;
+  upcomingWorkouts: GymbroScheduleWorkout[] | undefined;
   suggestedMeals: SuggestedMeal[] | undefined;
   dailyCaloriesTarget: number | undefined;
   isLoading: boolean;
@@ -49,7 +49,7 @@ const mealTime = (name: string): string => {
   return "Snack";
 };
 
-export const FitnessBuddyProvider: React.FC<{ children: React.ReactNode }> = ({
+export const GymbroProvider: React.FC<{ children: React.ReactNode }> = ({
   children,
 }) => {
   const [showOnboarding, setShowOnboarding] = useState(true);
@@ -138,17 +138,17 @@ export const FitnessBuddyProvider: React.FC<{ children: React.ReactNode }> = ({
   );
 
   return (
-    <FitnessBuddyContext.Provider value={contextValue}>
+    <GymbroContext.Provider value={contextValue}>
       {children}
-    </FitnessBuddyContext.Provider>
+    </GymbroContext.Provider>
   );
 };
 
-export const useFitnessBuddyContext = (): FitnessBuddyContextValue => {
-  const context = useContext(FitnessBuddyContext);
+export const useGymbroContext = (): GymbroContextValue => {
+  const context = useContext(GymbroContext);
   if (context === undefined) {
     throw new Error(
-      "useFitnessBuddyContext must be used within a FitnessBuddyProvider",
+      "useGymbroContext must be used within a GymbroProvider",
     );
   }
   return context;

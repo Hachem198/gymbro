@@ -23,7 +23,7 @@ export const IntensitySelector: React.FC<IntensitySelectorProps> = ({
 
   return (
     <GridSelector
-      label={t("fitnessBuddy.workoutForm.intensity", "Intensity")}
+      label={t("gymbro.workoutForm.intensity", "Intensity")}
       options={intensityOptions}
       selectedValue={selectedIntensity}
       onValueChange={onIntensityChange}

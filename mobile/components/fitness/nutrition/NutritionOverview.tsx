@@ -34,7 +34,7 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
 
   const macroData = [
     {
-      label: t("fitnessBuddy.nutrition.protein"),
+      label: t("gymbro.nutrition.protein"),
       current: protein,
       target: nutritionPlan.proteinsPerDay,
       unit: "g",
@@ -42,7 +42,7 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
       icon: undefined, // We'll add protein icon later
     },
     {
-      label: t("fitnessBuddy.nutrition.carbs"),
+      label: t("gymbro.nutrition.carbs"),
       current: carbs,
       target: nutritionPlan.carbohydratesPerDay,
       unit: "g",
@@ -50,7 +50,7 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
       icon: undefined, // We'll add carbs icon later
     },
     {
-      label: t("fitnessBuddy.nutrition.fat"),
+      label: t("gymbro.nutrition.fat"),
       current: fat,
       target: nutritionPlan.fatsPerDay,
       unit: "g",
@@ -62,19 +62,19 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
   return (
     <ScrollView
       className="flex-1"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
       showsVerticalScrollIndicator={false}
     >
       <View className="px-6 py-4">
         {/* Daily Calories Card */}
         <View className="mb-6">
           <NutritionCard
-            title={t("fitnessBuddy.nutrition.dailyCalories")}
+            title={t("gymbro.nutrition.dailyCalories")}
             value={calories}
             unit="kcal"
             icon={Flame}
             color="#FF9500"
-            subtitle={t("fitnessBuddy.nutrition.target")}
+            subtitle={t("gymbro.nutrition.target")}
           />
         </View>
 
@@ -82,9 +82,9 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
         <View className="mb-6">
           <Text
             className="mb-4 text-lg font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.nutrition.macros")}
+            {t("gymbro.nutrition.macros")}
           </Text>
           {macroData.map((macro) => (
             <MacroProgressBar
@@ -103,24 +103,24 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
         <View className="mb-6">
           <Text
             className="mb-4 text-lg font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.nutrition.quickStats")}
+            {t("gymbro.nutrition.quickStats")}
           </Text>
           <View className="flex-row justify-between">
             <View className="mr-2 flex-1">
               <NutritionCard
-                title={t("fitnessBuddy.nutrition.meals")}
+                title={t("gymbro.nutrition.meals")}
                 value={nutritionPlan.meals.length}
                 unit=""
                 icon={Utensils}
                 color="#96CEB4"
-                subtitle={t("fitnessBuddy.nutrition.planned")}
+                subtitle={t("gymbro.nutrition.planned")}
               />
             </View>
             <View className="ml-2 flex-1">
               <NutritionCard
-                title={t("fitnessBuddy.nutrition.foods")}
+                title={t("gymbro.nutrition.foods")}
                 value={nutritionPlan.meals.reduce(
                   (total, meal) => total + meal.foods.length,
                   0,
@@ -128,7 +128,7 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
                 unit=""
                 icon={Apple}
                 color="#DDA0DD"
-                subtitle={t("fitnessBuddy.nutrition.total")}
+                subtitle={t("gymbro.nutrition.total")}
               />
             </View>
           </View>
@@ -138,17 +138,17 @@ export const NutritionOverview: React.FC<NutritionOverviewProps> = ({
         {nutritionPlan.notes && (
           <View
             className="rounded-2xl p-4"
-            style={{ backgroundColor: colors.fitnessBuddy.card }}
+            style={{ backgroundColor: colors.gymbro.card }}
           >
             <Text
               className="mb-2 text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.nutrition.notes")}
+              {t("gymbro.nutrition.notes")}
             </Text>
             <Text
               className="text-sm leading-5"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {nutritionPlan.notes}
             </Text>

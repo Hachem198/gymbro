@@ -1,12 +1,12 @@
 {
-  "name": "fitness-buddy",
+  "name": "gymbro",
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "pnpm --filter @fitness-buddy/mobile start",
-    "ios": "pnpm --filter @fitness-buddy/mobile ios",
-    "android": "pnpm --filter @fitness-buddy/mobile android",
-    "backend": "pnpm --filter @fitness-buddy/backend dev",
+    "start": "pnpm --filter @gymbro/mobile start",
+    "ios": "pnpm --filter @gymbro/mobile ios",
+    "android": "pnpm --filter @gymbro/mobile android",
+    "backend": "pnpm --filter @gymbro/backend dev",
     "typecheck": "pnpm -r typecheck"
   }
 }

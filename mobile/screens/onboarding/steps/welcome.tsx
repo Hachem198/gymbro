@@ -19,7 +19,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         className="mb-4 text-center text-4xl font-bold"
         style={{ color: colors.textPrimary }}
       >
-        {t("fitnessBuddy.onboarding.welcome.title")}
+        {t("gymbro.onboarding.welcome.title")}
       </Text>
 
       {/* Subtitle */}
@@ -27,7 +27,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         className="mb-15 text-center text-base opacity-80"
         style={{ color: colors.textSecondary }}
       >
-        {t("fitnessBuddy.onboarding.welcome.subtitle")}
+        {t("gymbro.onboarding.welcome.subtitle")}
       </Text>
 
       {/* Start Button */}
@@ -41,7 +41,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
           className="text-lg font-semibold"
           style={{ color: colors.textPrimary }}
         >
-          {t("fitnessBuddy.onboarding.welcome.startButton")}
+          {t("gymbro.onboarding.welcome.startButton")}
         </Text>
       </TouchableOpacity>
     </View>

@@ -33,23 +33,23 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       onPress={onPress}
       activeOpacity={0.7}
       className="mb-3 flex-row items-center rounded-2xl p-4"
-      style={{ backgroundColor: colors.fitnessBuddy.card }}
+      style={{ backgroundColor: colors.gymbro.card }}
     >
       {/* Left: Details */}
       <View className="flex-1 pr-3">
         <View className="mb-2 flex-row items-center">
           <View className="mr-2">
             {isCompleted ? (
-              <CheckCircle size={18} color={colors.fitnessBuddy.primary} />
+              <CheckCircle size={18} color={colors.gymbro.primary} />
             ) : (
-              <Circle size={18} color={colors.fitnessBuddy.mutedForeground} />
+              <Circle size={18} color={colors.gymbro.mutedForeground} />
             )}
           </View>
           <Text
             className="flex-1 text-base font-bold"
             numberOfLines={2}
             style={{
-              color: colors.fitnessBuddy.foreground,
+              color: colors.gymbro.foreground,
               textDecorationLine: isCompleted ? "line-through" : "none",
               textTransform: "capitalize",
             }}
@@ -63,14 +63,14 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           {exercise.sets && exercise.reps && exercise.reps.length > 0 && (
             <View
               className="rounded-full px-3 py-1"
-              style={{ backgroundColor: colors.fitnessBuddy.primary + "20" }}
+              style={{ backgroundColor: colors.gymbro.primary + "20" }}
             >
               <Text
                 className="text-xs font-medium"
-                style={{ color: colors.fitnessBuddy.primary }}
+                style={{ color: colors.gymbro.primary }}
               >
                 {exercise.sets} × {exercise.reps.join("-")}{" "}
-                {t("fitnessBuddy.exerciseDetails.reps")}
+                {t("gymbro.exerciseDetails.reps")}
               </Text>
             </View>
           )}
@@ -78,15 +78,15 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           {exercise.restTime && (
             <View
               className="rounded-full px-3 py-1"
-              style={{ backgroundColor: colors.fitnessBuddy.muted }}
+              style={{ backgroundColor: colors.gymbro.muted }}
             >
               <Text
                 className="text-xs font-medium"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.exerciseDetails.rest")}{" "}
+                {t("gymbro.exerciseDetails.rest")}{" "}
                 {t(
-                  "fitnessBuddy.exerciseDetails.seconds",
+                  "gymbro.exerciseDetails.seconds",
                   "{{seconds}}s",
                   { seconds: exercise.restTime },
                 )}
@@ -100,7 +100,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
           <Text
             className="mt-2 text-xs"
             numberOfLines={2}
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
             {exercise.instructions[0]}
           </Text>
@@ -110,7 +110,7 @@ export const ExerciseCard: React.FC<ExerciseCardProps> = ({
       {/* Right: GIF thumbnail when available */}
       <View
         className="h-16 w-16 overflow-hidden rounded-xl"
-        style={{ backgroundColor: colors.fitnessBuddy.muted }}
+        style={{ backgroundColor: colors.gymbro.muted }}
       >
         {exercise.gifUrl ? (
           <Image

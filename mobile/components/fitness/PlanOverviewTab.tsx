@@ -2,11 +2,11 @@ import React from "react";
 import { View, Text, ScrollView } from "react-native";
 import { useFitnessStore } from "../../lib/fitness-store";
 import { useThemeColors } from "@/contexts/ThemeContext";
-import type { FitnessBuddyPlan } from "@/lib/types/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 import { PlanCalendar } from "./PlanCalendar";
 
 interface PlanOverviewTabProps {
-  plan: FitnessBuddyPlan;
+  plan: GymbroPlan;
 }
 
 export const PlanOverviewTab: React.FC<PlanOverviewTabProps> = ({ plan }) => {
@@ -17,7 +17,7 @@ export const PlanOverviewTab: React.FC<PlanOverviewTabProps> = ({ plan }) => {
   return (
     <ScrollView
       className="flex-1"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
       showsVerticalScrollIndicator={false}
     >
       <View className="px-6 py-4">

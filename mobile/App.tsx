@@ -6,7 +6,7 @@ import React from "react";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import Toast from "react-native-toast-message";
-import { FitnessBuddyPage } from "./screens/home";
+import { GymbroPage } from "./screens/home";
 import { ThemeProvider } from "./contexts/ThemeContext";
 
 export default function App(): React.ReactElement {
@@ -16,7 +16,7 @@ export default function App(): React.ReactElement {
         <ThemeProvider>
           <BottomSheetModalProvider>
             <StatusBar style="dark" />
-            <FitnessBuddyPage />
+            <GymbroPage />
             <Toast />
           </BottomSheetModalProvider>
         </ThemeProvider>

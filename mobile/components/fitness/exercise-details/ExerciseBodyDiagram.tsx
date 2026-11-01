@@ -24,10 +24,10 @@ export const ExerciseBodyDiagram: React.FC<ExerciseBodyDiagramProps> = ({
       <TouchableOpacity
         onPress={() => setVisible(true)}
         className="h-10 w-10 items-center justify-center rounded-full"
-        style={{ backgroundColor: colors.fitnessBuddy.primary + "20" }}
+        style={{ backgroundColor: colors.gymbro.primary + "20" }}
         activeOpacity={0.7}
       >
-        <PersonStanding size={18} color={colors.fitnessBuddy.primary} />
+        <PersonStanding size={18} color={colors.gymbro.primary} />
       </TouchableOpacity>
 
       <BodyDiagramModal

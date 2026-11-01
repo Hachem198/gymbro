@@ -4,16 +4,16 @@ import ChevronLeft from "lucide-react-native/dist/esm/icons/chevron-left";
 import ChevronRight from "lucide-react-native/dist/esm/icons/chevron-right";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
-import type { FitnessBuddyScheduleWorkout } from "@/lib/types/fitness";
+import type { GymbroScheduleWorkout } from "@/lib/types/fitness";
 import { CircularProgress } from "../shared/CircularProgress";
 
 interface PlanCalendarProps {
-  workouts: FitnessBuddyScheduleWorkout[];
+  workouts: GymbroScheduleWorkout[];
 }
 
 interface CalendarDay {
   date: Date;
-  workouts: FitnessBuddyScheduleWorkout[];
+  workouts: GymbroScheduleWorkout[];
   isCurrentMonth: boolean;
   isToday: boolean;
   progress: number;
@@ -113,7 +113,7 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
     setCurrentDate(newDate);
   };
 
-  const formatWorkoutCount = (workouts: FitnessBuddyScheduleWorkout[]) => {
+  const formatWorkoutCount = (workouts: GymbroScheduleWorkout[]) => {
     if (workouts.length === 0) return "";
     const completed = workouts.filter((w) => w.completed).length;
     return `${completed}/${workouts.length}`;
@@ -122,13 +122,13 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
   return (
     <View
       className="rounded-2xl p-4"
-      style={{ backgroundColor: colors.fitnessBuddy.card }}
+      style={{ backgroundColor: colors.gymbro.card }}
     >
       <Text
         className="mb-4 text-lg font-bold"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
-        {t("fitnessBuddy.planDetails.calendar.title")}
+        {t("gymbro.planDetails.calendar.title")}
       </Text>
 
       {/* Calendar Header */}
@@ -136,14 +136,14 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
         <TouchableOpacity
           onPress={handlePreviousMonth}
           className="rounded-full p-2"
-          style={{ backgroundColor: colors.fitnessBuddy.muted }}
+          style={{ backgroundColor: colors.gymbro.muted }}
         >
-          <ChevronLeft size={20} color={colors.fitnessBuddy.primary} />
+          <ChevronLeft size={20} color={colors.gymbro.primary} />
         </TouchableOpacity>
 
         <Text
           className="text-lg font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {monthName}
         </Text>
@@ -151,9 +151,9 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
         <TouchableOpacity
           onPress={handleNextMonth}
           className="rounded-full p-2"
-          style={{ backgroundColor: colors.fitnessBuddy.muted }}
+          style={{ backgroundColor: colors.gymbro.muted }}
         >
-          <ChevronRight size={20} color={colors.fitnessBuddy.primary} />
+          <ChevronRight size={20} color={colors.gymbro.primary} />
         </TouchableOpacity>
       </View>
 
@@ -163,7 +163,7 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
           <View key={day} className="flex-1 items-center py-2">
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {day}
             </Text>
@@ -175,8 +175,8 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
       <View
         className="rounded-lg p-2"
         style={{
-          backgroundColor: colors.fitnessBuddy.background,
-          borderColor: colors.fitnessBuddy.muted,
+          backgroundColor: colors.gymbro.background,
+          borderColor: colors.gymbro.muted,
           borderWidth: 1,
           borderRadius: 16,
         }}
@@ -193,8 +193,8 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
                 className="mb-1 w-12 items-center justify-center rounded-lg p-1"
                 style={{
                   backgroundColor: isSelected
-                    ? colors.fitnessBuddy.primary
-                    : colors.fitnessBuddy.background + "50",
+                    ? colors.gymbro.primary
+                    : colors.gymbro.background + "50",
                   minHeight: 60,
                 }}
                 onPress={() => {
@@ -208,17 +208,17 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
                       progress={day.progress}
                       size={36}
                       strokeWidth={3}
-                      backgroundColor={colors.fitnessBuddy.muted}
+                      backgroundColor={colors.gymbro.muted}
                       progressColor={
-                        isCompleted ? colors.fitnessBuddy.primary : "#F59E0B"
+                        isCompleted ? colors.gymbro.primary : "#F59E0B"
                       }
                       children={() => (
                         <Text
                           className="text-xs font-bold"
                           style={{
                             color: day.isCurrentMonth
-                              ? colors.fitnessBuddy.foreground
-                              : colors.fitnessBuddy.mutedForeground,
+                              ? colors.gymbro.foreground
+                              : colors.gymbro.mutedForeground,
                             opacity: day.isCurrentMonth ? 1 : 0.3,
                           }}
                         >
@@ -230,8 +230,8 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
                       className="mt-1 text-xs font-medium"
                       style={{
                         color: day.isCurrentMonth
-                          ? colors.fitnessBuddy.mutedForeground
-                          : colors.fitnessBuddy.mutedForeground,
+                          ? colors.gymbro.mutedForeground
+                          : colors.gymbro.mutedForeground,
                         opacity: day.isCurrentMonth ? 1 : 0.3,
                       }}
                     >
@@ -245,9 +245,9 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
                       style={{
                         color: day.isCurrentMonth
                           ? isSelected
-                            ? colors.fitnessBuddy.foreground
-                            : colors.fitnessBuddy.foreground
-                          : colors.fitnessBuddy.mutedForeground,
+                            ? colors.gymbro.foreground
+                            : colors.gymbro.foreground
+                          : colors.gymbro.mutedForeground,
                         opacity: day.isCurrentMonth ? 1 : 0.3,
                         fontWeight: day.isToday ? "bold" : "normal",
                       }}
@@ -269,15 +269,15 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
             progress={50}
             size={16}
             strokeWidth={2}
-            backgroundColor={colors.fitnessBuddy.muted}
+            backgroundColor={colors.gymbro.muted}
             progressColor="#F59E0B"
             children={() => null}
           />
           <Text
             className="text-sm"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.planDetails.calendar.partial")}
+            {t("gymbro.planDetails.calendar.partial")}
           </Text>
         </View>
         <View className="flex-row items-center gap-2">
@@ -285,15 +285,15 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
             progress={100}
             size={16}
             strokeWidth={2}
-            backgroundColor={colors.fitnessBuddy.muted}
-            progressColor={colors.fitnessBuddy.primary}
+            backgroundColor={colors.gymbro.muted}
+            progressColor={colors.gymbro.primary}
             children={() => null}
           />
           <Text
             className="text-sm"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.planDetails.calendar.completed")}
+            {t("gymbro.planDetails.calendar.completed")}
           </Text>
         </View>
       </View>
@@ -305,7 +305,7 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
 };
 
 // Plan Statistics Component
-const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
+const PlanStatistics: React.FC<{ workouts: GymbroScheduleWorkout[] }> = ({
   workouts,
 }) => {
   const { t } = useTranslation();
@@ -351,39 +351,39 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
       {/* Overall Progress */}
       <View
         className="rounded-2xl p-4"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
       >
         <Text
           className="mb-3 text-lg font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
-          {t("fitnessBuddy.planDetails.stats.overallProgress")}
+          {t("gymbro.planDetails.stats.overallProgress")}
         </Text>
 
         <View className="mb-4">
           <View className="mb-2 flex-row items-center justify-between">
             <Text
               className="text-sm font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.planDetails.stats.workouts")}
+              {t("gymbro.planDetails.stats.workouts")}
             </Text>
             <Text
               className="text-sm font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {completedWorkouts}/{totalWorkouts}
             </Text>
           </View>
           <View
             className="h-2 w-full rounded-full"
-            style={{ backgroundColor: colors.fitnessBuddy.muted }}
+            style={{ backgroundColor: colors.gymbro.muted }}
           >
             <View
               className="h-2 rounded-full"
               style={{
                 width: `${Math.min(Math.max(progressPercentage, 0), 100)}%`,
-                backgroundColor: colors.fitnessBuddy.primary,
+                backgroundColor: colors.gymbro.primary,
               }}
             />
           </View>
@@ -393,15 +393,15 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
           <View className="items-center">
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.primary }}
+              style={{ color: colors.gymbro.primary }}
             >
               {completedExercises}
             </Text>
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.planDetails.stats.exercises")}
+              {t("gymbro.planDetails.stats.exercises")}
             </Text>
           </View>
           <View className="items-center">
@@ -410,9 +410,9 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
             </Text>
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.planDetails.stats.time")}
+              {t("gymbro.planDetails.stats.time")}
             </Text>
           </View>
           <View className="items-center">
@@ -421,9 +421,9 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
             </Text>
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.planDetails.stats.complete")}
+              {t("gymbro.planDetails.stats.complete")}
             </Text>
           </View>
         </View>
@@ -432,13 +432,13 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
       {/* Workout Breakdown */}
       <View
         className="rounded-2xl p-4"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
       >
         <Text
           className="mb-3 text-lg font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
-          {t("fitnessBuddy.planDetails.stats.workoutBreakdown")}
+          {t("gymbro.planDetails.stats.workoutBreakdown")}
         </Text>
 
         <View className="space-y-3">
@@ -449,12 +449,12 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
                 <View
                   className="mr-3 h-8 w-8 items-center justify-center rounded-lg"
                   style={{
-                    backgroundColor: colors.fitnessBuddy.primary + "20",
+                    backgroundColor: colors.gymbro.primary + "20",
                   }}
                 >
                   <Text
                     className="text-lg"
-                    style={{ color: colors.fitnessBuddy.primary }}
+                    style={{ color: colors.gymbro.primary }}
                   >
                     💪
                   </Text>
@@ -462,21 +462,21 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
                 <View>
                   <Text
                     className="text-sm font-bold"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
-                    {t("fitnessBuddy.plans.workoutTypes.weightTraining")}
+                    {t("gymbro.plans.workoutTypes.weightTraining")}
                   </Text>
                   <Text
                     className="text-xs"
-                    style={{ color: colors.fitnessBuddy.mutedForeground }}
+                    style={{ color: colors.gymbro.mutedForeground }}
                   >
-                    {strengthWorkouts.length} {t("fitnessBuddy.plans.workouts")}
+                    {strengthWorkouts.length} {t("gymbro.plans.workouts")}
                   </Text>
                 </View>
               </View>
               <Text
                 className="text-sm font-bold"
-                style={{ color: colors.fitnessBuddy.primary }}
+                style={{ color: colors.gymbro.primary }}
               >
                 {Math.round(strengthDuration / 60)}h
               </Text>
@@ -498,15 +498,15 @@ const PlanStatistics: React.FC<{ workouts: FitnessBuddyScheduleWorkout[] }> = ({
                 <View>
                   <Text
                     className="text-sm font-bold"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
-                    {t("fitnessBuddy.plans.workoutTypes.cardioCare")}
+                    {t("gymbro.plans.workoutTypes.cardioCare")}
                   </Text>
                   <Text
                     className="text-xs"
-                    style={{ color: colors.fitnessBuddy.mutedForeground }}
+                    style={{ color: colors.gymbro.mutedForeground }}
                   >
-                    {cardioWorkouts.length} {t("fitnessBuddy.plans.workouts")}
+                    {cardioWorkouts.length} {t("gymbro.plans.workouts")}
                   </Text>
                 </View>
               </View>

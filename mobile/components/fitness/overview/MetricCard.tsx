@@ -25,10 +25,10 @@ export const MetricCard: React.FC<MetricCardProps> = ({
   const colors = useThemeColors();
 
   const defaultBackgroundColor =
-    backgroundColor || colors.fitnessBuddy.primary + "08";
-  const defaultIconColor = iconColor || colors.fitnessBuddy.primary;
-  const defaultValueColor = valueColor || colors.fitnessBuddy.foreground;
-  const defaultLabelColor = labelColor || colors.fitnessBuddy.mutedForeground;
+    backgroundColor || colors.gymbro.primary + "08";
+  const defaultIconColor = iconColor || colors.gymbro.primary;
+  const defaultValueColor = valueColor || colors.gymbro.foreground;
+  const defaultLabelColor = labelColor || colors.gymbro.mutedForeground;
 
   return (
     <View

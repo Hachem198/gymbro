@@ -84,7 +84,7 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
     () =>
       ENVIRONMENTS.map((env) => ({
         id: env,
-        label: t(`fitnessBuddy.addPlan.environments.${env}`, humanize(env)),
+        label: t(`gymbro.addPlan.environments.${env}`, humanize(env)),
         icon:
           env === Environment.HOME
             ? "home-outline"
@@ -100,7 +100,7 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
       EQUIPMENTS.map((equipment) => ({
         id: equipment,
         label: t(
-          `fitnessBuddy.addPlan.equipment.${sanitizeKey(equipment)}`,
+          `gymbro.addPlan.equipment.${sanitizeKey(equipment)}`,
           humanize(equipment),
         ),
         IconComponent: equipmentIconMap[equipment] ?? Dumbbell,
@@ -113,28 +113,28 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
       {
         value: Goal.CARDIO_EXERCISE_FOR_FAT_LOSS,
         label: t(
-          "fitnessBuddy.addPlan.goalOptions.CARDIO_EXERCISE_FOR_FAT_LOSS",
+          "gymbro.addPlan.goalOptions.CARDIO_EXERCISE_FOR_FAT_LOSS",
           "Cardio for Fat Loss",
         ),
       },
       {
         value: Goal.STRENGTH_TRAINING_FOR_MUSCLE_GAIN,
         label: t(
-          "fitnessBuddy.addPlan.goalOptions.STRENGTH_TRAINING_FOR_MUSCLE_GAIN",
+          "gymbro.addPlan.goalOptions.STRENGTH_TRAINING_FOR_MUSCLE_GAIN",
           "Strength for Muscle Gain",
         ),
       },
       {
         value: Goal.HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS,
         label: t(
-          "fitnessBuddy.addPlan.goalOptions.HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS",
+          "gymbro.addPlan.goalOptions.HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS",
           "HIIT for Fat Loss",
         ),
       },
       {
         value: Goal.FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS,
         label: t(
-          "fitnessBuddy.addPlan.goalOptions.FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS",
+          "gymbro.addPlan.goalOptions.FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS",
           "Functional Training",
         ),
       },
@@ -146,18 +146,18 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
     () => [
       {
         value: Level.BEGINNER,
-        label: t("fitnessBuddy.addPlan.levelOptions.beginner", "Beginner"),
+        label: t("gymbro.addPlan.levelOptions.beginner", "Beginner"),
       },
       {
         value: Level.INTERMEDIATE,
         label: t(
-          "fitnessBuddy.addPlan.levelOptions.intermediate",
+          "gymbro.addPlan.levelOptions.intermediate",
           "Intermediate",
         ),
       },
       {
         value: Level.ADVANCED,
-        label: t("fitnessBuddy.addPlan.levelOptions.advanced", "Advanced"),
+        label: t("gymbro.addPlan.levelOptions.advanced", "Advanced"),
       },
     ],
     [t],
@@ -169,7 +169,7 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
         const count = index + 1;
         return {
           value: String(count),
-          label: t("fitnessBuddy.addPlan.sessionsPerWeekOption", {
+          label: t("gymbro.addPlan.sessionsPerWeekOption", {
             count,
             defaultValue: `${count} sessions`,
           }),
@@ -182,7 +182,7 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
     () =>
       [4, 8, 12, 16, 24].map((weeks) => ({
         value: String(weeks),
-        label: t("fitnessBuddy.addPlan.durationOption", {
+        label: t("gymbro.addPlan.durationOption", {
           count: weeks,
           weeks,
           defaultValue: `${weeks} weeks`,
@@ -212,12 +212,12 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
       <View style={{ gap: 16 }}>
         {/* Goal */}
         <SelectField
-          label={t("fitnessBuddy.addPlan.goalLabel", "Goal")}
+          label={t("gymbro.addPlan.goalLabel", "Goal")}
           value={data.goal}
           onChange={(value) => onDataChange("goal", value as string)}
           options={goalOptions}
           placeholder={t(
-            "fitnessBuddy.addPlan.goalPlaceholder",
+            "gymbro.addPlan.goalPlaceholder",
             "Select your goal",
           )}
           required
@@ -227,10 +227,10 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
         <View className="mb-6">
           <Text
             className="mb-4 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addPlan.environmentsLabel", "Environments")}
-            <Text style={{ color: colors.fitnessBuddy.destructive }}> *</Text>
+            {t("gymbro.addPlan.environmentsLabel", "Environments")}
+            <Text style={{ color: colors.gymbro.destructive }}> *</Text>
           </Text>
           <View className="flex-row flex-wrap gap-2">
             {environmentOptions.map((option) => (
@@ -239,11 +239,11 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
                 className="min-w-[30%] flex-1 rounded-2xl p-3"
                 style={{
                   backgroundColor: data.environments?.includes(option.id)
-                    ? colors.fitnessBuddy.primary + "20"
-                    : colors.fitnessBuddy.card,
+                    ? colors.gymbro.primary + "20"
+                    : colors.gymbro.card,
                   outlineWidth: data.environments?.includes(option.id) ? 1 : 0,
                   outlineColor: data.environments?.includes(option.id)
-                    ? colors.fitnessBuddy.primary
+                    ? colors.gymbro.primary
                     : "transparent",
                 }}
                 onPress={() => handleEnvironmentChange(option.id)}
@@ -254,16 +254,16 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
                     size={20}
                     color={
                       data.environments?.includes(option.id)
-                        ? colors.fitnessBuddy.primary
-                        : colors.fitnessBuddy.mutedForeground
+                        ? colors.gymbro.primary
+                        : colors.gymbro.mutedForeground
                     }
                   />
                   <Text
                     className="mt-1 text-center text-xs font-medium"
                     style={{
                       color: data.environments?.includes(option.id)
-                        ? colors.fitnessBuddy.primary
-                        : colors.fitnessBuddy.foreground,
+                        ? colors.gymbro.primary
+                        : colors.gymbro.foreground,
                     }}
                   >
                     {option.label}
@@ -279,7 +279,7 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
           selectedParts={data.bodyParts || []}
           onPartsChange={(parts) => onDataChange("bodyParts", parts)}
           label={t(
-            "fitnessBuddy.addPlan.bodyPartsLabel",
+            "gymbro.addPlan.bodyPartsLabel",
             "Body parts to target",
           )}
         />
@@ -288,9 +288,9 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
         <View className="mb-6">
           <Text
             className="mb-4 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addPlan.equipmentLabel", "Available equipment")}
+            {t("gymbro.addPlan.equipmentLabel", "Available equipment")}
           </Text>
           <HorizontalScrollableView
             showsHorizontalScrollIndicator={false}
@@ -306,11 +306,11 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
                   className="rounded-2xl px-4 py-3"
                   style={{
                     backgroundColor: isSelected
-                      ? colors.fitnessBuddy.primary + "20"
-                      : colors.fitnessBuddy.card,
+                      ? colors.gymbro.primary + "20"
+                      : colors.gymbro.card,
                     borderWidth: isSelected ? 1 : 0,
                     borderColor: isSelected
-                      ? colors.fitnessBuddy.primary
+                      ? colors.gymbro.primary
                       : "transparent",
                   }}
                   onPress={() => handleEquipmentChange(option.id)}
@@ -321,8 +321,8 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
                       size={16}
                       color={
                         isSelected
-                          ? colors.fitnessBuddy.primary
-                          : colors.fitnessBuddy.mutedForeground
+                          ? colors.gymbro.primary
+                          : colors.gymbro.mutedForeground
                       }
                       style={{ marginRight: 6 }}
                     />
@@ -330,8 +330,8 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
                       className="text-xs font-medium"
                       style={{
                         color: isSelected
-                          ? colors.fitnessBuddy.primary
-                          : colors.fitnessBuddy.foreground,
+                          ? colors.gymbro.primary
+                          : colors.gymbro.foreground,
                       }}
                     >
                       {option.label}
@@ -353,21 +353,21 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
             paddingVertical: 12,
             borderRadius: 12,
             marginBottom: 8,
-            borderColor: colors.fitnessBuddy.border,
+            borderColor: colors.gymbro.border,
           }}
         >
           <Text
             style={{
-              color: colors.fitnessBuddy.foreground,
+              color: colors.gymbro.foreground,
               fontSize: 16,
               fontWeight: "600",
             }}
           >
-            {t("fitnessBuddy.addPlan.advancedOptions", "Advanced Options")}
+            {t("gymbro.addPlan.advancedOptions", "Advanced Options")}
           </Text>
           <Icon name={showAdvanced ? "chevron-up" : "chevron-down"}
             size={20}
-            color={colors.fitnessBuddy.mutedForeground}
+            color={colors.gymbro.mutedForeground}
           />
         </TouchableOpacity>
 
@@ -377,7 +377,7 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
             {/* Sessions Per Week */}
             <SelectField
               label={t(
-                "fitnessBuddy.addPlan.sessionsPerWeekLabel",
+                "gymbro.addPlan.sessionsPerWeekLabel",
                 "Sessions per week",
               )}
               value={data.sessionsPerWeek}
@@ -386,42 +386,42 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
               }
               options={sessionsPerWeekOptions}
               placeholder={t(
-                "fitnessBuddy.addPlan.sessionsPerWeekPlaceholder",
+                "gymbro.addPlan.sessionsPerWeekPlaceholder",
                 "Select sessions per week",
               )}
             />
 
             {/* Fitness Level */}
             <SelectField
-              label={t("fitnessBuddy.addPlan.levelLabel", "Fitness level")}
+              label={t("gymbro.addPlan.levelLabel", "Fitness level")}
               value={data.level}
               onChange={(value) => onDataChange("level", value as string)}
               options={levelOptions}
               placeholder={t(
-                "fitnessBuddy.addPlan.levelPlaceholder",
+                "gymbro.addPlan.levelPlaceholder",
                 "Select your level",
               )}
             />
 
             {/* Duration */}
             <SelectField
-              label={t("fitnessBuddy.addPlan.durationLabel", "Plan duration")}
+              label={t("gymbro.addPlan.durationLabel", "Plan duration")}
               value={data.duration}
               onChange={(value) => onDataChange("duration", value as string)}
               options={durationOptions}
               placeholder={t(
-                "fitnessBuddy.addPlan.durationPlaceholder",
+                "gymbro.addPlan.durationPlaceholder",
                 "Select duration",
               )}
             />
 
             {/* Notes */}
             <InputField
-              label={t("fitnessBuddy.addPlan.notesLabel", "Notes (optional)")}
+              label={t("gymbro.addPlan.notesLabel", "Notes (optional)")}
               value={data.notes}
               onChange={(text) => onDataChange("notes", text as string)}
               placeholder={t(
-                "fitnessBuddy.addPlan.notesPlaceholder",
+                "gymbro.addPlan.notesPlaceholder",
                 "Any specific requirements or preferences...",
               )}
             />

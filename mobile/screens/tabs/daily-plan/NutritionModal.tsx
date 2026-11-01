@@ -32,20 +32,20 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
     >
       <View
         className="flex-1"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
       >
         {/* Header */}
         <View className="flex-row items-center justify-between px-6 pb-4 pt-12">
           <View className="flex-1">
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.nutrition.dailyCalories")}
+              {t("gymbro.nutrition.dailyCalories")}
             </Text>
             <Text
               className="text-base"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {nutritionPlan.caloriesPerDay} kcal • {nutritionPlan.meals.length}{" "}
               meals
@@ -54,10 +54,10 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
           <TouchableOpacity
             onPress={onClose}
             className="h-10 w-10 items-center justify-center rounded-full"
-            style={{ backgroundColor: colors.fitnessBuddy.muted }}
+            style={{ backgroundColor: colors.gymbro.muted }}
             activeOpacity={0.8}
           >
-            <X size={24} color={colors.fitnessBuddy.foreground} />
+            <X size={24} color={colors.gymbro.foreground} />
           </TouchableOpacity>
         </View>
 
@@ -68,7 +68,7 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
             <View className="mb-6">
               <View
                 className="rounded-2xl p-4"
-                style={{ backgroundColor: colors.fitnessBuddy.card }}
+                style={{ backgroundColor: colors.gymbro.card }}
               >
                 <View className="mb-3 flex-row items-center">
                   <View
@@ -80,21 +80,21 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
                   <View>
                     <Text
                       className="text-lg font-semibold"
-                      style={{ color: colors.fitnessBuddy.foreground }}
+                      style={{ color: colors.gymbro.foreground }}
                     >
-                      {t("fitnessBuddy.nutrition.dailyCalories")}
+                      {t("gymbro.nutrition.dailyCalories")}
                     </Text>
                     <Text
                       className="text-sm"
-                      style={{ color: colors.fitnessBuddy.mutedForeground }}
+                      style={{ color: colors.gymbro.mutedForeground }}
                     >
-                      {t("fitnessBuddy.nutrition.target")}
+                      {t("gymbro.nutrition.target")}
                     </Text>
                   </View>
                 </View>
                 <Text
                   className="text-3xl font-bold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {nutritionPlan.caloriesPerDay} kcal
                 </Text>
@@ -105,16 +105,16 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
             <View className="mb-6">
               <Text
                 className="mb-4 text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
-                {t("fitnessBuddy.nutrition.macros")}
+                {t("gymbro.nutrition.macros")}
               </Text>
               <View
                 className="rounded-2xl p-4"
-                style={{ backgroundColor: colors.fitnessBuddy.card }}
+                style={{ backgroundColor: colors.gymbro.card }}
               >
                 <MacroProgressBar
-                  label={t("fitnessBuddy.nutrition.protein")}
+                  label={t("gymbro.nutrition.protein")}
                   current={nutritionPlan.proteinsPerDay}
                   target={nutritionPlan.proteinsPerDay}
                   unit="g"
@@ -122,7 +122,7 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
                   icon={undefined}
                 />
                 <MacroProgressBar
-                  label={t("fitnessBuddy.nutrition.carbs")}
+                  label={t("gymbro.nutrition.carbs")}
                   current={nutritionPlan.carbohydratesPerDay}
                   target={nutritionPlan.carbohydratesPerDay}
                   unit="g"
@@ -130,7 +130,7 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
                   icon={undefined}
                 />
                 <MacroProgressBar
-                  label={t("fitnessBuddy.nutrition.fat")}
+                  label={t("gymbro.nutrition.fat")}
                   current={nutritionPlan.fatsPerDay}
                   target={nutritionPlan.fatsPerDay}
                   unit="g"
@@ -144,28 +144,28 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
             <View className="mb-6">
               <Text
                 className="mb-4 text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
-                {t("fitnessBuddy.nutrition.dailyMeals")}
+                {t("gymbro.nutrition.dailyMeals")}
               </Text>
               {nutritionPlan.meals.map((meal, index) => (
                 <View
                   key={index}
                   className="mb-4 rounded-2xl p-4"
-                  style={{ backgroundColor: colors.fitnessBuddy.card }}
+                  style={{ backgroundColor: colors.gymbro.card }}
                 >
                   <View className="mb-3 flex-row items-center">
                     <View
                       className="mr-3 h-8 w-8 items-center justify-center rounded-full"
                       style={{
-                        backgroundColor: colors.fitnessBuddy.primary + "20",
+                        backgroundColor: colors.gymbro.primary + "20",
                       }}
                     >
-                      <Utensils size={16} color={colors.fitnessBuddy.primary} />
+                      <Utensils size={16} color={colors.gymbro.primary} />
                     </View>
                     <Text
                       className="text-lg font-semibold"
-                      style={{ color: colors.fitnessBuddy.foreground }}
+                      style={{ color: colors.gymbro.foreground }}
                     >
                       {meal.name}
                     </Text>
@@ -176,18 +176,18 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
                         key={foodIndex}
                         className="flex-row items-center justify-between rounded-lg p-2"
                         style={{
-                          backgroundColor: colors.fitnessBuddy.background,
+                          backgroundColor: colors.gymbro.background,
                         }}
                       >
                         <View className="flex-row items-center">
                           <Apple
                             size={14}
-                            color={colors.fitnessBuddy.mutedForeground}
+                            color={colors.gymbro.mutedForeground}
                           />
                           <Text
                             className="ml-2 text-sm font-medium"
                             style={{
-                              color: colors.fitnessBuddy.foreground,
+                              color: colors.gymbro.foreground,
                             }}
                           >
                             {food.name}
@@ -195,7 +195,7 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
                         </View>
                         <Text
                           className="text-sm font-bold"
-                          style={{ color: colors.fitnessBuddy.primary }}
+                          style={{ color: colors.gymbro.primary }}
                         >
                           {food.quantity} {food.unit}
                         </Text>
@@ -210,17 +210,17 @@ export const NutritionModal: React.FC<NutritionModalProps> = ({
             {nutritionPlan.notes && (
               <View
                 className="rounded-2xl p-4"
-                style={{ backgroundColor: colors.fitnessBuddy.card }}
+                style={{ backgroundColor: colors.gymbro.card }}
               >
                 <Text
                   className="mb-2 text-base font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
-                  {t("fitnessBuddy.nutrition.notes")}
+                  {t("gymbro.nutrition.notes")}
                 </Text>
                 <Text
                   className="text-sm leading-5"
-                  style={{ color: colors.fitnessBuddy.mutedForeground }}
+                  style={{ color: colors.gymbro.mutedForeground }}
                 >
                   {nutritionPlan.notes}
                 </Text>

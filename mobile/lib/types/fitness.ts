@@ -4,8 +4,8 @@
 export type {
   CardioAgentResult,
   CardioExercise,
-  FitnessBuddyPlan,
-  FitnessBuddyScheduleWorkout,
+  GymbroPlan,
+  GymbroScheduleWorkout,
   FitnessChallenge,
   FitnessNutritionPlan,
   FitnessPlanExercise,
@@ -19,4 +19,4 @@ export type {
   StrengthAgentResult,
   StrengthExercise,
   Workout,
-} from "@fitness-buddy/models";
+} from "@gymbro/models";

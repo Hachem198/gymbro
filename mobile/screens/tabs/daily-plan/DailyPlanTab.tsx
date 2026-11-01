@@ -1,5 +1,5 @@
 import type {
-  FitnessBuddyScheduleWorkout,
+  GymbroScheduleWorkout,
   FitnessPlanExercise,
 } from "@/lib/types/fitness";
 import { useThemeColors } from "@/contexts/ThemeContext";
@@ -11,7 +11,7 @@ import {
   ExerciseDetailsBottomSheet,
   type ExerciseDetailsBottomSheetRef,
 } from "../../../components/fitness/exercise-details/ExerciseDetailsBottomSheet";
-import { useFitnessBuddyContext } from "../../../contexts/fitness-context";
+import { useGymbroContext } from "../../../contexts/fitness-context";
 import { DaySelector } from "./DaySelector";
 import { WorkoutCard } from "./WorkoutCard";
 
@@ -53,10 +53,10 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
   const [selectedExercise, setSelectedExercise] =
     useState<FitnessPlanExercise | null>(null);
   const [selectedWorkout, setSelectedWorkout] =
-    useState<FitnessBuddyScheduleWorkout | null>(null);
+    useState<GymbroScheduleWorkout | null>(null);
   const exerciseDetailsRef = useRef<ExerciseDetailsBottomSheetRef>(null);
 
-  const { plans, getExerciseDetails } = useFitnessBuddyContext();
+  const { plans, getExerciseDetails } = useGymbroContext();
 
   const plansById = useMemo(() => {
     const map = new Map<string, string>();
@@ -69,7 +69,7 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
   const workouts = useFitnessStore((state) => state.planWorkouts);
 
   const dayWorkouts = useMemo(() => {
-    if (!workouts) return [] as FitnessBuddyScheduleWorkout[];
+    if (!workouts) return [] as GymbroScheduleWorkout[];
     const { start, end } = getDayBounds(selectedDate);
 
 
@@ -80,7 +80,7 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
 
   // Build exercise progress for each workout using plan.exercises
   const buildProgress = (
-    w: FitnessBuddyScheduleWorkout,
+    w: GymbroScheduleWorkout,
   ): {
     completed: number;
     total: number;
@@ -92,7 +92,7 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
 
   const handleExercisePress = (
     exercise: FitnessPlanExercise,
-    workout?: FitnessBuddyScheduleWorkout,
+    workout?: GymbroScheduleWorkout,
   ) => {
     setSelectedExercise(exercise);
     setSelectedWorkout(workout || null);
@@ -103,8 +103,8 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
   if (plans === undefined) {
     return (
       <View className="flex-1 items-center justify-center px-6">
-        <Text style={{ color: colors.fitnessBuddy.mutedForeground }}>
-          {t("fitnessBuddy.plans.loading")}
+        <Text style={{ color: colors.gymbro.mutedForeground }}>
+          {t("gymbro.plans.loading")}
         </Text>
       </View>
     );
@@ -119,10 +119,10 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
       <View className="px-4 pb-2">
         <Text
           className="text-lg font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {isSameDay(selectedDate, new Date())
-            ? t("fitnessBuddy.exerciseDetails.today", { defaultValue: "Today" })
+            ? t("gymbro.exerciseDetails.today", { defaultValue: "Today" })
             : selectedDate.toLocaleDateString("en-US", {
               month: "long",
               day: "numeric",
@@ -143,8 +143,8 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
 
           {dayWorkouts.length === 0 ? (
             <View className="items-center justify-center py-16">
-              <Text style={{ color: colors.fitnessBuddy.mutedForeground }}>
-                {t("fitnessBuddy.plans.noWorkouts", {
+              <Text style={{ color: colors.gymbro.mutedForeground }}>
+                {t("gymbro.plans.noWorkouts", {
                   defaultValue: "No workouts planned for this day",
                 })}
               </Text>

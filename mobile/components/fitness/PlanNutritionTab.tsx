@@ -4,11 +4,11 @@ import Plus from "lucide-react-native/dist/esm/icons/plus";
 import Apple from "lucide-react-native/dist/esm/icons/apple";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
-import type { FitnessBuddyPlan } from "@/lib/types/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 import { NutritionOverview, MealCard } from "./nutrition";
 
 interface PlanNutritionTabProps {
-  plan: FitnessBuddyPlan;
+  plan: GymbroPlan;
 }
 
 export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
@@ -23,20 +23,20 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
       <View className="flex-1 items-center justify-center px-6">
         <View
           className="items-center rounded-2xl p-8"
-          style={{ backgroundColor: colors.fitnessBuddy.card }}
+          style={{ backgroundColor: colors.gymbro.card }}
         >
-          <Apple size={48} color={colors.fitnessBuddy.mutedForeground} />
+          <Apple size={48} color={colors.gymbro.mutedForeground} />
           <Text
             className="mt-4 text-center text-lg font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.nutrition.noPlan")}
+            {t("gymbro.nutrition.noPlan")}
           </Text>
           <Text
             className="mt-2 text-center text-sm"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.nutrition.noPlanDescription")}
+            {t("gymbro.nutrition.noPlanDescription")}
           </Text>
         </View>
       </View>
@@ -46,7 +46,7 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
   return (
     <View
       className="flex-1"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
     >
       {/* Section Tabs */}
       <View className="mx-6 mb-4 flex-row gap-3">
@@ -55,8 +55,8 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
           style={{
             backgroundColor:
               activeSection === "overview"
-                ? colors.fitnessBuddy.primary
-                : colors.fitnessBuddy.muted,
+                ? colors.gymbro.primary
+                : colors.gymbro.muted,
           }}
           onPress={() => setActiveSection("overview")}
           activeOpacity={0.8}
@@ -66,11 +66,11 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
             style={{
               color:
                 activeSection === "overview"
-                  ? colors.fitnessBuddy.foreground
-                  : colors.fitnessBuddy.mutedForeground,
+                  ? colors.gymbro.foreground
+                  : colors.gymbro.mutedForeground,
             }}
           >
-            {t("fitnessBuddy.nutrition.overview")}
+            {t("gymbro.nutrition.overview")}
           </Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -78,8 +78,8 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
           style={{
             backgroundColor:
               activeSection === "meals"
-                ? colors.fitnessBuddy.primary
-                : colors.fitnessBuddy.muted,
+                ? colors.gymbro.primary
+                : colors.gymbro.muted,
           }}
           onPress={() => setActiveSection("meals")}
           activeOpacity={0.8}
@@ -89,11 +89,11 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
             style={{
               color:
                 activeSection === "meals"
-                  ? colors.fitnessBuddy.foreground
-                  : colors.fitnessBuddy.mutedForeground,
+                  ? colors.gymbro.foreground
+                  : colors.gymbro.mutedForeground,
             }}
           >
-            {t("fitnessBuddy.nutrition.meals")}
+            {t("gymbro.nutrition.meals")}
           </Text>
         </TouchableOpacity>
       </View>
@@ -104,15 +104,15 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
       ) : (
         <ScrollView
           className="flex-1"
-          style={{ backgroundColor: colors.fitnessBuddy.background }}
+          style={{ backgroundColor: colors.gymbro.background }}
           showsVerticalScrollIndicator={false}
         >
           <View className="px-6 py-4">
             <Text
               className="mb-4 text-lg font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.nutrition.dailyMeals")}
+              {t("gymbro.nutrition.dailyMeals")}
             </Text>
 
             {plan.nutritionPlan.meals.map((meal, index) => (
@@ -131,9 +131,9 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
             <TouchableOpacity
               className="mb-6 flex-row items-center justify-center rounded-2xl py-4"
               style={{
-                backgroundColor: colors.fitnessBuddy.primary + "20",
+                backgroundColor: colors.gymbro.primary + "20",
                 borderWidth: 1,
-                borderColor: colors.fitnessBuddy.primary,
+                borderColor: colors.gymbro.primary,
                 borderStyle: "dashed",
               }}
               onPress={() => {
@@ -144,14 +144,14 @@ export const PlanNutritionTab: React.FC<PlanNutritionTabProps> = ({ plan }) => {
             >
               <Plus
                 size={20}
-                color={colors.fitnessBuddy.primary}
+                color={colors.gymbro.primary}
                 style={{ marginRight: 8 }}
               />
               <Text
                 className="text-base font-semibold"
-                style={{ color: colors.fitnessBuddy.primary }}
+                style={{ color: colors.gymbro.primary }}
               >
-                {t("fitnessBuddy.nutrition.addMeal")}
+                {t("gymbro.nutrition.addMeal")}
               </Text>
             </TouchableOpacity>
           </View>

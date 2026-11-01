@@ -22,4 +22,4 @@ export {
   Level,
   Muscle,
   TargetIntensity,
-} from "@fitness-buddy/models";
+} from "@gymbro/models";

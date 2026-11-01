@@ -34,7 +34,7 @@ const steps = [
   },
 ];
 
-export function FitnessBuddyOnboarding() {
+export function GymbroOnboarding() {
   const pagerRef = useRef<PagerView>(null);
   const [weight, setWeight] = useState("70");
   const [height, setHeight] = useState("170");
@@ -82,7 +82,7 @@ export function FitnessBuddyOnboarding() {
     <PagerView
       style={[
         styles.container,
-        { backgroundColor: colors.fitnessBuddy.background },
+        { backgroundColor: colors.gymbro.background },
       ]}
       initialPage={0}
       ref={pagerRef}

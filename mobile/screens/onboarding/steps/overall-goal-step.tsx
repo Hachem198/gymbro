@@ -70,7 +70,7 @@ export function OverallGoalStep({
 
       {/* Title */}
       <OnBoardingStep.Title>
-        {t("fitnessBuddy.onboarding.goals.title")}
+        {t("gymbro.onboarding.goals.title")}
       </OnBoardingStep.Title>
 
       {/* Subtitle */}
@@ -98,12 +98,12 @@ export function OverallGoalStep({
                   style={{
                     minWidth: "45%",
                     backgroundColor: isSelected
-                      ? colors.fitnessBuddy.primary + "15"
+                      ? colors.gymbro.primary + "15"
                       : colors.background,
                     borderWidth: 0,
                     outlineWidth: isSelected ? 1 : 0,
                     outlineColor: isSelected
-                      ? colors.fitnessBuddy.primary
+                      ? colors.gymbro.primary
                       : undefined,
                   }}
                   onPress={() => handleOverallGoalSelect(goalOption.id)}
@@ -114,14 +114,14 @@ export function OverallGoalStep({
                     className="mb-3 h-16 w-16 items-center justify-center rounded-xl"
                     style={{
                       backgroundColor: isSelected
-                        ? colors.fitnessBuddy.primary
-                        : colors.fitnessBuddy.primary + "20",
+                        ? colors.gymbro.primary
+                        : colors.gymbro.primary + "20",
                     }}
                   >
                     <goalOption.Icon
                       size={32}
                       color={
-                        isSelected ? "#FFFFFF" : colors.fitnessBuddy.primary
+                        isSelected ? "#FFFFFF" : colors.gymbro.primary
                       }
                     />
                   </View>
@@ -132,7 +132,7 @@ export function OverallGoalStep({
                       className="text-center text-base font-semibold leading-5"
                       style={{
                         color: isSelected
-                          ? colors.fitnessBuddy.primary
+                          ? colors.gymbro.primary
                           : colors.textPrimary,
                       }}
                     >
@@ -150,7 +150,7 @@ export function OverallGoalStep({
                   {isSelected && (
                     <View
                       className="absolute right-3 top-3 h-5 w-5 items-center justify-center rounded-full"
-                      style={{ backgroundColor: colors.fitnessBuddy.primary }}
+                      style={{ backgroundColor: colors.gymbro.primary }}
                     >
                       <View
                         className="h-2 w-2 rounded-full"
@@ -171,8 +171,8 @@ export function OverallGoalStep({
         isNextEnabled={!!overallGoal}
         totalSteps={totalSteps}
         step={currentStep}
-        nextLabel={t("fitnessBuddy.onboarding.next")}
-        finishLabel={t("fitnessBuddy.onboarding.finish")}
+        nextLabel={t("gymbro.onboarding.next")}
+        finishLabel={t("gymbro.onboarding.finish")}
       />
     </OnBoardingStep>
   );

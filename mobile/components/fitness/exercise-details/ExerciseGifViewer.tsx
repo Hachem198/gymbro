@@ -20,15 +20,15 @@ export const ExerciseGifViewer: React.FC<ExerciseGifViewerProps> = ({
       <View
         className="h-64 w-64 items-center justify-center self-center rounded-full"
         style={{
-          backgroundColor: colors.fitnessBuddy.muted,
+          backgroundColor: colors.gymbro.muted,
           borderWidth: 3,
-          borderColor: colors.fitnessBuddy.card,
+          borderColor: colors.gymbro.card,
         }}
       >
-        <Play size={48} color={colors.fitnessBuddy.mutedForeground} />
+        <Play size={48} color={colors.gymbro.mutedForeground} />
         <Text
           className="mt-2 text-sm"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           No preview available
         </Text>
@@ -40,9 +40,9 @@ export const ExerciseGifViewer: React.FC<ExerciseGifViewerProps> = ({
     <View
       className="h-64 w-64 self-center rounded-full"
       style={{
-        backgroundColor: colors.fitnessBuddy.muted,
+        backgroundColor: colors.gymbro.muted,
         borderWidth: 3,
-        borderColor: colors.fitnessBuddy.primary,
+        borderColor: colors.gymbro.primary,
         padding: 3,
       }}
     >

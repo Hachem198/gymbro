@@ -78,25 +78,25 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
 
   const activityColor =
     activityTypeColors[workout.activityType || "other"] ||
-    colors.fitnessBuddy.primary;
+    colors.gymbro.primary;
 
   const ActivityIconComponent = getActivityIcon(workout.activityType);
-  const unitMinutes = t("fitnessBuddy.stats.units.minutes", "min");
-  const unitCalories = t("fitnessBuddy.stats.units.calories", "kcal");
-  const unitKilometers = t("fitnessBuddy.stats.units.kilometers", "km");
+  const unitMinutes = t("gymbro.stats.units.minutes", "min");
+  const unitCalories = t("gymbro.stats.units.calories", "kcal");
+  const unitKilometers = t("gymbro.stats.units.kilometers", "km");
 
   const activityLabel = workout.activityType
     ? t(
-        `fitnessBuddy.stats.activityTypes.${workout.activityType}`,
+        `gymbro.stats.activityTypes.${workout.activityType}`,
         humanizeKey(workout.activityType),
       )
-    : t("fitnessBuddy.stats.workoutItem.defaultLabel", "Workout");
+    : t("gymbro.stats.workoutItem.defaultLabel", "Workout");
 
   return (
     <View
       className="mb-3 rounded-2xl p-4"
       style={{
-        backgroundColor: colors.fitnessBuddy.card,
+        backgroundColor: colors.gymbro.card,
       }}
     >
       {/* Header */}
@@ -111,13 +111,13 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
           <View>
             <Text
               className="text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {activityLabel}
             </Text>
             <Text
               className="text-xs"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {formatDateWithLocale(new Date(workout.date), dateFormat)}
             </Text>
@@ -131,15 +131,15 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
           <View className="flex-1 flex-row items-center rounded-lg bg-opacity-50 p-2">
             <Clock
               size={14}
-              color={colors.fitnessBuddy.mutedForeground}
+              color={colors.gymbro.mutedForeground}
               style={{ marginRight: 4 }}
             />
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {t(
-                "fitnessBuddy.stats.workoutItem.duration",
+                "gymbro.stats.workoutItem.duration",
                 "{{minutes}} {{unit}}",
                 { minutes: workout.durationMin, unit: unitMinutes },
               )}
@@ -151,15 +151,15 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
           <View className="flex-1 flex-row items-center rounded-lg bg-opacity-50 p-2">
             <Flame
               size={14}
-              color={colors.fitnessBuddy.mutedForeground}
+              color={colors.gymbro.mutedForeground}
               style={{ marginRight: 4 }}
             />
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {t(
-                "fitnessBuddy.stats.workoutItem.calories",
+                "gymbro.stats.workoutItem.calories",
                 "{{calories}} {{unit}}",
                 { calories: workout.caloriesBurned, unit: unitCalories },
               )}
@@ -171,15 +171,15 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
           <View className="flex-1 flex-row items-center rounded-lg bg-opacity-50 p-2">
             <TrendingUp
               size={14}
-              color={colors.fitnessBuddy.mutedForeground}
+              color={colors.gymbro.mutedForeground}
               style={{ marginRight: 4 }}
             />
             <Text
               className="text-xs font-medium"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {t(
-                "fitnessBuddy.stats.workoutItem.distance",
+                "gymbro.stats.workoutItem.distance",
                 "{{distance}} {{unit}}",
                 {
                   distance: workout.distanceKm.toFixed(2),
@@ -195,7 +195,7 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
       {workout.notes && (
         <Text
           className="mt-2 text-xs italic"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {workout.notes}
         </Text>
@@ -213,21 +213,21 @@ export const WorkoutsList: React.FC<WorkoutsListProps> = ({ workouts }) => {
       <View className="items-center justify-center py-8">
         <ActivityIcon
           size={48}
-          color={colors.fitnessBuddy.mutedForeground}
+          color={colors.gymbro.mutedForeground}
           style={{ marginBottom: 12 }}
         />
         <Text
           className="mb-2 text-center text-base font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
-          {t("fitnessBuddy.stats.workoutsList.emptyState.title", "No Workouts")}
+          {t("gymbro.stats.workoutsList.emptyState.title", "No Workouts")}
         </Text>
         <Text
           className="text-center text-sm"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {t(
-            "fitnessBuddy.stats.workoutsList.emptyState.description",
+            "gymbro.stats.workoutsList.emptyState.description",
             "No workouts recorded for this period",
           )}
         </Text>
@@ -239,10 +239,10 @@ export const WorkoutsList: React.FC<WorkoutsListProps> = ({ workouts }) => {
     <View>
       <Text
         className="mb-3 text-lg font-bold"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
         {t(
-          "fitnessBuddy.stats.workoutsList.heading",
+          "gymbro.stats.workoutsList.heading",
           "Workouts ({{count}})",
           { count: workouts.length },
         )}

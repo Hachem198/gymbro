@@ -35,7 +35,7 @@ const Step: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     <>
       <View
         className="mt-8 flex-1 px-10"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
       >
         {children}
       </View>
@@ -47,7 +47,7 @@ const Title: React.FC<TitleProps> = ({ children }) => {
   return (
     <Text
       className="text-center text-2xl font-bold"
-      style={{ color: colors.fitnessBuddy.foreground }}
+      style={{ color: colors.gymbro.foreground }}
     >
       {children}
     </Text>
@@ -87,21 +87,21 @@ const Actions: React.FC<ActionsProps> = ({
         onPress={onNext}
         className="h-14 flex-1 flex-row items-center justify-center rounded-2xl"
         style={{
-          backgroundColor: colors.fitnessBuddy.primary,
+          backgroundColor: colors.gymbro.primary,
           opacity: isNextEnabled ? 1 : 0.5,
         }}
         disabled={!isNextEnabled}
       >
         <Text
           className="text-base font-semibold"
-          style={{ color: colors.fitnessBuddy.background }}
+          style={{ color: colors.gymbro.background }}
         >
           {step === totalSteps - 1 ? finishLabel : nextLabel}
         </Text>
         <Icon name="chevron-forward"
           size={20}
           color={
-            isNextEnabled ? colors.fitnessBuddy.background : colors.textMuted
+            isNextEnabled ? colors.gymbro.background : colors.textMuted
           }
           className="ml-2"
         />

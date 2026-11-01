@@ -3,7 +3,7 @@
  * Load a UserRecord here, then return a User. Never pass passwordHash upward.
  * No Express types in this file.
  */
-import type { User } from "@fitness-buddy/models";
+import type { User } from "@gymbro/models";
 import { AppError } from "../../utils/AppError";
 import { logger } from "../../utils/logger";
 

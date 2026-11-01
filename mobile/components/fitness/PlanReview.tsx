@@ -79,35 +79,35 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
       <View className="mb-6">
         <Text
           className="mb-2 text-2xl font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {plan.name}
         </Text>
         <Text
           className="text-base"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {planStats.startDate} - {planStats.endDate} •{" "}
-          {plan.planDurationInWeeks} {t("fitnessBuddy.addPlan.weeks", "weeks")}
+          {plan.planDurationInWeeks} {t("gymbro.addPlan.weeks", "weeks")}
         </Text>
       </View>
 
       {/* Plan Stats */}
       <View
         className="mb-6 rounded-2xl p-4"
-        style={{ backgroundColor: colors.fitnessBuddy.muted + "40" }}
+        style={{ backgroundColor: colors.gymbro.muted + "40" }}
       >
         <View className="mb-4 flex-row items-center justify-between">
           <View className="flex-1">
             <Text
               className="text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.addPlan.sessionsPerWeek", "Sessions/week")}
+              {t("gymbro.addPlan.sessionsPerWeek", "Sessions/week")}
             </Text>
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {plan.sessionsPerWeek}
             </Text>
@@ -115,13 +115,13 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
           <View className="flex-1">
             <Text
               className="text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.addPlan.totalWorkouts", "Total workouts")}
+              {t("gymbro.addPlan.totalWorkouts", "Total workouts")}
             </Text>
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {planStats.totalWorkouts}
             </Text>
@@ -129,13 +129,13 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
           <View className="flex-1">
             <Text
               className="text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.addPlan.exercises", "Exercises")}
+              {t("gymbro.addPlan.exercises", "Exercises")}
             </Text>
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {planStats.totalExercises}
             </Text>
@@ -148,31 +148,31 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
         <View className="mb-6">
           <Text
             className="mb-3 text-lg font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addPlan.workoutTypes", "Workout Types")}
+            {t("gymbro.addPlan.workoutTypes", "Workout Types")}
           </Text>
           <View className="flex-row gap-3">
             {planStats.strengthWorkouts > 0 && (
               <View
                 className="flex-1 rounded-xl p-3"
-                style={{ backgroundColor: colors.fitnessBuddy.primary + "20" }}
+                style={{ backgroundColor: colors.gymbro.primary + "20" }}
               >
                 <View className="mb-1 flex-row items-center gap-2">
                   <Icon name="barbell-outline"
                     size={20}
-                    color={colors.fitnessBuddy.primary}
+                    color={colors.gymbro.primary}
                   />
                   <Text
                     className="text-sm font-semibold"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
-                    {t("fitnessBuddy.addPlan.strength", "Strength")}
+                    {t("gymbro.addPlan.strength", "Strength")}
                   </Text>
                 </View>
                 <Text
                   className="text-xl font-bold"
-                  style={{ color: colors.fitnessBuddy.primary }}
+                  style={{ color: colors.gymbro.primary }}
                 >
                   {planStats.strengthWorkouts}
                 </Text>
@@ -187,9 +187,9 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
                   <Icon name="heart-outline" size={20} color="#EF4444" />
                   <Text
                     className="text-sm font-semibold"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
-                    {t("fitnessBuddy.addPlan.cardio", "Cardio")}
+                    {t("gymbro.addPlan.cardio", "Cardio")}
                   </Text>
                 </View>
                 <Text
@@ -209,24 +209,24 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
         <View className="mb-6">
           <Text
             className="mb-3 text-lg font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addPlan.nutritionPlan", "Nutrition Plan")}
+            {t("gymbro.addPlan.nutritionPlan", "Nutrition Plan")}
           </Text>
           <View
             className="rounded-2xl p-4"
-            style={{ backgroundColor: colors.fitnessBuddy.muted + "40" }}
+            style={{ backgroundColor: colors.gymbro.muted + "40" }}
           >
             <View className="mb-3 flex-row items-center justify-between">
               <Text
                 className="text-sm"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.addPlan.calories", "Calories/day")}
+                {t("gymbro.addPlan.calories", "Calories/day")}
               </Text>
               <Text
                 className="text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {plan.nutritionPlan.caloriesPerDay}
               </Text>
@@ -234,13 +234,13 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
             <View className="mb-3 flex-row items-center justify-between">
               <Text
                 className="text-sm"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.addPlan.protein", "Protein")}
+                {t("gymbro.addPlan.protein", "Protein")}
               </Text>
               <Text
                 className="text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {plan.nutritionPlan.proteinsPerDay}g
               </Text>
@@ -248,13 +248,13 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
             <View className="mb-3 flex-row items-center justify-between">
               <Text
                 className="text-sm"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.addPlan.carbs", "Carbs")}
+                {t("gymbro.addPlan.carbs", "Carbs")}
               </Text>
               <Text
                 className="text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {plan.nutritionPlan.carbohydratesPerDay}g
               </Text>
@@ -262,13 +262,13 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
             <View className="mb-3 flex-row items-center justify-between">
               <Text
                 className="text-sm"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.addPlan.fats", "Fats")}
+                {t("gymbro.addPlan.fats", "Fats")}
               </Text>
               <Text
                 className="text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {plan.nutritionPlan.fatsPerDay}g
               </Text>
@@ -277,21 +277,21 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
               <View className="mt-4">
                 <Text
                   className="mb-2 text-sm font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
-                  {t("fitnessBuddy.addPlan.meals", "Meals")}
+                  {t("gymbro.addPlan.meals", "Meals")}
                 </Text>
                 {plan.nutritionPlan.meals.map((meal, index) => (
                   <View
                     key={index}
                     className="mb-2 rounded-lg p-2"
                     style={{
-                      backgroundColor: colors.fitnessBuddy.background,
+                      backgroundColor: colors.gymbro.background,
                     }}
                   >
                     <Text
                       className="mb-1 text-sm font-medium"
-                      style={{ color: colors.fitnessBuddy.foreground }}
+                      style={{ color: colors.gymbro.foreground }}
                     >
                       {meal.name}
                     </Text>
@@ -299,7 +299,7 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
                       <Text
                         key={foodIndex}
                         className="text-xs"
-                        style={{ color: colors.fitnessBuddy.mutedForeground }}
+                        style={{ color: colors.gymbro.mutedForeground }}
                       >
                         • {food.name} ({food.quantity}
                         {food.unit})
@@ -317,9 +317,9 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
       <View className="mb-6">
         <Text
           className="mb-3 text-lg font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
-          {t("fitnessBuddy.addPlan.weeklySchedule", "Weekly Schedule")}
+          {t("gymbro.addPlan.weeklySchedule", "Weekly Schedule")}
         </Text>
         <View className="gap-2">
           {plan.weeklySchedules.map((schedule, index) => {
@@ -330,11 +330,11 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
               <View
                 key={index}
                 className="rounded-xl p-3"
-                style={{ backgroundColor: colors.fitnessBuddy.muted + "40" }}
+                style={{ backgroundColor: colors.gymbro.muted + "40" }}
               >
                 <Text
                   className="mb-2 text-sm font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {dayName}
                 </Text>
@@ -342,10 +342,10 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
                   <View key={workoutIndex} className="mb-1">
                     <Text
                       className="text-sm"
-                      style={{ color: colors.fitnessBuddy.mutedForeground }}
+                      style={{ color: colors.gymbro.mutedForeground }}
                     >
                       • {workout.name} ({workout.durationMin}
-                      {t("fitnessBuddy.addPlan.min", "min")})
+                      {t("gymbro.addPlan.min", "min")})
                     </Text>
                   </View>
                 ))}

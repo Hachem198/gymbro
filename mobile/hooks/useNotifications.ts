@@ -4,7 +4,7 @@ export function useNotifications(): {
 } {
   return {
     ensurePermissions: async () => {
-      console.log("Skipping notification permission in standalone Fitness Buddy");
+      console.log("Skipping notification permission in standalone Gymbro");
       return false;
     },
   };

@@ -13,7 +13,7 @@ importers:
 
   backend:
     dependencies:
-      '@fitness-buddy/models':
+      '@gymbro/models':
         specifier: workspace:*
         version: link:../models
       '@prisma/adapter-pg':
@@ -53,7 +53,7 @@ importers:
 
   mobile:
     dependencies:
-      '@fitness-buddy/models':
+      '@gymbro/models':
         specifier: workspace:*
         version: link:../models
       '@gorhom/bottom-sheet':

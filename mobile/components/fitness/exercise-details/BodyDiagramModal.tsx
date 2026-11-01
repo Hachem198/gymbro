@@ -39,7 +39,7 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
         <View
           className="mx-4 rounded-3xl p-6"
           style={{
-            backgroundColor: colors.fitnessBuddy.background,
+            backgroundColor: colors.gymbro.background,
             maxHeight: "80%",
             width: "90%",
           }}
@@ -49,7 +49,7 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
             <View className="flex-1 flex-row items-center">
               <Text
                 className="mr-4 text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {title}
               </Text>
@@ -57,14 +57,14 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
               {/* Side Toggle */}
               <View
                 className="flex-row rounded-xl p-1"
-                style={{ backgroundColor: colors.fitnessBuddy.muted }}
+                style={{ backgroundColor: colors.gymbro.muted }}
               >
                 <TouchableOpacity
                   className="flex-row items-center justify-center rounded-lg px-3 py-2"
                   style={{
                     backgroundColor:
                       side === "front"
-                        ? colors.fitnessBuddy.primary
+                        ? colors.gymbro.primary
                         : "transparent",
                   }}
                   onPress={() => setSide("front")}
@@ -74,8 +74,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     size={14}
                     color={
                       side === "front"
-                        ? colors.fitnessBuddy.secondaryForeground
-                        : colors.fitnessBuddy.foreground
+                        ? colors.gymbro.secondaryForeground
+                        : colors.gymbro.foreground
                     }
                     style={{ marginRight: 4 }}
                   />
@@ -84,8 +84,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     style={{
                       color:
                         side === "front"
-                          ? colors.fitnessBuddy.secondaryForeground
-                          : colors.fitnessBuddy.foreground,
+                          ? colors.gymbro.secondaryForeground
+                          : colors.gymbro.foreground,
                     }}
                   >
                     Front
@@ -96,7 +96,7 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                   style={{
                     backgroundColor:
                       side === "back"
-                        ? colors.fitnessBuddy.primary
+                        ? colors.gymbro.primary
                         : "transparent",
                   }}
                   onPress={() => setSide("back")}
@@ -106,8 +106,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     size={14}
                     color={
                       side === "back"
-                        ? colors.fitnessBuddy.secondaryForeground
-                        : colors.fitnessBuddy.foreground
+                        ? colors.gymbro.secondaryForeground
+                        : colors.gymbro.foreground
                     }
                     style={{ marginRight: 4 }}
                   />
@@ -116,8 +116,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     style={{
                       color:
                         side === "back"
-                          ? colors.fitnessBuddy.secondaryForeground
-                          : colors.fitnessBuddy.foreground,
+                          ? colors.gymbro.secondaryForeground
+                          : colors.gymbro.foreground,
                     }}
                   >
                     Back
@@ -129,10 +129,10 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
             <TouchableOpacity
               onPress={onClose}
               className="ml-4 h-12 w-12 items-center justify-center rounded-full"
-              style={{ backgroundColor: colors.fitnessBuddy.muted }}
+              style={{ backgroundColor: colors.gymbro.muted }}
               activeOpacity={0.6}
             >
-              <X size={24} color={colors.fitnessBuddy.foreground} />
+              <X size={24} color={colors.gymbro.foreground} />
             </TouchableOpacity>
           </View>
 
@@ -143,21 +143,21 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
               gender="male" // Default to male, could be dynamic based on user profile
               side={side}
               scale={2}
-              border={colors.fitnessBuddy.border}
+              border={colors.gymbro.border}
             />
 
             {/* Side Toggle */}
             <View className="mt-4 items-center">
               <View
                 className="flex-row rounded-xl p-1"
-                style={{ backgroundColor: colors.fitnessBuddy.muted }}
+                style={{ backgroundColor: colors.gymbro.muted }}
               >
                 <TouchableOpacity
                   className="flex-1 flex-row items-center justify-center rounded-lg px-4 py-2"
                   style={{
                     backgroundColor:
                       side === "front"
-                        ? colors.fitnessBuddy.primary
+                        ? colors.gymbro.primary
                         : "transparent",
                   }}
                   onPress={() => setSide("front")}
@@ -167,8 +167,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     size={16}
                     color={
                       side === "front"
-                        ? colors.fitnessBuddy.secondaryForeground
-                        : colors.fitnessBuddy.foreground
+                        ? colors.gymbro.secondaryForeground
+                        : colors.gymbro.foreground
                     }
                     style={{ marginRight: 6 }}
                   />
@@ -177,8 +177,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     style={{
                       color:
                         side === "front"
-                          ? colors.fitnessBuddy.secondaryForeground
-                          : colors.fitnessBuddy.foreground,
+                          ? colors.gymbro.secondaryForeground
+                          : colors.gymbro.foreground,
                     }}
                   >
                     Front
@@ -189,7 +189,7 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                   style={{
                     backgroundColor:
                       side === "back"
-                        ? colors.fitnessBuddy.primary
+                        ? colors.gymbro.primary
                         : "transparent",
                   }}
                   onPress={() => setSide("back")}
@@ -199,8 +199,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     size={16}
                     color={
                       side === "back"
-                        ? colors.fitnessBuddy.secondaryForeground
-                        : colors.fitnessBuddy.foreground
+                        ? colors.gymbro.secondaryForeground
+                        : colors.gymbro.foreground
                     }
                     style={{ marginRight: 6 }}
                   />
@@ -209,8 +209,8 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                     style={{
                       color:
                         side === "back"
-                          ? colors.fitnessBuddy.secondaryForeground
-                          : colors.fitnessBuddy.foreground,
+                          ? colors.gymbro.secondaryForeground
+                          : colors.gymbro.foreground,
                     }}
                   >
                     Back
@@ -224,7 +224,7 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
           <View className="mt-4">
             <Text
               className="mb-3 text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               Targeted Areas
             </Text>
@@ -234,14 +234,14 @@ export const BodyDiagramModal: React.FC<BodyDiagramModalProps> = ({
                   key={bodyPart}
                   className="flex-row items-center rounded-full px-3 py-2"
                   style={{
-                    backgroundColor: colors.fitnessBuddy.primary + "20",
+                    backgroundColor: colors.gymbro.primary + "20",
                     borderWidth: 1,
-                    borderColor: colors.fitnessBuddy.primary,
+                    borderColor: colors.gymbro.primary,
                   }}
                 >
                   <Text
                     className="text-sm font-medium"
-                    style={{ color: colors.fitnessBuddy.primary }}
+                    style={{ color: colors.gymbro.primary }}
                   >
                     {bodyPart.charAt(0).toUpperCase() + bodyPart.slice(1)}
                   </Text>

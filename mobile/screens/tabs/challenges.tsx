@@ -3,7 +3,7 @@ import React from "react";
 import { View, Alert, Text } from "react-native";
 import { useThemeColors } from "../../contexts/ThemeContext";
 import { ChallengeList } from "../../components/fitness/ChallengeList";
-import { useFitnessBuddyContext } from "../../contexts/fitness-context";
+import { useGymbroContext } from "../../contexts/fitness-context";
 import type {
   FitnessChallenge,
   FitnessStatsWithChallenges,
@@ -14,7 +14,7 @@ import { useNotifications } from "../../hooks/useNotifications";
 
 export const ChallengesTab: React.FC = React.memo(() => {
   const colors = useThemeColors();
-  const { statsWithChallenges, isLoading } = useFitnessBuddyContext();
+  const { statsWithChallenges, isLoading } = useGymbroContext();
   const { t } = useTranslation();
   const { ensurePermissions } = useNotifications();
 
@@ -47,9 +47,9 @@ export const ChallengesTab: React.FC = React.memo(() => {
     } catch (error) {
       console.error("Failed to create challenge:", error);
       Alert.alert(
-        t("fitnessBuddy.common.errorTitle", "Error"),
+        t("gymbro.common.errorTitle", "Error"),
         t(
-          "fitnessBuddy.errors.createChallenge",
+          "gymbro.errors.createChallenge",
           "Failed to create challenge. Please try again.",
         ),
       );
@@ -79,9 +79,9 @@ export const ChallengesTab: React.FC = React.memo(() => {
     } catch (error) {
       console.error("Failed to update challenge:", error);
       Alert.alert(
-        t("fitnessBuddy.common.errorTitle", "Error"),
+        t("gymbro.common.errorTitle", "Error"),
         t(
-          "fitnessBuddy.errors.updateChallenge",
+          "gymbro.errors.updateChallenge",
           "Failed to update challenge. Please try again.",
         ),
       );
@@ -90,18 +90,18 @@ export const ChallengesTab: React.FC = React.memo(() => {
 
   const handleDeleteChallenge = async (challengeId: string) => {
     Alert.alert(
-      t("fitnessBuddy.challenge.delete.title", "Delete Challenge"),
+      t("gymbro.challenge.delete.title", "Delete Challenge"),
       t(
-        "fitnessBuddy.challenge.delete.message",
+        "gymbro.challenge.delete.message",
         "Are you sure you want to delete this challenge?",
       ),
       [
         {
-          text: t("fitnessBuddy.common.cancel", "Cancel"),
+          text: t("gymbro.common.cancel", "Cancel"),
           style: "cancel",
         },
         {
-          text: t("fitnessBuddy.common.delete", "Delete"),
+          text: t("gymbro.common.delete", "Delete"),
           style: "destructive",
           onPress: () => {
             void (async () => {
@@ -110,16 +110,16 @@ export const ChallengesTab: React.FC = React.memo(() => {
 
                 showSuccessToast(
                   t(
-                    "fitnessBuddy.challenge.delete.success",
+                    "gymbro.challenge.delete.success",
                     "Challenge deleted successfully",
                   ),
                 );
               } catch (error) {
                 console.error("Failed to delete challenge:", error);
                 Alert.alert(
-                  t("fitnessBuddy.common.errorTitle", "Error"),
+                  t("gymbro.common.errorTitle", "Error"),
                   t(
-                    "fitnessBuddy.errors.deleteChallenge",
+                    "gymbro.errors.deleteChallenge",
                     "Failed to delete challenge. Please try again.",
                   ),
                 );
@@ -213,10 +213,10 @@ export const ChallengesTab: React.FC = React.memo(() => {
     return (
       <View
         className="flex-1 items-center justify-center"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
       >
-        <Text style={{ color: colors.fitnessBuddy.foreground }}>
-          {t("fitnessBuddy.challenge.loading", "Loading challenges...")}
+        <Text style={{ color: colors.gymbro.foreground }}>
+          {t("gymbro.challenge.loading", "Loading challenges...")}
         </Text>
       </View>
     );
@@ -225,7 +225,7 @@ export const ChallengesTab: React.FC = React.memo(() => {
   return (
     <View
       className="flex-1"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
     >
       <ChallengeList
         challenges={challenges}

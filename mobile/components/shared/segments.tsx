@@ -17,7 +17,7 @@ export const Segments = ({
           className="h-1 flex-1 rounded-sm"
           style={{
             backgroundColor:
-              i === step ? colors.fitnessBuddy.foreground : colors.primary,
+              i === step ? colors.gymbro.foreground : colors.primary,
           }}
         />
       ))}

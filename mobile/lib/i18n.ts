@@ -45,18 +45,18 @@ const commonFr = {
 const resources = {
   en: {
     translation: {
-      fitnessBuddy: {
+      gymbro: {
         ...enFitness,
-        widget: enWidget.fitnessBuddy.widget,
+        widget: enWidget.gymbro.widget,
       },
       common: commonEn,
     },
   },
   fr: {
     translation: {
-      fitnessBuddy: {
+      gymbro: {
         ...frFitness,
-        widget: frWidget.fitnessBuddy.widget,
+        widget: frWidget.gymbro.widget,
       },
       common: commonFr,
     },

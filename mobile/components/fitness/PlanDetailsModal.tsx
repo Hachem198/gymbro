@@ -4,7 +4,7 @@ import X from "lucide-react-native/dist/esm/icons/x";
 import Trash2 from "lucide-react-native/dist/esm/icons/trash-2";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
-import type { FitnessBuddyPlan } from "@/lib/types/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 import { PlanOverviewTab } from "./PlanOverviewTab";
 import { PlanExercisesTab } from "./PlanExercisesTab";
 import { PlanNutritionTab } from "./PlanNutritionTab";
@@ -14,7 +14,7 @@ import { showSuccessToast } from "@/lib/toast";
 
 interface PlanDetailsModalProps {
   visible: boolean;
-  plan: FitnessBuddyPlan | null;
+  plan: GymbroPlan | null;
   onClose: () => void;
   onExerciseCompleted?: () => void;
 }
@@ -40,18 +40,18 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
     if (isDeleting) return;
 
     Alert.alert(
-      t("fitnessBuddy.plans.delete.title", "Delete plan"),
+      t("gymbro.plans.delete.title", "Delete plan"),
       t(
-        "fitnessBuddy.plans.delete.message",
+        "gymbro.plans.delete.message",
         "Are you sure you want to delete this plan?",
       ),
       [
         {
-          text: t("fitnessBuddy.common.cancel", "Cancel"),
+          text: t("gymbro.common.cancel", "Cancel"),
           style: "cancel",
         },
         {
-          text: t("fitnessBuddy.common.delete", "Delete"),
+          text: t("gymbro.common.delete", "Delete"),
           style: "destructive",
           onPress: () => {
             void (async () => {
@@ -61,7 +61,7 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
 
                 showSuccessToast(
                   t(
-                    "fitnessBuddy.plans.delete.success",
+                    "gymbro.plans.delete.success",
                     "Plan deleted successfully",
                   ),
                 );
@@ -70,9 +70,9 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               } catch (error) {
                 console.error("Failed to delete plan:", error);
                 Alert.alert(
-                  t("fitnessBuddy.common.errorTitle", "Error"),
+                  t("gymbro.common.errorTitle", "Error"),
                   t(
-                    "fitnessBuddy.errors.deletePlan",
+                    "gymbro.errors.deletePlan",
                     "Failed to delete plan. Please try again.",
                   ),
                 );
@@ -96,42 +96,42 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
     >
       <SafeAreaView
         className="flex-1"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
         edges={["top", "bottom"]}
       >
         {/* Header */}
         <View
           className="flex-row items-center justify-between px-6 pb-4"
           style={{
-            backgroundColor: colors.fitnessBuddy.background,
+            backgroundColor: colors.gymbro.background,
             paddingTop: 12,
           }}
         >
           <View className="flex-1">
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {plan.name}
             </Text>
             <Text
               className="text-base"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t(`fitnessBuddy.plans.goals.${plan.goal}`)} •{" "}
-              {t(`fitnessBuddy.plans.levels.${plan.level}`)}
+              {t(`gymbro.plans.goals.${plan.goal}`)} •{" "}
+              {t(`gymbro.plans.levels.${plan.level}`)}
             </Text>
           </View>
           <TouchableOpacity
             onPress={onClose}
             className="h-10 w-10 items-center justify-center rounded-full"
-            style={{ backgroundColor: colors.fitnessBuddy.muted }}
+            style={{ backgroundColor: colors.gymbro.muted }}
             activeOpacity={0.8}
             accessible
             accessibilityRole="button"
             accessibilityLabel={t("common.close")}
           >
-            <X size={24} color={colors.fitnessBuddy.foreground} />
+            <X size={24} color={colors.gymbro.foreground} />
           </TouchableOpacity>
         </View>
 
@@ -142,8 +142,8 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
             style={{
               backgroundColor:
                 activeTab === "overview"
-                  ? colors.fitnessBuddy.primary
-                  : colors.fitnessBuddy.muted,
+                  ? colors.gymbro.primary
+                  : colors.gymbro.muted,
             }}
             onPress={() => setActiveTab("overview")}
             activeOpacity={0.8}
@@ -153,11 +153,11 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               style={{
                 color:
                   activeTab === "overview"
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground,
               }}
             >
-              {t("fitnessBuddy.exerciseDetails.overviewTab")}
+              {t("gymbro.exerciseDetails.overviewTab")}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -165,8 +165,8 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
             style={{
               backgroundColor:
                 activeTab === "exercises"
-                  ? colors.fitnessBuddy.primary
-                  : colors.fitnessBuddy.muted,
+                  ? colors.gymbro.primary
+                  : colors.gymbro.muted,
             }}
             onPress={() => setActiveTab("exercises")}
             activeOpacity={0.8}
@@ -176,11 +176,11 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               style={{
                 color:
                   activeTab === "exercises"
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground,
               }}
             >
-              {t("fitnessBuddy.exerciseDetails.exercisesTab")}
+              {t("gymbro.exerciseDetails.exercisesTab")}
             </Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -188,8 +188,8 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
             style={{
               backgroundColor:
                 activeTab === "nutrition"
-                  ? colors.fitnessBuddy.primary
-                  : colors.fitnessBuddy.muted,
+                  ? colors.gymbro.primary
+                  : colors.gymbro.muted,
             }}
             onPress={() => setActiveTab("nutrition")}
             activeOpacity={0.8}
@@ -199,11 +199,11 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               style={{
                 color:
                   activeTab === "nutrition"
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground,
               }}
             >
-              {t("fitnessBuddy.nutrition.tab")}
+              {t("gymbro.nutrition.tab")}
             </Text>
           </TouchableOpacity>
         </View>
@@ -226,15 +226,15 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
         <View
           className="px-6 pb-4 pt-2"
           style={{
-            backgroundColor: colors.fitnessBuddy.background,
+            backgroundColor: colors.gymbro.background,
             borderTopWidth: 1,
-            borderTopColor: colors.fitnessBuddy.border,
+            borderTopColor: colors.gymbro.border,
           }}
         >
           <TouchableOpacity
             className="flex-row items-center justify-center rounded-2xl py-4"
             style={{
-              backgroundColor: colors.fitnessBuddy.destructive,
+              backgroundColor: colors.gymbro.destructive,
               opacity: isDeleting ? 0.7 : 1,
             }}
             onPress={handleDeletePlan}
@@ -242,18 +242,18 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
             activeOpacity={0.85}
             accessible
             accessibilityRole="button"
-            accessibilityLabel={t("fitnessBuddy.common.delete", "Delete")}
+            accessibilityLabel={t("gymbro.common.delete", "Delete")}
           >
             <Trash2
               size={18}
-              color={colors.fitnessBuddy.destructiveForeground}
+              color={colors.gymbro.destructiveForeground}
               style={{ marginRight: 10 }}
             />
             <Text
               className="text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.destructiveForeground }}
+              style={{ color: colors.gymbro.destructiveForeground }}
             >
-              {t("fitnessBuddy.common.delete", "Delete")}
+              {t("gymbro.common.delete", "Delete")}
             </Text>
           </TouchableOpacity>
         </View>

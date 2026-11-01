@@ -1,15 +1,15 @@
 import { useThemeColors } from "@/contexts/ThemeContext";
-import { useFitnessBuddyContext } from "../../contexts/fitness-context";
+import { useGymbroContext } from "../../contexts/fitness-context";
 import Sparkles from "lucide-react-native/dist/esm/icons/sparkles";
 import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Text, TouchableOpacity, View } from "react-native";
 import { PlanList, PlanDetailsModal } from "../../components/fitness";
-import type { FitnessBuddyPlan } from "@/lib/types/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 
 interface PlansTabProps {
   onGeneratePlanPress: () => void;
-  onPlanPress?: (plan: FitnessBuddyPlan) => void;
+  onPlanPress?: (plan: GymbroPlan) => void;
   onExerciseCompleted?: () => void;
 }
 
@@ -17,15 +17,15 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
   ({ onGeneratePlanPress, onPlanPress, onExerciseCompleted }) => {
     const { t } = useTranslation();
     const colors = useThemeColors();
-    const { plans, isGeneratingPlan } = useFitnessBuddyContext();
+    const { plans, isGeneratingPlan } = useGymbroContext();
 
     // Modal state
-    const [selectedPlan, setSelectedPlan] = useState<FitnessBuddyPlan | null>(
+    const [selectedPlan, setSelectedPlan] = useState<GymbroPlan | null>(
       null,
     );
     const [isModalVisible, setIsModalVisible] = useState(false);
 
-    const handlePlanPress = (plan: FitnessBuddyPlan) => {
+    const handlePlanPress = (plan: GymbroPlan) => {
       setSelectedPlan(plan);
       setIsModalVisible(true);
       onPlanPress?.(plan);
@@ -43,9 +43,9 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
           <View className="flex-1 items-center justify-center">
             <Text
               className="text-base"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.plans.loading")}
+              {t("gymbro.plans.loading")}
             </Text>
           </View>
         </View>
@@ -60,9 +60,9 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
             {/* Empty State Icon */}
             <View
               className="mb-6 h-24 w-24 items-center justify-center rounded-full"
-              style={{ backgroundColor: colors.fitnessBuddy.muted }}
+              style={{ backgroundColor: colors.gymbro.muted }}
             >
-              <Sparkles size={40} color={colors.fitnessBuddy.mutedForeground} />
+              <Sparkles size={40} color={colors.gymbro.mutedForeground} />
             </View>
 
             {/* Empty State Title */}
@@ -70,17 +70,17 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
               <>
                 <Text
                   className="mb-2 text-center text-2xl font-bold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
-                  {t("fitnessBuddy.plans.emptyState.title")}
+                  {t("gymbro.plans.emptyState.title")}
                 </Text>
 
                 {/* Empty State Description */}
                 <Text
                   className="mb-8 text-center text-base leading-6"
-                  style={{ color: colors.fitnessBuddy.mutedForeground }}
+                  style={{ color: colors.gymbro.mutedForeground }}
                 >
-                  {t("fitnessBuddy.plans.emptyState.description")}
+                  {t("gymbro.plans.emptyState.description")}
                 </Text>
             </>)}
            
@@ -89,7 +89,7 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
             <TouchableOpacity
               className="flex-row items-center rounded-3xl px-6 py-4"
               style={{
-                backgroundColor: colors.fitnessBuddy.primary,
+                backgroundColor: colors.gymbro.primary,
                 opacity: isGeneratingPlan ? 0.6 : 1,
               }}
               onPress={onGeneratePlanPress}
@@ -97,43 +97,43 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
               activeOpacity={0.8}
               accessible
               accessibilityRole="button"
-              accessibilityLabel={`${t("fitnessBuddy.plans.generateButton.title")} ${t("fitnessBuddy.plans.generateButton.subtitle")}`}
+              accessibilityLabel={`${t("gymbro.plans.generateButton.title")} ${t("gymbro.plans.generateButton.subtitle")}`}
             >
               {isGeneratingPlan ? (
                 <ActivityIndicator
                   size="small"
-                  color={colors.fitnessBuddy.foreground}
+                  color={colors.gymbro.foreground}
                   style={{ marginRight: 12 }}
                 />
               ) : (
                 <Sparkles
                   size={20}
-                  color={colors.fitnessBuddy.foreground}
+                  color={colors.gymbro.foreground}
                   style={{ marginRight: 12 }}
                 />
               )}
               <View className="flex-1">
                 <Text
                   className="text-base font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {isGeneratingPlan
                     ? t(
-                        "fitnessBuddy.planGenerator.generating.title",
+                        "gymbro.planGenerator.generating.title",
                         "Generating Your Plan",
                       )
-                    : t("fitnessBuddy.plans.generateButton.title")}
+                    : t("gymbro.plans.generateButton.title")}
                 </Text>
                 <Text
                   className="text-sm opacity-80"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {isGeneratingPlan
                     ? t(
-                        "fitnessBuddy.planGenerator.generating.subtitle",
+                        "gymbro.planGenerator.generating.subtitle",
                         "AI is creating a personalized workout plan based on your preferences...",
                       )
-                    : t("fitnessBuddy.plans.generateButton.subtitle")}
+                    : t("gymbro.plans.generateButton.subtitle")}
                 </Text>
               </View>
             </TouchableOpacity>
@@ -150,21 +150,21 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
           <View className="mr-3 flex-1">
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.plans.title")}
+              {t("gymbro.plans.title")}
             </Text>
             <Text
               className="text-base"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.plans.subtitle", { count: plans.length })}
+              {t("gymbro.plans.subtitle", { count: plans.length })}
             </Text>
           </View>
           <TouchableOpacity
             className="flex-row items-center rounded-2xl px-4 py-3"
             style={{
-              backgroundColor: colors.fitnessBuddy.primary,
+              backgroundColor: colors.gymbro.primary,
               opacity: isGeneratingPlan ? 0.6 : 1,
             }}
             onPress={onGeneratePlanPress}
@@ -172,28 +172,28 @@ export const PlansTab: React.FC<PlansTabProps> = React.memo(
             activeOpacity={0.8}
             accessible
             accessibilityRole="button"
-            accessibilityLabel={`${t("fitnessBuddy.plans.generateButton.title")} ${t("fitnessBuddy.plans.generateButton.subtitle")}`}
+            accessibilityLabel={`${t("gymbro.plans.generateButton.title")} ${t("gymbro.plans.generateButton.subtitle")}`}
           >
             {isGeneratingPlan ? (
               <ActivityIndicator
                 size="small"
-                color={colors.fitnessBuddy.foreground}
+                color={colors.gymbro.foreground}
                 style={{ marginRight: 8 }}
               />
             ) : (
               <Sparkles
                 size={18}
-                color={colors.fitnessBuddy.foreground}
+                color={colors.gymbro.foreground}
                 style={{ marginRight: 8 }}
               />
             )}
             <Text
               className="text-sm font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {isGeneratingPlan
-                ? t("fitnessBuddy.planGenerator.generating.title", "Generating…")
-                : t("fitnessBuddy.plans.generateButton.title")}
+                ? t("gymbro.planGenerator.generating.title", "Generating…")
+                : t("gymbro.plans.generateButton.title")}
             </Text>
           </TouchableOpacity>
         </View>

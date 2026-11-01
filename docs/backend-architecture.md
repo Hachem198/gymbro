@@ -1,4 +1,4 @@
-# Fitness Buddy: MVP schema (Express + PostgreSQL)
+# Gymbro: MVP schema (Express + PostgreSQL)
 
 Simplified from the production Convex model, rebuilt as a normal relational schema.
 

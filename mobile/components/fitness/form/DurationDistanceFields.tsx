@@ -34,24 +34,24 @@ export const DurationDistanceFields: React.FC<DurationDistanceFieldsProps> = ({
         <View className="flex-1">
           <Text
             className="mb-2 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.workoutForm.duration", "Duration (minutes)")}
-            <Text style={{ color: colors.fitnessBuddy.destructive }}> *</Text>
+            {t("gymbro.workoutForm.duration", "Duration (minutes)")}
+            <Text style={{ color: colors.gymbro.destructive }}> *</Text>
           </Text>
           <View className="relative">
             <KeyboardAwareInput
               className="rounded-xl p-4 text-base"
               style={{
                 backgroundColor: disabled
-                  ? colors.fitnessBuddy.muted
-                  : colors.fitnessBuddy.card,
-                color: colors.fitnessBuddy.foreground,
+                  ? colors.gymbro.muted
+                  : colors.gymbro.card,
+                color: colors.gymbro.foreground,
                 opacity: disabled ? 0.6 : 1,
                 paddingLeft: 48,
               }}
               placeholder="30"
-              placeholderTextColor={colors.fitnessBuddy.mutedForeground}
+              placeholderTextColor={colors.gymbro.mutedForeground}
               value={durationValue?.toString() || ""}
               onChangeText={(text) => onDurationChange(Number(text))}
               editable={!disabled}
@@ -60,14 +60,14 @@ export const DurationDistanceFields: React.FC<DurationDistanceFieldsProps> = ({
             <View className="absolute left-4 top-4">
               <Icon name="time-outline"
                 size={20}
-                color={colors.fitnessBuddy.mutedForeground}
+                color={colors.gymbro.mutedForeground}
               />
             </View>
           </View>
           {durationError && (
             <Text
               className="mt-1 text-sm"
-              style={{ color: colors.fitnessBuddy.destructive }}
+              style={{ color: colors.gymbro.destructive }}
             >
               {durationError}
             </Text>
@@ -78,23 +78,23 @@ export const DurationDistanceFields: React.FC<DurationDistanceFieldsProps> = ({
         <View className="flex-1">
           <Text
             className="mb-2 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.workoutForm.distance", "Distance (km)")}
+            {t("gymbro.workoutForm.distance", "Distance (km)")}
           </Text>
           <View className="relative">
             <KeyboardAwareInput
               className="rounded-xl p-4 text-base"
               style={{
                 backgroundColor: disabled
-                  ? colors.fitnessBuddy.muted
-                  : colors.fitnessBuddy.card,
-                color: colors.fitnessBuddy.foreground,
+                  ? colors.gymbro.muted
+                  : colors.gymbro.card,
+                color: colors.gymbro.foreground,
                 opacity: disabled ? 0.6 : 1,
                 paddingLeft: 48,
               }}
               placeholder="5.0"
-              placeholderTextColor={colors.fitnessBuddy.mutedForeground}
+              placeholderTextColor={colors.gymbro.mutedForeground}
               value={distanceValue?.toString() || ""}
               onChangeText={(text) =>
                 onDistanceChange(text ? Number(text) : undefined)
@@ -105,14 +105,14 @@ export const DurationDistanceFields: React.FC<DurationDistanceFieldsProps> = ({
             <View className="absolute left-4 top-4">
               <Icon name="map-outline"
                 size={20}
-                color={colors.fitnessBuddy.mutedForeground}
+                color={colors.gymbro.mutedForeground}
               />
             </View>
           </View>
           {distanceError && (
             <Text
               className="mt-1 text-sm"
-              style={{ color: colors.fitnessBuddy.destructive }}
+              style={{ color: colors.gymbro.destructive }}
             >
               {distanceError}
             </Text>

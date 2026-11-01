@@ -26,11 +26,11 @@ export const IconInputField: React.FC<IconInputFieldProps> = ({
       <View className="mb-2 flex-row items-center">
         <Text
           className="text-base font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {label}
           {required && (
-            <Text style={{ color: colors.fitnessBuddy.destructive }}> *</Text>
+            <Text style={{ color: colors.gymbro.destructive }}> *</Text>
           )}
         </Text>
       </View>
@@ -40,14 +40,14 @@ export const IconInputField: React.FC<IconInputFieldProps> = ({
           className="rounded-xl p-4 text-base"
           style={{
             backgroundColor: disabled
-              ? colors.fitnessBuddy.muted
-              : colors.fitnessBuddy.card,
-            color: colors.fitnessBuddy.foreground,
+              ? colors.gymbro.muted
+              : colors.gymbro.card,
+            color: colors.gymbro.foreground,
             opacity: disabled ? 0.6 : 1,
             paddingLeft: icon ? 48 : 16,
           }}
           placeholder={placeholder}
-          placeholderTextColor={colors.fitnessBuddy.mutedForeground}
+          placeholderTextColor={colors.gymbro.mutedForeground}
           value={value?.toString() || ""}
           onChangeText={onChange}
           editable={!disabled}
@@ -57,7 +57,7 @@ export const IconInputField: React.FC<IconInputFieldProps> = ({
           <View className="absolute left-4 top-4">
             <Icon name={icon}
               size={20}
-              color={colors.fitnessBuddy.mutedForeground}
+              color={colors.gymbro.mutedForeground}
             />
           </View>
         )}
@@ -66,7 +66,7 @@ export const IconInputField: React.FC<IconInputFieldProps> = ({
       {error && (
         <Text
           className="mt-1 text-sm"
-          style={{ color: colors.fitnessBuddy.destructive }}
+          style={{ color: colors.gymbro.destructive }}
         >
           {error}
         </Text>

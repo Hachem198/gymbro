@@ -56,7 +56,7 @@ export function BirthYearStep({
       <OnBoardingStep.Progress total={totalSteps} current={currentStep} />
 
       <OnBoardingStep.Title>
-        {t("fitnessBuddy.onboarding.birthYear.title")}
+        {t("gymbro.onboarding.birthYear.title")}
       </OnBoardingStep.Title>
 
       <OnBoardingStep.Content>
@@ -77,7 +77,7 @@ export function BirthYearStep({
                   className="mb-4 text-sm font-medium"
                   style={{ color: colors.textSecondary }}
                 >
-                  {t("fitnessBuddy.onboarding.birthYear.yearOfBirth")}
+                  {t("gymbro.onboarding.birthYear.yearOfBirth")}
                 </Text>
 
                 {/* Year Display */}
@@ -85,7 +85,7 @@ export function BirthYearStep({
                   <Text
                     className="text-6xl font-light"
                     style={{
-                      color: colors.fitnessBuddy.foreground,
+                      color: colors.gymbro.foreground,
                     }}
                   >
                     {formatYear(getCurrentYear())}
@@ -98,25 +98,25 @@ export function BirthYearStep({
                     className="text-sm font-medium"
                     style={{ color: colors.textSecondary }}
                   >
-                    {t("fitnessBuddy.onboarding.birthYear.tapToChange")}
+                    {t("gymbro.onboarding.birthYear.tapToChange")}
                   </Text>
                   <View className="ml-2 flex-row space-x-1">
                     <View
                       className="h-1 w-1 rounded-full"
                       style={{
-                        backgroundColor: colors.fitnessBuddy.primary + "60",
+                        backgroundColor: colors.gymbro.primary + "60",
                       }}
                     />
                     <View
                       className="h-1 w-1 rounded-full"
                       style={{
-                        backgroundColor: colors.fitnessBuddy.primary + "40",
+                        backgroundColor: colors.gymbro.primary + "40",
                       }}
                     />
                     <View
                       className="h-1 w-1 rounded-full"
                       style={{
-                        backgroundColor: colors.fitnessBuddy.primary + "20",
+                        backgroundColor: colors.gymbro.primary + "20",
                       }}
                     />
                   </View>
@@ -127,7 +127,7 @@ export function BirthYearStep({
 
           {/* Helper text */}
           <OnBoardingStep.HelperText>
-            {t("fitnessBuddy.onboarding.birthYear.helperText")}
+            {t("gymbro.onboarding.birthYear.helperText")}
           </OnBoardingStep.HelperText>
         </View>
       </OnBoardingStep.Content>
@@ -138,20 +138,20 @@ export function BirthYearStep({
         isNextEnabled={!!yearOfBirth && parseInt(yearOfBirth) >= 1900}
         totalSteps={totalSteps}
         step={currentStep}
-        nextLabel={t("fitnessBuddy.onboarding.next")}
-        finishLabel={t("fitnessBuddy.onboarding.finish")}
+        nextLabel={t("gymbro.onboarding.next")}
+        finishLabel={t("gymbro.onboarding.finish")}
       />
 
       <DatePickerBottomSheet
         ref={datePickerRef}
-        title={t("fitnessBuddy.onboarding.birthYear.selectYear")}
+        title={t("gymbro.onboarding.birthYear.selectYear")}
         mode="date"
         value={getCurrentDate()}
         minimumDate={minimumDate}
         maximumDate={maximumDate}
         onApply={handleDateSelect}
-        cancelLabel={t("fitnessBuddy.onboarding.birthYear.cancel")}
-        applyLabel={t("fitnessBuddy.onboarding.birthYear.apply")}
+        cancelLabel={t("gymbro.onboarding.birthYear.cancel")}
+        applyLabel={t("gymbro.onboarding.birthYear.apply")}
       />
     </OnBoardingStep>
   );

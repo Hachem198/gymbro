@@ -21,19 +21,19 @@ export const CollapsibleSection: React.FC<CollapsibleSectionProps> = ({
     <View className="mb-6">
       <TouchableOpacity
         className="flex-row items-center justify-between rounded-xl p-4"
-        style={{ backgroundColor: colors.fitnessBuddy.card }}
+        style={{ backgroundColor: colors.gymbro.card }}
         onPress={() => setIsExpanded(!isExpanded)}
         activeOpacity={0.7}
       >
         <Text
           className="text-base font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {title}
         </Text>
         <Icon name={isExpanded ? "chevron-up" : "chevron-down"}
           size={20}
-          color={colors.fitnessBuddy.mutedForeground}
+          color={colors.gymbro.mutedForeground}
         />
       </TouchableOpacity>
 

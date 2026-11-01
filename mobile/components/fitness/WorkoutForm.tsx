@@ -107,16 +107,16 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
         {fromCompletedExercise && (
           <View
             className="mb-4 rounded-xl p-4"
-            style={{ backgroundColor: colors.fitnessBuddy.muted }}
+            style={{ backgroundColor: colors.gymbro.muted }}
           >
             <Text
               className="text-sm leading-5"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               <Text style={{ color: "#10B981", fontWeight: "600" }}>
-                {t("fitnessBuddy.workoutForm.bravoMessage")}{" "}
+                {t("gymbro.workoutForm.bravoMessage")}{" "}
               </Text>
-              {t("fitnessBuddy.workoutForm.saveStatsMessage")}
+              {t("gymbro.workoutForm.saveStatsMessage")}
             </Text>
           </View>
         )}
@@ -151,7 +151,7 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
         {/* Advanced Measures - Collapsible */}
         <CollapsibleSection
           title={t(
-            "fitnessBuddy.workoutForm.advancedMeasures",
+            "gymbro.workoutForm.advancedMeasures",
             "Mesures avancées",
           )}
         >
@@ -163,7 +163,7 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
           />
           <IconInputField
             label={t(
-              "fitnessBuddy.workoutForm.heartRateAvg",
+              "gymbro.workoutForm.heartRateAvg",
               "Average Heart Rate (bpm)",
             )}
             value={formData.heartRateAvg}
@@ -176,7 +176,7 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
 
           <IconInputField
             label={t(
-              "fitnessBuddy.workoutForm.heartRateMax",
+              "gymbro.workoutForm.heartRateMax",
               "Max Heart Rate (bpm)",
             )}
             value={formData.heartRateMax}
@@ -189,7 +189,7 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
 
           <IconInputField
             label={t(
-              "fitnessBuddy.workoutForm.averageSpeed",
+              "gymbro.workoutForm.averageSpeed",
               "Average Speed (km/h)",
             )}
             value={formData.averageSpeed}
@@ -202,11 +202,11 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
 
           {/* Notes */}
           <IconInputField
-            label={t("fitnessBuddy.workoutForm.notes", "Notes")}
+            label={t("gymbro.workoutForm.notes", "Notes")}
             value={notes}
             onChange={(value) => setNotes(value.toString())}
             placeholder={t(
-              "fitnessBuddy.workoutForm.notesPlaceholder",
+              "gymbro.workoutForm.notesPlaceholder",
               "How did it go?",
             )}
             icon="file-text"
@@ -221,8 +221,8 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
         <TouchableOpacity
           className="flex-1 rounded-lg border p-4"
           style={{
-            borderColor: colors.fitnessBuddy.border,
-            backgroundColor: colors.fitnessBuddy.background,
+            borderColor: colors.gymbro.border,
+            backgroundColor: colors.gymbro.background,
           }}
           onPress={onCancel}
           disabled={isLoading}
@@ -230,7 +230,7 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
         >
           <Text
             className="text-center text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {t("common.cancel", "Annuler")}
           </Text>
@@ -239,7 +239,7 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
         <TouchableOpacity
           className="flex-1 rounded-lg p-4"
           style={{
-            backgroundColor: colors.fitnessBuddy.primary,
+            backgroundColor: colors.gymbro.primary,
             opacity: !formData.durationMin || isLoading ? 0.5 : 1,
           }}
           onPress={handleSubmit}
@@ -248,18 +248,18 @@ export const WorkoutForm: React.FC<WorkoutFormProps> = ({
         >
           <Text
             className="text-center text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.primaryForeground }}
+            style={{ color: colors.gymbro.primaryForeground }}
           >
             {isLoading
-              ? t("fitnessBuddy.workoutForm.saving", "Saving...")
-              : t("fitnessBuddy.workoutForm.save", "Enregistrer la séance")}
+              ? t("gymbro.workoutForm.saving", "Saving...")
+              : t("gymbro.workoutForm.save", "Enregistrer la séance")}
           </Text>
         </TouchableOpacity>
       </View>
 
       <DatePickerBottomSheet
         ref={datePickerRef}
-        title={t("fitnessBuddy.workoutForm.date", "Date")}
+        title={t("gymbro.workoutForm.date", "Date")}
         mode="date"
         value={selectedDate}
         onApply={handleDateChange}

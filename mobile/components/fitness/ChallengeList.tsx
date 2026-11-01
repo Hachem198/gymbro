@@ -96,42 +96,42 @@ export const ChallengeList: React.FC<ChallengeListProps> = ({
     <View className="flex-1 items-center justify-center px-8 py-16">
       <View
         className="mb-6 rounded-3xl p-6"
-        style={{ backgroundColor: colors.fitnessBuddy.muted + "20" }}
+        style={{ backgroundColor: colors.gymbro.muted + "20" }}
       >
-        <Target size={48} color={colors.fitnessBuddy.mutedForeground} />
+        <Target size={48} color={colors.gymbro.mutedForeground} />
       </View>
       <Text
         className="mb-2 text-xl font-bold"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
-        {t("fitnessBuddy.challenge.empty.title", "No Challenges Yet")}
+        {t("gymbro.challenge.empty.title", "No Challenges Yet")}
       </Text>
       <Text
         className="mb-6 text-center text-base"
-        style={{ color: colors.fitnessBuddy.mutedForeground }}
+        style={{ color: colors.gymbro.mutedForeground }}
       >
         {t(
-          "fitnessBuddy.challenge.empty.description",
+          "gymbro.challenge.empty.description",
           "Create your first fitness challenge to start tracking your progress and staying motivated!",
         )}
       </Text>
       <TouchableOpacity
         className="rounded-2xl px-6 py-4"
-        style={{ backgroundColor: colors.fitnessBuddy.primary }}
+        style={{ backgroundColor: colors.gymbro.primary }}
         onPress={handleAddChallenge}
         accessibilityRole="button"
         accessibilityLabel={t(
-          "fitnessBuddy.challenge.empty.cta",
+          "gymbro.challenge.empty.cta",
           "Create Challenge",
         )}
       >
         <View className="flex-row items-center gap-2">
-          <Plus size={20} color={colors.fitnessBuddy.foreground} />
+          <Plus size={20} color={colors.gymbro.foreground} />
           <Text
             className="text-base font-medium"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.challenge.empty.cta", "Create Challenge")}
+            {t("gymbro.challenge.empty.cta", "Create Challenge")}
           </Text>
         </View>
       </TouchableOpacity>
@@ -148,21 +148,21 @@ export const ChallengeList: React.FC<ChallengeListProps> = ({
           <View className="mx-4 mb-4 flex-row items-center justify-between">
             <Text
               className="text-2xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.challenge.listTitle", "My Challenges")}
+              {t("gymbro.challenge.listTitle", "My Challenges")}
             </Text>
             <TouchableOpacity
               className="rounded-2xl p-3"
-              style={{ backgroundColor: colors.fitnessBuddy.primary }}
+              style={{ backgroundColor: colors.gymbro.primary }}
               onPress={handleAddChallenge}
               accessibilityRole="button"
               accessibilityLabel={t(
-                "fitnessBuddy.challenge.actions.add",
+                "gymbro.challenge.actions.add",
                 "Add Challenge",
               )}
             >
-              <Plus size={24} color={colors.fitnessBuddy.foreground} />
+              <Plus size={24} color={colors.gymbro.foreground} />
             </TouchableOpacity>
           </View>
 

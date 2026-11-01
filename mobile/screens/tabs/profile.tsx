@@ -14,13 +14,13 @@ export const ProfileTab: React.FC = React.memo(() => {
   return (
     <View
       className="flex-1 p-4 pb-24"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
     >
       <Text
         className="text-3xl font-bold"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
-        {t("fitnessBuddy.tabs.profile", "Profile")}
+        {t("gymbro.tabs.profile", "Profile")}
       </Text>
     </View>
   );

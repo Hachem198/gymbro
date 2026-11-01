@@ -38,23 +38,23 @@ export const FoodItem: React.FC<FoodItemProps> = ({
       className="mb-2 rounded-xl p-3"
       style={{
         backgroundColor: isSelected
-          ? colors.fitnessBuddy.primary + "20"
-          : colors.fitnessBuddy.card,
+          ? colors.gymbro.primary + "20"
+          : colors.gymbro.card,
         borderWidth: isSelected ? 1 : 0,
-        borderColor: isSelected ? colors.fitnessBuddy.primary : "transparent",
+        borderColor: isSelected ? colors.gymbro.primary : "transparent",
       }}
     >
       <View className="flex-row items-center justify-between">
         <View className="flex-1">
           <Text
             className="text-sm font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {name}
           </Text>
           <Text
             className="text-xs"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
             {quantity} {unit}
           </Text>
@@ -65,15 +65,15 @@ export const FoodItem: React.FC<FoodItemProps> = ({
             <View className="mr-3 items-center">
               <Text
                 className="text-xs font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {calories}
               </Text>
               <Text
                 className="text-xs"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.nutrition.caloriesShort", "cal")}
+                {t("gymbro.nutrition.caloriesShort", "cal")}
               </Text>
             </View>
           )}
@@ -83,18 +83,18 @@ export const FoodItem: React.FC<FoodItemProps> = ({
               onPress={onRemove}
               className="ml-2 h-6 w-6 items-center justify-center rounded-full"
               style={{
-                backgroundColor: colors.fitnessBuddy.destructive + "20",
+                backgroundColor: colors.gymbro.destructive + "20",
               }}
               activeOpacity={0.7}
             >
-              <X size={14} color={colors.fitnessBuddy.destructive} />
+              <X size={14} color={colors.gymbro.destructive} />
             </TouchableOpacity>
           )}
 
           {onPress && !onRemove && (
             <ChevronRight
               size={16}
-              color={colors.fitnessBuddy.mutedForeground}
+              color={colors.gymbro.mutedForeground}
             />
           )}
         </View>
@@ -109,9 +109,9 @@ export const FoodItem: React.FC<FoodItemProps> = ({
               </Text>
               <Text
                 className="text-xs"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.nutrition.protein", "Protein")}
+                {t("gymbro.nutrition.protein", "Protein")}
               </Text>
             </View>
           )}
@@ -122,9 +122,9 @@ export const FoodItem: React.FC<FoodItemProps> = ({
               </Text>
               <Text
                 className="text-xs"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.nutrition.carbs", "Carbs")}
+                {t("gymbro.nutrition.carbs", "Carbs")}
               </Text>
             </View>
           )}
@@ -135,9 +135,9 @@ export const FoodItem: React.FC<FoodItemProps> = ({
               </Text>
               <Text
                 className="text-xs"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
-                {t("fitnessBuddy.nutrition.fat", "Fat")}
+                {t("gymbro.nutrition.fat", "Fat")}
               </Text>
             </View>
           )}

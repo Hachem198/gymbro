@@ -75,7 +75,7 @@ export const useWorkoutForm = ({
         onSuccess?.();
       } catch (error: unknown) {
         onError?.(
-          t("fitnessBuddy.errors.saveWorkout", "Failed to save workout"),
+          t("gymbro.errors.saveWorkout", "Failed to save workout"),
         );
         console.error("Error submitting workout:", error);
       } finally {
@@ -151,7 +151,7 @@ export const useWorkoutForm = ({
       console.error("Photo workout extract is disabled in the standalone app");
       onError?.(
         t(
-          "fitnessBuddy.errors.processImages",
+          "gymbro.errors.processImages",
           "Photo import is not available in this app",
         ),
       );

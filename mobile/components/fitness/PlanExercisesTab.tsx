@@ -4,9 +4,9 @@ import { useFitnessStore } from "../../lib/fitness-store";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
 import type {
-  FitnessBuddyPlan,
+  GymbroPlan,
   FitnessPlanExercise,
-  FitnessBuddyScheduleWorkout,
+  GymbroScheduleWorkout,
 } from "@/lib/types/fitness";
 import { ExerciseCard } from "./ExerciseCard";
 import {
@@ -15,7 +15,7 @@ import {
 } from "./exercise-details";
 
 interface PlanExercisesTabProps {
-  plan: FitnessBuddyPlan;
+  plan: GymbroPlan;
   onExerciseCompleted?: () => void;
 }
 
@@ -29,11 +29,11 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
   const [selectedExercise, setSelectedExercise] =
     useState<FitnessPlanExercise | null>(null);
   const [selectedWorkout, setSelectedWorkout] =
-    useState<FitnessBuddyScheduleWorkout | null>(null);
+    useState<GymbroScheduleWorkout | null>(null);
 
   const handleExercisePress = (
     exercise: FitnessPlanExercise,
-    workout?: FitnessBuddyScheduleWorkout,
+    workout?: GymbroScheduleWorkout,
   ) => {
     setSelectedExercise(exercise);
     setSelectedWorkout(workout || null);
@@ -87,9 +87,9 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
       <View className="flex-1 items-center justify-center px-6">
         <Text
           className="text-center text-lg"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
-          {t("fitnessBuddy.plans.loading")}
+          {t("gymbro.plans.loading")}
         </Text>
       </View>
     );
@@ -103,7 +103,7 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
     <>
       <ScrollView
         className="flex-1"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
         showsVerticalScrollIndicator={false}
       >
         <View className="px-6 py-4">
@@ -112,20 +112,20 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
               {/* Week Header */}
               <View
                 className="mb-4 rounded-2xl p-4"
-                style={{ backgroundColor: colors.fitnessBuddy.card }}
+                style={{ backgroundColor: colors.gymbro.card }}
               >
                 <Text
                   className="text-xl font-bold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
-                  {t("fitnessBuddy.exerciseDetails.week")} {weekNumber}
+                  {t("gymbro.exerciseDetails.week")} {weekNumber}
                 </Text>
                 <Text
                   className="text-sm"
-                  style={{ color: colors.fitnessBuddy.mutedForeground }}
+                  style={{ color: colors.gymbro.mutedForeground }}
                 >
                   {workoutsByWeek[weekNumber].length}{" "}
-                  {t("fitnessBuddy.exerciseDetails.workouts")}
+                  {t("gymbro.exerciseDetails.workouts")}
                 </Text>
               </View>
 
@@ -141,14 +141,14 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                     <View className="mb-2 flex-row items-center justify-between">
                       <Text
                         className="text-base font-bold"
-                        style={{ color: colors.fitnessBuddy.foreground }}
+                        style={{ color: colors.gymbro.foreground }}
                       >
-                        {t("fitnessBuddy.exerciseDetails.day")} {index + 1} •{" "}
+                        {t("gymbro.exerciseDetails.day")} {index + 1} •{" "}
                         {dayName}
                       </Text>
                       <Text
                         className="text-xs font-semibold"
-                        style={{ color: colors.fitnessBuddy.mutedForeground }}
+                        style={{ color: colors.gymbro.mutedForeground }}
                       >
                         {dateStr}
                       </Text>
@@ -157,14 +157,14 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                     {/* Consolidated workout card */}
                     <View
                       className="rounded-2xl p-4"
-                      style={{ backgroundColor: colors.fitnessBuddy.card }}
+                      style={{ backgroundColor: colors.gymbro.card }}
                     >
                       {/* Workout title and status */}
                       <View className="mb-3 flex-row items-center justify-between">
                         <Text
                           className="flex-1 pr-3 text-base font-semibold"
                           numberOfLines={1}
-                          style={{ color: colors.fitnessBuddy.foreground }}
+                          style={{ color: colors.gymbro.foreground }}
                         >
                           {workout.name}
                         </Text>
@@ -172,21 +172,21 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                           className="rounded-full px-3 py-1"
                           style={{
                             backgroundColor: workout.completed
-                              ? colors.fitnessBuddy.primary
-                              : colors.fitnessBuddy.muted,
+                              ? colors.gymbro.primary
+                              : colors.gymbro.muted,
                           }}
                         >
                           <Text
                             className="text-xs font-bold"
                             style={{
                               color: workout.completed
-                                ? colors.fitnessBuddy.foreground
-                                : colors.fitnessBuddy.mutedForeground,
+                                ? colors.gymbro.foreground
+                                : colors.gymbro.mutedForeground,
                             }}
                           >
                             {workout.completed
-                              ? t("fitnessBuddy.exerciseDetails.completed")
-                              : t("fitnessBuddy.exerciseDetails.pending")}
+                              ? t("gymbro.exerciseDetails.completed")
+                              : t("gymbro.exerciseDetails.pending")}
                           </Text>
                         </View>
                       </View>
@@ -195,16 +195,16 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                       <View className="mb-3 flex-row items-center justify-between">
                         <Text
                           className="text-xs font-medium"
-                          style={{ color: colors.fitnessBuddy.mutedForeground }}
+                          style={{ color: colors.gymbro.mutedForeground }}
                         >
-                          {t("fitnessBuddy.exerciseDetails.duration")}
+                          {t("gymbro.exerciseDetails.duration")}
                         </Text>
                         <Text
                           className="text-xs font-bold"
-                          style={{ color: colors.fitnessBuddy.foreground }}
+                          style={{ color: colors.gymbro.foreground }}
                         >
                           {workout.durationMin}{" "}
-                          {t("fitnessBuddy.exerciseDetails.min")}
+                          {t("gymbro.exerciseDetails.min")}
                         </Text>
                       </View>
                       {workout.targetKm && (
@@ -212,17 +212,17 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                           <Text
                             className="text-xs font-medium"
                             style={{
-                              color: colors.fitnessBuddy.mutedForeground,
+                              color: colors.gymbro.mutedForeground,
                             }}
                           >
-                            {t("fitnessBuddy.exerciseDetails.target")}
+                            {t("gymbro.exerciseDetails.target")}
                           </Text>
                           <Text
                             className="text-xs font-bold"
-                            style={{ color: colors.fitnessBuddy.foreground }}
+                            style={{ color: colors.gymbro.foreground }}
                           >
                             {t(
-                              "fitnessBuddy.exerciseDetails.kilometers",
+                              "gymbro.exerciseDetails.kilometers",
                               "{{distance}} km",
                               { distance: workout.targetKm },
                             )}
@@ -253,9 +253,9 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                       {workout.notes && (
                         <Text
                           className="mt-2 text-xs"
-                          style={{ color: colors.fitnessBuddy.mutedForeground }}
+                          style={{ color: colors.gymbro.mutedForeground }}
                         >
-                          {t("fitnessBuddy.exerciseDetails.notes")}:{" "}
+                          {t("gymbro.exerciseDetails.notes")}:{" "}
                           {workout.notes}
                         </Text>
                       )}

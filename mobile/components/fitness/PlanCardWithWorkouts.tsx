@@ -1,10 +1,10 @@
 import React from "react";
 import { useFitnessStore } from "../../lib/fitness-store";
 import { PlanCard } from "./PlanCard";
-import type { FitnessBuddyPlan } from "@/lib/types/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 
 interface PlanCardWithWorkoutsProps {
-  plan: FitnessBuddyPlan;
+  plan: GymbroPlan;
   onPress?: () => void;
 }
 

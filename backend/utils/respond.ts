@@ -2,7 +2,7 @@
  * Writes the shared ApiResponse envelope and ends the request.
  * Controllers call this instead of res.json so every route uses the same shape.
  */
-import { apiFailure, apiSuccess } from "@fitness-buddy/models";
+import { apiFailure, apiSuccess } from "@gymbro/models";
 import type { Response } from "express";
 
 export function sendSuccess<T>(

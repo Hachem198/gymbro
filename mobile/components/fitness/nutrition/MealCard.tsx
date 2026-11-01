@@ -48,7 +48,7 @@ export const MealCard: React.FC<MealCardProps> = ({
   const CardContent = () => (
     <View
       className="mb-3 rounded-2xl p-4"
-      style={{ backgroundColor: colors.fitnessBuddy.card }}
+      style={{ backgroundColor: colors.gymbro.card }}
     >
       <View className="mb-3 flex-row items-center justify-between">
         <View className="flex-row items-center">
@@ -60,14 +60,14 @@ export const MealCard: React.FC<MealCardProps> = ({
           </View>
           <Text
             className="text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {meal.name}
           </Text>
         </View>
         <Text
           className="text-xs font-medium"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {meal.foods.length} items
         </Text>
@@ -78,11 +78,11 @@ export const MealCard: React.FC<MealCardProps> = ({
           <View
             key={index}
             className="flex-row items-center justify-between rounded-lg p-2"
-            style={{ backgroundColor: colors.fitnessBuddy.muted + "30" }}
+            style={{ backgroundColor: colors.gymbro.muted + "30" }}
           >
             <Text
               className="flex-1 text-sm font-medium"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {food.name}
             </Text>

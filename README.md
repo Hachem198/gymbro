@@ -1,4 +1,4 @@
-# Fitness Buddy
+# Gymbro
 
 Expo app (`mobile`), Express API (`backend`), and shared types (`models`). pnpm workspace. Postgres runs on your machine.
 
@@ -30,10 +30,10 @@ cp backend/.env.example backend/.env
 The API reads `DATABASE_URL` from `backend/.env`:
 
 ```
-postgresql://postgres:postgres@localhost:5432/fitness_buddy
+postgresql://postgres:postgres@localhost:5432/gymbro
 ```
 
-Create a `postgres` role with password `postgres`, and a database named `fitness_buddy`. The schema has no tables yet. The server only checks that it can connect (`SELECT 1`), so an empty database is enough.
+Create a `postgres` role with password `postgres`, and a database named `gymbro`. The schema has no tables yet. The server only checks that it can connect (`SELECT 1`), so an empty database is enough.
 
 ### macOS (Homebrew)
 
@@ -46,7 +46,7 @@ export PATH="/opt/homebrew/opt/postgresql@16/bin:$PATH"
 
 createuser -s postgres
 psql -d postgres -c "ALTER USER postgres WITH PASSWORD 'postgres';"
-createdb -O postgres fitness_buddy
+createdb -O postgres gymbro
 ```
 
 Put that `PATH` line in `~/.zshrc` if `psql` is not found in a new shell.
@@ -57,7 +57,7 @@ Put that `PATH` line in `~/.zshrc` if `psql` is not found in a new shell.
 sudo apt update
 sudo apt install postgresql postgresql-contrib
 sudo -u postgres psql -c "ALTER USER postgres WITH PASSWORD 'postgres';"
-sudo -u postgres createdb fitness_buddy
+sudo -u postgres createdb gymbro
 ```
 
 `localhost` connects over TCP. Ubuntu’s default `pg_hba.conf` uses `scram-sha-256` for `127.0.0.1`, which matches the password above.
@@ -67,10 +67,10 @@ sudo -u postgres createdb fitness_buddy
 Install PostgreSQL 16 from [the official installer](https://www.postgresql.org/download/windows/). Set the superuser password to `postgres` during setup, leave the port at `5432`, then:
 
 ```bash
-psql -U postgres -c "CREATE DATABASE fitness_buddy;"
+psql -U postgres -c "CREATE DATABASE gymbro;"
 ```
 
-If your local user or password is different, change `DATABASE_URL` in `backend/.env`. Keep the database name `fitness_buddy`.
+If your local user or password is different, change `DATABASE_URL` in `backend/.env`. Keep the database name `gymbro`.
 
 ## Run
 
@@ -100,9 +100,9 @@ pnpm typecheck
 
 | Path | What |
 | --- | --- |
-| `mobile/` | Expo 53 app (`@fitness-buddy/mobile`) |
-| `backend/` | Express + Prisma (`@fitness-buddy/backend`). Entry is `backend/index.ts`. |
-| `models/` | Shared types (`@fitness-buddy/models`) |
+| `mobile/` | Expo 53 app (`@gymbro/mobile`) |
+| `backend/` | Express + Prisma (`@gymbro/backend`). Entry is `backend/index.ts`. |
+| `models/` | Shared types (`@gymbro/models`) |
 | `backend/.env` | `PORT` (default `4000`) and `DATABASE_URL`. Gitignored. |
 | `backend/prisma/schema.prisma` | Database schema. Client output is `backend/generated/`, also gitignored. |
 

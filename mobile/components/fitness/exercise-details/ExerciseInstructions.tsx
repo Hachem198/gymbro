@@ -15,7 +15,7 @@ export const ExerciseInstructions: React.FC<ExerciseInstructionsProps> = ({
   const colors = useThemeColors();
   const { t } = useTranslation();
   const resolvedTitle =
-    title ?? t("fitnessBuddy.exerciseDetails.instructions", "Instructions");
+    title ?? t("gymbro.exerciseDetails.instructions", "Instructions");
 
   if (!instructions || instructions.length === 0) {
     return null;
@@ -25,7 +25,7 @@ export const ExerciseInstructions: React.FC<ExerciseInstructionsProps> = ({
     <View>
       <Text
         className="mb-3 text-lg font-bold"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
         {resolvedTitle}
       </Text>
@@ -35,11 +35,11 @@ export const ExerciseInstructions: React.FC<ExerciseInstructionsProps> = ({
             <View className="mr-3 mt-1">
               <View
                 className="h-6 w-6 items-center justify-center rounded-full"
-                style={{ backgroundColor: colors.fitnessBuddy.primary + "20" }}
+                style={{ backgroundColor: colors.gymbro.primary + "20" }}
               >
                 <Text
                   className="text-xs font-bold"
-                  style={{ color: colors.fitnessBuddy.primary }}
+                  style={{ color: colors.gymbro.primary }}
                 >
                   {index + 1}
                 </Text>
@@ -47,7 +47,7 @@ export const ExerciseInstructions: React.FC<ExerciseInstructionsProps> = ({
             </View>
             <Text
               className="flex-1 text-sm leading-6"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {instruction}
             </Text>

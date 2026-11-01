@@ -31,7 +31,7 @@ export function HealthConditionStep({
         <OnBoardingStep.Progress total={totalSteps} current={currentStep} />
         {/* Title */}
         <OnBoardingStep.Title>
-          {t("fitnessBuddy.onboarding.healthCondition.title")}
+          {t("gymbro.onboarding.healthCondition.title")}
         </OnBoardingStep.Title>
 
         {/* Input Section */}
@@ -47,7 +47,7 @@ export function HealthConditionStep({
             value={healthCondition}
             onChangeText={onHealthConditionChange}
             placeholder={t(
-              "fitnessBuddy.onboarding.healthCondition.placeholder",
+              "gymbro.onboarding.healthCondition.placeholder",
             )}
             placeholderTextColor={colors.textSecondary + "80"}
             multiline
@@ -58,7 +58,7 @@ export function HealthConditionStep({
 
         {/* Helper text */}
         <OnBoardingStep.HelperText>
-          {t("fitnessBuddy.onboarding.healthCondition.helperText")}
+          {t("gymbro.onboarding.healthCondition.helperText")}
         </OnBoardingStep.HelperText>
         <OnBoardingStep.Actions
           onNext={onNext}
@@ -66,8 +66,8 @@ export function HealthConditionStep({
           isNextEnabled={true}
           totalSteps={totalSteps}
           step={currentStep}
-          nextLabel={t("fitnessBuddy.onboarding.next")}
-          finishLabel={t("fitnessBuddy.onboarding.finish")}
+          nextLabel={t("gymbro.onboarding.next")}
+          finishLabel={t("gymbro.onboarding.finish")}
         />
       </OnBoardingStep>
     </KeyboardAvoidingView>

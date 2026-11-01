@@ -30,18 +30,18 @@ export const StatsTab: React.FC = React.memo(() => {
   const stats = statsData?.stats;
   const workouts = statsData?.workouts || [];
 
-  const unitMinutes = t("fitnessBuddy.stats.units.minutes", "min");
-  const unitCalories = t("fitnessBuddy.stats.units.calories", "kcal");
-  const unitKilometers = t("fitnessBuddy.stats.units.kilometers", "km");
+  const unitMinutes = t("gymbro.stats.units.minutes", "min");
+  const unitCalories = t("gymbro.stats.units.calories", "kcal");
+  const unitKilometers = t("gymbro.stats.units.kilometers", "km");
   const unitKilometersPerHour = t(
-    "fitnessBuddy.stats.units.kilometersPerHour",
+    "gymbro.stats.units.kilometersPerHour",
     "km/h",
   );
   const unitMinutesPerKilometer = t(
-    "fitnessBuddy.stats.units.minutesPerKilometer",
+    "gymbro.stats.units.minutesPerKilometer",
     "min/km",
   );
-  const unitBpm = t("fitnessBuddy.stats.units.bpm", "bpm");
+  const unitBpm = t("gymbro.stats.units.bpm", "bpm");
 
   const handlePeriodChange = (period: PeriodType) => {
     setSelectedPeriod(period);
@@ -58,12 +58,12 @@ export const StatsTab: React.FC = React.memo(() => {
   return (
     <ScrollView
       className="flex-1"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
       refreshControl={
         <RefreshControl
           refreshing={false}
           onRefresh={onRefresh}
-          tintColor={colors.fitnessBuddy.primary}
+          tintColor={colors.gymbro.primary}
         />
       }
       showsVerticalScrollIndicator={false}
@@ -73,15 +73,15 @@ export const StatsTab: React.FC = React.memo(() => {
         <View className="mb-6">
           <Text
             className="mb-2 text-3xl font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.stats.title", "Statistics")}
+            {t("gymbro.stats.title", "Statistics")}
           </Text>
           <Text
             className="text-base"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.stats.description", "Track your fitness progress")}
+            {t("gymbro.stats.description", "Track your fitness progress")}
           </Text>
         </View>
 
@@ -96,7 +96,7 @@ export const StatsTab: React.FC = React.memo(() => {
         {/* Loading State */}
         {isLoading ? (
           <View className="flex-1 items-center justify-center py-12">
-            <Text style={{ color: colors.fitnessBuddy.mutedForeground }}>
+            <Text style={{ color: colors.gymbro.mutedForeground }}>
               {t("common.loading", "Loading...")}
             </Text>
           </View>
@@ -106,16 +106,16 @@ export const StatsTab: React.FC = React.memo(() => {
             <View className="mb-6">
               <Text
                 className="mb-3 text-lg font-bold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
-                {t("fitnessBuddy.stats.overviewSection", "Overview")}
+                {t("gymbro.stats.overviewSection", "Overview")}
               </Text>
 
               <View className="mb-3 flex-row gap-3">
               <StatsCard
                 icon={Clock}
                 label={t(
-                  "fitnessBuddy.stats.metrics.duration",
+                  "gymbro.stats.metrics.duration",
                   "Duration",
                 )}
                 value={Math.round(stats?.durationMin || 0)}
@@ -125,7 +125,7 @@ export const StatsTab: React.FC = React.memo(() => {
               <StatsCard
                 icon={Flame}
                 label={t(
-                  "fitnessBuddy.stats.metrics.calories",
+                  "gymbro.stats.metrics.calories",
                   "Calories",
                 )}
                 value={Math.round(stats?.caloriesBurned || 0)}
@@ -138,7 +138,7 @@ export const StatsTab: React.FC = React.memo(() => {
               <StatsCard
                 icon={TrendingUp}
                 label={t(
-                  "fitnessBuddy.stats.metrics.distance",
+                  "gymbro.stats.metrics.distance",
                   "Distance",
                 )}
                 value={(stats?.distanceKm || 0).toFixed(2)}
@@ -148,7 +148,7 @@ export const StatsTab: React.FC = React.memo(() => {
               <StatsCard
                 icon={Activity}
                 label={t(
-                  "fitnessBuddy.stats.metrics.workouts",
+                  "gymbro.stats.metrics.workouts",
                   "Workouts",
                 )}
                 value={stats?.workouts || 0}
@@ -160,7 +160,7 @@ export const StatsTab: React.FC = React.memo(() => {
               <StatsCard
                 icon={Footprints}
                 label={t(
-                  "fitnessBuddy.stats.metrics.steps",
+                  "gymbro.stats.metrics.steps",
                   "Steps",
                 )}
                 value={Math.round(stats?.steps || 0).toLocaleString()}
@@ -169,7 +169,7 @@ export const StatsTab: React.FC = React.memo(() => {
               <StatsCard
                 icon={Heart}
                 label={t(
-                  "fitnessBuddy.stats.metrics.avgHeartRate",
+                  "gymbro.stats.metrics.avgHeartRate",
                   "Avg Heart Rate",
                 )}
                 value={Math.round(stats?.heartRateAvg || 0)}
@@ -186,7 +186,7 @@ export const StatsTab: React.FC = React.memo(() => {
                     {(stats.averageSpeed ?? 0) > 0 && (
                       <StatsCard
                         icon={TrendingUp}
-                        label={t("fitnessBuddy.stats.avgSpeed", "Avg Speed")}
+                        label={t("gymbro.stats.avgSpeed", "Avg Speed")}
                         value={(stats.averageSpeed ?? 0).toFixed(1)}
                         unit={unitKilometersPerHour}
                         iconColor="#06B6D4"
@@ -195,7 +195,7 @@ export const StatsTab: React.FC = React.memo(() => {
                     {(stats.averagePace ?? 0) > 0 && (
                       <StatsCard
                         icon={Clock}
-                        label={t("fitnessBuddy.stats.avgPace", "Avg Pace")}
+                        label={t("gymbro.stats.avgPace", "Avg Pace")}
                         value={(stats.averagePace ?? 0).toFixed(1)}
                         unit={unitMinutesPerKilometer}
                         iconColor="#6366F1"
@@ -213,21 +213,21 @@ export const StatsTab: React.FC = React.memo(() => {
                 <View className="mb-6">
                   <Text
                     className="mb-3 text-lg font-bold"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
-                    {t("fitnessBuddy.stats.activities", "Activities")}
+                    {t("gymbro.stats.activities", "Activities")}
                   </Text>
                   <View
                     className="rounded-2xl p-4"
                     style={{
-                      backgroundColor: colors.fitnessBuddy.card,
+                      backgroundColor: colors.gymbro.card,
                     }}
                   >
                     {Object.entries(stats.activities)
                       .filter(([_, data]) => data.occurrences > 0)
                       .map(([activity, data]) => {
                         const activityLabel = t(
-                          `fitnessBuddy.stats.activityTypes.${activity}`,
+                          `gymbro.stats.activityTypes.${activity}`,
                           activity
                             .replace(/([A-Z])/g, " $1")
                             .replace(/_/g, " ")
@@ -248,13 +248,13 @@ export const StatsTab: React.FC = React.memo(() => {
                           >
                             <Text
                               className="text-base font-medium"
-                              style={{ color: colors.fitnessBuddy.foreground }}
+                              style={{ color: colors.gymbro.foreground }}
                             >
                               {activityLabel}
                             </Text>
                             <Text
                               className="text-base font-semibold"
-                              style={{ color: colors.fitnessBuddy.primary }}
+                              style={{ color: colors.gymbro.primary }}
                             >
                               {data.occurrences}
                             </Text>

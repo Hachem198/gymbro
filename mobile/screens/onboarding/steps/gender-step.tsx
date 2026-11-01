@@ -39,7 +39,7 @@ export function GenderStep({
       <OnBoardingStep.Progress total={totalSteps} current={currentStep} />
 
       <OnBoardingStep.Title>
-        {t("fitnessBuddy.onboarding.gender.title")}
+        {t("gymbro.onboarding.gender.title")}
       </OnBoardingStep.Title>
 
       <OnBoardingStep.Content>
@@ -57,11 +57,11 @@ export function GenderStep({
                   py-5"
                   style={{
                     borderWidth: gender === genderOption.id ? 1 : 0,
-                    borderColor: colors.fitnessBuddy.foreground,
+                    borderColor: colors.gymbro.foreground,
                     backgroundColor:
                       gender === genderOption.id
-                        ? colors.fitnessBuddy.primary
-                        : colors.fitnessBuddy.card,
+                        ? colors.gymbro.primary
+                        : colors.gymbro.card,
                   }}
                 >
                   {/* Icon container */}
@@ -70,8 +70,8 @@ export function GenderStep({
                       size={24}
                       color={
                         gender === genderOption.id
-                          ? colors.fitnessBuddy.secondaryForeground
-                          : colors.fitnessBuddy.foreground
+                          ? colors.gymbro.secondaryForeground
+                          : colors.gymbro.foreground
                       }
                     />
                   </View>
@@ -82,8 +82,8 @@ export function GenderStep({
                     style={{
                       color:
                         gender === genderOption.id
-                          ? colors.fitnessBuddy.secondaryForeground
-                          : colors.fitnessBuddy.foreground,
+                          ? colors.gymbro.secondaryForeground
+                          : colors.gymbro.foreground,
                       fontWeight: gender === genderOption.id ? "600" : "400",
                     }}
                   >
@@ -102,8 +102,8 @@ export function GenderStep({
         isNextEnabled={!!gender}
         totalSteps={totalSteps}
         step={currentStep}
-        nextLabel={t("fitnessBuddy.onboarding.next")}
-        finishLabel={t("fitnessBuddy.onboarding.finish")}
+        nextLabel={t("gymbro.onboarding.next")}
+        finishLabel={t("gymbro.onboarding.finish")}
       />
     </OnBoardingStep>
   );

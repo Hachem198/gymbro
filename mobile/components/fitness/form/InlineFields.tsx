@@ -30,23 +30,23 @@ export const InlineFields: React.FC<InlineFieldsProps> = ({
         <View className="flex-1">
           <Text
             className="mb-2 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.workoutForm.steps", "Steps")}
+            {t("gymbro.workoutForm.steps", "Steps")}
           </Text>
           <View className="relative">
             <KeyboardAwareInput
               className="rounded-xl p-4 text-base"
               style={{
                 backgroundColor: disabled
-                  ? colors.fitnessBuddy.muted
-                  : colors.fitnessBuddy.card,
-                color: colors.fitnessBuddy.foreground,
+                  ? colors.gymbro.muted
+                  : colors.gymbro.card,
+                color: colors.gymbro.foreground,
                 opacity: disabled ? 0.6 : 1,
                 paddingLeft: 48,
               }}
               placeholder="Auto"
-              placeholderTextColor={colors.fitnessBuddy.mutedForeground}
+              placeholderTextColor={colors.gymbro.mutedForeground}
               value={stepsValue}
               onChangeText={onStepsChange}
               editable={!disabled}
@@ -55,7 +55,7 @@ export const InlineFields: React.FC<InlineFieldsProps> = ({
             <View className="absolute left-4 top-4">
               <Icon name="footsteps-outline"
                 size={20}
-                color={colors.fitnessBuddy.mutedForeground}
+                color={colors.gymbro.mutedForeground}
               />
             </View>
           </View>
@@ -65,23 +65,23 @@ export const InlineFields: React.FC<InlineFieldsProps> = ({
         <View className="flex-1">
           <Text
             className="mb-2 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.workoutForm.calories", "Calories")}
+            {t("gymbro.workoutForm.calories", "Calories")}
           </Text>
           <View className="relative">
             <KeyboardAwareInput
               className="rounded-xl p-4 text-base"
               style={{
                 backgroundColor: disabled
-                  ? colors.fitnessBuddy.muted
-                  : colors.fitnessBuddy.card,
-                color: colors.fitnessBuddy.foreground,
+                  ? colors.gymbro.muted
+                  : colors.gymbro.card,
+                color: colors.gymbro.foreground,
                 opacity: disabled ? 0.6 : 1,
                 paddingLeft: 48,
               }}
               placeholder="Auto"
-              placeholderTextColor={colors.fitnessBuddy.mutedForeground}
+              placeholderTextColor={colors.gymbro.mutedForeground}
               value={caloriesValue}
               onChangeText={onCaloriesChange}
               editable={!disabled}
@@ -90,7 +90,7 @@ export const InlineFields: React.FC<InlineFieldsProps> = ({
             <View className="absolute left-4 top-4">
               <Icon name="flame-outline"
                 size={20}
-                color={colors.fitnessBuddy.mutedForeground}
+                color={colors.gymbro.mutedForeground}
               />
             </View>
           </View>

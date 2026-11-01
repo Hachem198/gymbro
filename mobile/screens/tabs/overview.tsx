@@ -9,7 +9,7 @@ import TrendingUp from "lucide-react-native/dist/esm/icons/trending-up";
 import Flame from "lucide-react-native/dist/esm/icons/flame";
 import Footprints from "lucide-react-native/dist/esm/icons/footprints";
 import { useThemeColors } from "@/contexts/ThemeContext";
-import { useFitnessBuddyContext } from "../../contexts/fitness-context";
+import { useGymbroContext } from "../../contexts/fitness-context";
 import {
   StatCard,
   ChallengeProgress,
@@ -31,7 +31,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
       suggestedMeals,
       dailyCaloriesTarget,
       isLoading,
-    } = useFitnessBuddyContext();
+    } = useGymbroContext();
     const todayStats = statsWithChallenges?.todayStats;
     const weeklyStats = statsWithChallenges?.weeklyStats;
     const challenges = statsWithChallenges?.challenges || [];
@@ -54,7 +54,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
     }, [upcomingWorkouts]);
 
     const challengeLabel = t(
-      "fitnessBuddy.challenge.challengeLabel",
+      "gymbro.challenge.challengeLabel",
       "Challenge",
     );
 
@@ -66,9 +66,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
       return (
         <View
           className="flex-1 items-center justify-center"
-          style={{ backgroundColor: colors.fitnessBuddy.background }}
+          style={{ backgroundColor: colors.gymbro.background }}
         >
-          <Text style={{ color: colors.fitnessBuddy.foreground }}>
+          <Text style={{ color: colors.gymbro.foreground }}>
             {t("common.loading", "Loading...")}
           </Text>
         </View>
@@ -78,12 +78,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
     return (
       <ScrollView
         className="flex-1"
-        style={{ backgroundColor: colors.fitnessBuddy.background }}
+        style={{ backgroundColor: colors.gymbro.background }}
         refreshControl={
           <RefreshControl
             refreshing={isLoading}
             onRefresh={onRefresh}
-            tintColor={colors.fitnessBuddy.primary}
+            tintColor={colors.gymbro.primary}
           />
         }
         showsVerticalScrollIndicator={false}
@@ -93,16 +93,16 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
           <View className="mb-6">
             <Text
               className="mb-2 text-3xl font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.tabs.overview", "Overview")}
+              {t("gymbro.tabs.overview", "Overview")}
             </Text>
             <Text
               className="text-base"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {t(
-                "fitnessBuddy.overview.subtitle",
+                "gymbro.overview.subtitle",
                 "Your fitness journey at a glance",
               )}
             </Text>
@@ -112,35 +112,35 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
           <View className="mb-6">
             <Text
               className="mb-4 text-xl font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.overview.todayProgress", "Today's Progress")}
+              {t("gymbro.overview.todayProgress", "Today's Progress")}
             </Text>
             <View className="flex-row gap-3">
               <StatCard
-                title={t("fitnessBuddy.overview.steps", "Steps")}
+                title={t("gymbro.overview.steps", "Steps")}
                 value={todayStats?.steps?.toLocaleString() || "0"}
                 icon={
-                  <Footprints size={20} color={colors.fitnessBuddy.primary} />
+                  <Footprints size={20} color={colors.gymbro.primary} />
                 }
               />
               <StatCard
-                title={t("fitnessBuddy.overview.calories", "Calories")}
+                title={t("gymbro.overview.calories", "Calories")}
                 value={todayStats?.caloriesBurned?.toLocaleString() || "0"}
-                subtitle={t("fitnessBuddy.overview.burned", "burned")}
-                icon={<Flame size={20} color={colors.fitnessBuddy.accent} />}
+                subtitle={t("gymbro.overview.burned", "burned")}
+                icon={<Flame size={20} color={colors.gymbro.accent} />}
               />
             </View>
             <View className="mt-3 flex-row gap-3">
               <StatCard
-                title={t("fitnessBuddy.overview.duration", "Duration")}
+                title={t("gymbro.overview.duration", "Duration")}
                 value={`${todayStats?.durationMin || 0}m`}
-                icon={<Clock size={20} color={colors.fitnessBuddy.primary} />}
+                icon={<Clock size={20} color={colors.gymbro.primary} />}
               />
               <StatCard
-                title={t("fitnessBuddy.overview.distance", "Distance")}
+                title={t("gymbro.overview.distance", "Distance")}
                 value={`${(todayStats?.distanceKm || 0).toFixed(1)}km`}
-                icon={<Activity size={20} color={colors.fitnessBuddy.accent} />}
+                icon={<Activity size={20} color={colors.gymbro.accent} />}
               />
             </View>
           </View>
@@ -149,21 +149,21 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
           <View className="mb-6">
             <Text
               className="mb-4 text-xl font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
-              {t("fitnessBuddy.overview.thisWeek", "This Week")}
+              {t("gymbro.overview.thisWeek", "This Week")}
             </Text>
             <View className="flex-row gap-3">
               <StatCard
-                title={t("fitnessBuddy.overview.workouts", "Workouts")}
+                title={t("gymbro.overview.workouts", "Workouts")}
                 value={weeklyStats?.workouts || 0}
-                icon={<Target size={20} color={colors.fitnessBuddy.primary} />}
+                icon={<Target size={20} color={colors.gymbro.primary} />}
               />
               <StatCard
-                title={t("fitnessBuddy.overview.totalTime", "Total Time")}
+                title={t("gymbro.overview.totalTime", "Total Time")}
                 value={`${Math.round((weeklyStats?.durationMin || 0) / 60)}h`}
                 icon={
-                  <TrendingUp size={20} color={colors.fitnessBuddy.accent} />
+                  <TrendingUp size={20} color={colors.gymbro.accent} />
                 }
               />
             </View>
@@ -175,19 +175,19 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
               <View className="mb-4 flex-row items-center justify-between">
                 <Text
                   className="text-xl font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {t(
-                    "fitnessBuddy.overview.activeChallenges",
+                    "gymbro.overview.activeChallenges",
                     "Active Challenges",
                   )}
                 </Text>
                 <Text
                   className="text-sm"
-                  style={{ color: colors.fitnessBuddy.mutedForeground }}
+                  style={{ color: colors.gymbro.mutedForeground }}
                 >
                   {t(
-                    "fitnessBuddy.overview.challengesCompleted",
+                    "gymbro.overview.challengesCompleted",
                     "{{completed}}/{{total}} completed",
                     {
                       completed: completedChallenges.length,
@@ -214,7 +214,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
                   <ChallengeProgress
                     key={challenge._id}
                     title={t(
-                      `fitnessBuddy.challenge.types.${challenge.type}`,
+                      `gymbro.challenge.types.${challenge.type}`,
                       defaultTitle,
                     )}
                     current={challenge.current || 0}
@@ -237,10 +237,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
             <View className="mb-6">
               <Text
                 className="mb-4 text-xl font-semibold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {t(
-                  "fitnessBuddy.overview.upcomingWorkouts",
+                  "gymbro.overview.upcomingWorkouts",
                   "Upcoming Workouts",
                 )}
               </Text>
@@ -264,19 +264,19 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
               <View className="mb-4 flex-row items-center justify-between">
                 <Text
                   className="text-xl font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
-                  {t("fitnessBuddy.suggestedMeals.title", "Suggested Meals")}
+                  {t("gymbro.suggestedMeals.title", "Suggested Meals")}
                 </Text>
                 {dailyCaloriesTarget && dailyCaloriesTarget > 0 && (
                   <View className="flex-row items-center">
-                    <Flame size={16} color={colors.fitnessBuddy.primary} />
+                    <Flame size={16} color={colors.gymbro.primary} />
                     <Text
                       className="ml-1 text-sm font-medium"
-                      style={{ color: colors.fitnessBuddy.primary }}
+                      style={{ color: colors.gymbro.primary }}
                     >
                       {t(
-                        "fitnessBuddy.suggestedMeals.dailyTarget",
+                        "gymbro.suggestedMeals.dailyTarget",
                         "{{calories}} cal daily target",
                         {
                           calories: dailyCaloriesTarget,
@@ -306,23 +306,23 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
               <View className="flex-1 items-center justify-center py-12">
                 <Calendar
                   size={48}
-                  color={colors.fitnessBuddy.mutedForeground}
+                  color={colors.gymbro.mutedForeground}
                 />
                 <Text
                   className="mb-2 mt-4 text-lg font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {t(
-                    "fitnessBuddy.overview.emptyState.title",
+                    "gymbro.overview.emptyState.title",
                     "Start Your Fitness Journey",
                   )}
                 </Text>
                 <Text
                   className="text-center text-base"
-                  style={{ color: colors.fitnessBuddy.mutedForeground }}
+                  style={{ color: colors.gymbro.mutedForeground }}
                 >
                   {t(
-                    "fitnessBuddy.overview.emptyState.subtitle",
+                    "gymbro.overview.emptyState.subtitle",
                     "Create a plan or add a workout to see your progress here",
                   )}
                 </Text>

@@ -17,11 +17,11 @@ export const ExerciseMuscleGroups: React.FC<ExerciseMuscleGroupsProps> = ({
 
   const renderMuscleChip = (muscle: string, isPrimary: boolean) => {
     const bgColor = isPrimary
-      ? colors.fitnessBuddy.primary + "20"
-      : colors.fitnessBuddy.muted;
+      ? colors.gymbro.primary + "20"
+      : colors.gymbro.muted;
     const textColor = isPrimary
-      ? colors.fitnessBuddy.primary
-      : colors.fitnessBuddy.mutedForeground;
+      ? colors.gymbro.primary
+      : colors.gymbro.mutedForeground;
 
     return (
       <View
@@ -44,10 +44,10 @@ export const ExerciseMuscleGroups: React.FC<ExerciseMuscleGroupsProps> = ({
       {targetMuscles && targetMuscles.length > 0 && (
         <View className="mb-4">
           <View className="mb-2 flex-row items-center">
-            <Target size={18} color={colors.fitnessBuddy.primary} />
+            <Target size={18} color={colors.gymbro.primary} />
             <Text
               className="ml-2 text-sm font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               Target Muscles
             </Text>
@@ -61,10 +61,10 @@ export const ExerciseMuscleGroups: React.FC<ExerciseMuscleGroupsProps> = ({
       {secondaryMuscles && secondaryMuscles.length > 0 && (
         <View>
           <View className="mb-2 flex-row items-center">
-            <TrendingUp size={18} color={colors.fitnessBuddy.mutedForeground} />
+            <TrendingUp size={18} color={colors.gymbro.mutedForeground} />
             <Text
               className="ml-2 text-sm font-bold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               Secondary Muscles
             </Text>

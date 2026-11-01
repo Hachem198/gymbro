@@ -48,8 +48,8 @@ export const UpcomingWorkout: React.FC<UpcomingWorkoutProps> = ({
 
   const getTypeColor = () => {
     return type === "strength"
-      ? colors.fitnessBuddy.primary
-      : colors.fitnessBuddy.accent;
+      ? colors.gymbro.primary
+      : colors.gymbro.accent;
   };
 
   const getTypeIcon = () => {
@@ -63,7 +63,7 @@ export const UpcomingWorkout: React.FC<UpcomingWorkoutProps> = ({
       onPress={onPress}
       className="mb-3 rounded-3xl p-4"
       style={{
-        backgroundColor: colors.fitnessBuddy.card,
+        backgroundColor: colors.gymbro.card,
       }}
       disabled={!onPress}
     >
@@ -71,15 +71,15 @@ export const UpcomingWorkout: React.FC<UpcomingWorkoutProps> = ({
         <View className="flex-1">
           <Text
             className="mb-1 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {name}
           </Text>
           <View className="flex-row items-center">
-            <Calendar size={14} color={colors.fitnessBuddy.mutedForeground} />
+            <Calendar size={14} color={colors.gymbro.mutedForeground} />
             <Text
               className="ml-1 text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {formatDate(date)}
             </Text>
@@ -95,12 +95,12 @@ export const UpcomingWorkout: React.FC<UpcomingWorkoutProps> = ({
 
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center">
-          <Clock size={16} color={colors.fitnessBuddy.mutedForeground} />
+          <Clock size={16} color={colors.gymbro.mutedForeground} />
           <Text
             className="ml-1 text-sm"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.workout.durationMin", "{{duration}} min", {
+            {t("gymbro.workout.durationMin", "{{duration}} min", {
               duration,
             })}
           </Text>
@@ -108,12 +108,12 @@ export const UpcomingWorkout: React.FC<UpcomingWorkoutProps> = ({
 
         {exercisesCount && (
           <View className="flex-row items-center">
-            <Activity size={16} color={colors.fitnessBuddy.mutedForeground} />
+            <Activity size={16} color={colors.gymbro.mutedForeground} />
             <Text
               className="ml-1 text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
-              {t("fitnessBuddy.workout.exercisesMin", "{{count}} exercises", {
+              {t("gymbro.workout.exercisesMin", "{{count}} exercises", {
                 count: exercisesCount,
               })}
             </Text>

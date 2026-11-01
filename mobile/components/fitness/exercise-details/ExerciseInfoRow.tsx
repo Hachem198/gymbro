@@ -26,24 +26,24 @@ export const ExerciseInfoRow: React.FC<ExerciseInfoRowProps> = ({
   return (
     <View
       className="flex-row items-start rounded-xl p-4"
-      style={{ backgroundColor: colors.fitnessBuddy.card }}
+      style={{ backgroundColor: colors.gymbro.card }}
     >
       <View
         className="mr-3 h-10 w-10 items-center justify-center rounded-full"
-        style={{ backgroundColor: colors.fitnessBuddy.primary + "15" }}
+        style={{ backgroundColor: colors.gymbro.primary + "15" }}
       >
-        <Icon size={20} color={colors.fitnessBuddy.primary} />
+        <Icon size={20} color={colors.gymbro.primary} />
       </View>
       <View className="flex-1">
         <Text
           className="mb-1 text-xs font-medium"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {label}
         </Text>
         <Text
           className="text-sm font-semibold capitalize"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {renderValue()}
         </Text>

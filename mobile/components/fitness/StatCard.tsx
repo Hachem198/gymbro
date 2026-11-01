@@ -23,14 +23,14 @@ export const StatCard: React.FC<StatCardProps> = ({
     <View
       className="flex-1 rounded-3xl p-4"
       style={{
-        backgroundColor: colors.fitnessBuddy.card,
+        backgroundColor: colors.gymbro.card,
         minHeight: 100,
       }}
     >
       <View className="mb-2 flex-row items-center justify-between">
         <Text
           className="text-sm font-medium"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {title}
         </Text>
@@ -41,7 +41,7 @@ export const StatCard: React.FC<StatCardProps> = ({
 
       <Text
         className="mb-1 text-2xl font-bold"
-        style={{ color: colors.fitnessBuddy.foreground }}
+        style={{ color: colors.gymbro.foreground }}
       >
         {value}
       </Text>
@@ -49,7 +49,7 @@ export const StatCard: React.FC<StatCardProps> = ({
       {subtitle && (
         <Text
           className="text-xs"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
         >
           {subtitle}
         </Text>

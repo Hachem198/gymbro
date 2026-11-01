@@ -37,7 +37,7 @@ export const SuggestedMeal: React.FC<SuggestedMealProps> = ({
       onPress={onPress}
       className="mb-3 rounded-3xl p-4"
       style={{
-        backgroundColor: colors.fitnessBuddy.card,
+        backgroundColor: colors.gymbro.card,
       }}
       disabled={!onPress}
     >
@@ -45,15 +45,15 @@ export const SuggestedMeal: React.FC<SuggestedMealProps> = ({
         <View className="flex-1">
           <Text
             className="mb-1 text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {name}
           </Text>
           <View className="flex-row items-center">
-            <Clock size={14} color={colors.fitnessBuddy.mutedForeground} />
+            <Clock size={14} color={colors.gymbro.mutedForeground} />
             <Text
               className="ml-1 text-sm"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {time}
             </Text>
@@ -61,16 +61,16 @@ export const SuggestedMeal: React.FC<SuggestedMealProps> = ({
         </View>
         <View
           className="rounded-2xl p-2"
-          style={{ backgroundColor: colors.fitnessBuddy.primary + "20" }}
+          style={{ backgroundColor: colors.gymbro.primary + "20" }}
         >
-          <Utensils size={20} color={colors.fitnessBuddy.primary} />
+          <Utensils size={20} color={colors.gymbro.primary} />
         </View>
       </View>
 
       <View className="mb-3">
         <Text
           className="text-sm"
-          style={{ color: colors.fitnessBuddy.mutedForeground }}
+          style={{ color: colors.gymbro.mutedForeground }}
           numberOfLines={2}
         >
           {formatFoods()}
@@ -80,10 +80,10 @@ export const SuggestedMeal: React.FC<SuggestedMealProps> = ({
       {calories > 0 && (
         <View className="flex-row items-center justify-between">
           <View className="flex-row items-center">
-            <Zap size={16} color={colors.fitnessBuddy.mutedForeground} />
+            <Zap size={16} color={colors.gymbro.mutedForeground} />
             <Text
               className="ml-1 text-sm font-medium"
-              style={{ color: colors.fitnessBuddy.primary }}
+              style={{ color: colors.gymbro.primary }}
             >
               {calories} cal daily target
             </Text>

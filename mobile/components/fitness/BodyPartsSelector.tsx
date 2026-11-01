@@ -83,7 +83,7 @@ export const BodyPartsSelector = forwardRef<
     }));
 
     const getBodyPartLabel = (part: string) =>
-      t(`fitnessBuddy.bodyParts.${sanitizeKey(part)}`, humanize(part));
+      t(`gymbro.bodyParts.${sanitizeKey(part)}`, humanize(part));
 
     const handleBodyPartPress = (bodyPart: string) => {
       if (disabled) return;
@@ -144,21 +144,21 @@ export const BodyPartsSelector = forwardRef<
           gender={gender}
           side={side}
           scale={1.7}
-          border={colors.fitnessBuddy.border}
+          border={colors.gymbro.border}
         />
 
         {/* Side Toggle */}
         <View className="mt-6 items-center">
           <View
             className="flex-row rounded-xl p-1"
-            style={{ backgroundColor: colors.fitnessBuddy.muted }}
+            style={{ backgroundColor: colors.gymbro.muted }}
           >
             <TouchableOpacity
               className="flex-1 flex-row items-center justify-center rounded-lg px-4 py-2"
               style={{
                 backgroundColor:
                   side === "front"
-                    ? colors.fitnessBuddy.primary
+                    ? colors.gymbro.primary
                     : "transparent",
               }}
               onPress={() => setSide("front")}
@@ -168,8 +168,8 @@ export const BodyPartsSelector = forwardRef<
                 size={16}
                 color={
                   side === "front"
-                    ? colors.fitnessBuddy.secondaryForeground
-                    : colors.fitnessBuddy.foreground
+                    ? colors.gymbro.secondaryForeground
+                    : colors.gymbro.foreground
                 }
                 style={{ marginRight: 6 }}
               />
@@ -178,18 +178,18 @@ export const BodyPartsSelector = forwardRef<
                 style={{
                   color:
                     side === "front"
-                      ? colors.fitnessBuddy.secondaryForeground
-                      : colors.fitnessBuddy.foreground,
+                      ? colors.gymbro.secondaryForeground
+                      : colors.gymbro.foreground,
                 }}
               >
-                {t("fitnessBuddy.bodyPartsSelector.front", "Front")}
+                {t("gymbro.bodyPartsSelector.front", "Front")}
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
               className="flex-1 flex-row items-center justify-center rounded-lg px-4 py-2"
               style={{
                 backgroundColor:
-                  side === "back" ? colors.fitnessBuddy.primary : "transparent",
+                  side === "back" ? colors.gymbro.primary : "transparent",
               }}
               onPress={() => setSide("back")}
               activeOpacity={0.7}
@@ -198,8 +198,8 @@ export const BodyPartsSelector = forwardRef<
                 size={16}
                 color={
                   side === "back"
-                    ? colors.fitnessBuddy.secondaryForeground
-                    : colors.fitnessBuddy.foreground
+                    ? colors.gymbro.secondaryForeground
+                    : colors.gymbro.foreground
                 }
                 style={{ marginRight: 6 }}
               />
@@ -208,11 +208,11 @@ export const BodyPartsSelector = forwardRef<
                 style={{
                   color:
                     side === "back"
-                      ? colors.fitnessBuddy.secondaryForeground
-                      : colors.fitnessBuddy.foreground,
+                      ? colors.gymbro.secondaryForeground
+                      : colors.gymbro.foreground,
                 }}
               >
-                {t("fitnessBuddy.bodyPartsSelector.back", "Back")}
+                {t("gymbro.bodyPartsSelector.back", "Back")}
               </Text>
             </TouchableOpacity>
           </View>
@@ -226,12 +226,12 @@ export const BodyPartsSelector = forwardRef<
           <View className="mb-2 flex-row items-center">
             <Text
               className="text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {label ??
-                t("fitnessBuddy.bodyPartsSelector.defaultLabel", "Body Parts")}
+                t("gymbro.bodyPartsSelector.defaultLabel", "Body Parts")}
               {required ? (
-                <Text style={{ color: colors.fitnessBuddy.destructive }}>
+                <Text style={{ color: colors.gymbro.destructive }}>
                   {" "}
                   *
                 </Text>
@@ -243,8 +243,8 @@ export const BodyPartsSelector = forwardRef<
             className="rounded-xl p-4"
             style={{
               backgroundColor: disabled
-                ? colors.fitnessBuddy.muted
-                : colors.fitnessBuddy.card,
+                ? colors.gymbro.muted
+                : colors.gymbro.card,
               opacity: disabled ? 0.6 : 1,
             }}
             onPress={() => !disabled && bottomSheetRef.current?.present()}
@@ -257,23 +257,23 @@ export const BodyPartsSelector = forwardRef<
                 style={{
                   color:
                     selectedParts.length > 0
-                      ? colors.fitnessBuddy.foreground
-                      : colors.fitnessBuddy.mutedForeground,
+                      ? colors.gymbro.foreground
+                      : colors.gymbro.mutedForeground,
                 }}
               >
                 {selectedParts.length > 0
-                  ? t("fitnessBuddy.bodyPartsSelector.selectedCount", {
+                  ? t("gymbro.bodyPartsSelector.selectedCount", {
                       count: selectedParts.length,
                       defaultValue: `${selectedParts.length} selected`,
                     })
                   : t(
-                      "fitnessBuddy.bodyPartsSelector.selectPrompt",
+                      "gymbro.bodyPartsSelector.selectPrompt",
                       "Tap to select body parts",
                     )}
               </Text>
               <Icon name="chevron-down"
                 size={20}
-                color={colors.fitnessBuddy.mutedForeground}
+                color={colors.gymbro.mutedForeground}
               />
             </View>
           </TouchableOpacity>
@@ -286,8 +286,8 @@ export const BodyPartsSelector = forwardRef<
           enablePanDownToClose
           enableDynamicSizing={false}
           backdropComponent={renderBackdrop}
-          backgroundStyle={{ backgroundColor: colors.fitnessBuddy.background }}
-          handleIndicatorStyle={{ backgroundColor: colors.fitnessBuddy.border }}
+          backgroundStyle={{ backgroundColor: colors.gymbro.background }}
+          handleIndicatorStyle={{ backgroundColor: colors.gymbro.border }}
         >
           <BottomSheetScrollView
             contentContainerStyle={{ padding: 16, rowGap: 16 }}
@@ -295,20 +295,20 @@ export const BodyPartsSelector = forwardRef<
             <View className="mb-4">
               <Text
                 className="text-lg font-semibold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {label ??
                   t(
-                    "fitnessBuddy.bodyPartsSelector.defaultLabel",
+                    "gymbro.bodyPartsSelector.defaultLabel",
                     "Body Parts",
                   )}
               </Text>
               <Text
                 className="mt-1 text-sm"
-                style={{ color: colors.fitnessBuddy.mutedForeground }}
+                style={{ color: colors.gymbro.mutedForeground }}
               >
                 {t(
-                  "fitnessBuddy.bodyPartsSelector.instructions",
+                  "gymbro.bodyPartsSelector.instructions",
                   "Tap on the body diagram or use the list below to select body parts",
                 )}
               </Text>
@@ -321,10 +321,10 @@ export const BodyPartsSelector = forwardRef<
             <View className="mt-4">
               <Text
                 className="mb-3 text-base font-semibold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
                 {t(
-                  "fitnessBuddy.bodyPartsSelector.listTitle",
+                  "gymbro.bodyPartsSelector.listTitle",
                   "Body Parts List",
                 )}
               </Text>
@@ -339,11 +339,11 @@ export const BodyPartsSelector = forwardRef<
                       className="flex-row items-center rounded-full px-4 py-2"
                       style={{
                         backgroundColor: isSelected
-                          ? colors.fitnessBuddy.primary + "20"
-                          : colors.fitnessBuddy.card,
+                          ? colors.gymbro.primary + "20"
+                          : colors.gymbro.card,
                         borderWidth: isSelected ? 1 : 0,
                         borderColor: isSelected
-                          ? colors.fitnessBuddy.primary
+                          ? colors.gymbro.primary
                           : "transparent",
                       }}
                       onPress={() => handleListPartPress(bodyPart)}
@@ -353,8 +353,8 @@ export const BodyPartsSelector = forwardRef<
                         size={16}
                         color={
                           isSelected
-                            ? colors.fitnessBuddy.primary
-                            : colors.fitnessBuddy.mutedForeground
+                            ? colors.gymbro.primary
+                            : colors.gymbro.mutedForeground
                         }
                         style={{ marginRight: 6 }}
                       />
@@ -362,8 +362,8 @@ export const BodyPartsSelector = forwardRef<
                         className="text-sm font-medium"
                         style={{
                           color: isSelected
-                            ? colors.fitnessBuddy.primary
-                            : colors.fitnessBuddy.foreground,
+                            ? colors.gymbro.primary
+                            : colors.gymbro.foreground,
                         }}
                       >
                         {getBodyPartLabel(bodyPart)}
@@ -371,7 +371,7 @@ export const BodyPartsSelector = forwardRef<
                       {isSelected && (
                         <Icon name="checkmark"
                           size={16}
-                          color={colors.fitnessBuddy.primary}
+                          color={colors.gymbro.primary}
                           style={{ marginLeft: 4 }}
                         />
                       )}

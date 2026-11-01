@@ -1,1 +1,1 @@
-export { FitnessBuddyPage } from "./home";
+export { GymbroPage } from "./home";

@@ -60,7 +60,7 @@ export function WeightStep({
       <OnBoardingStep.Progress total={totalSteps} current={currentStep} />
 
       <OnBoardingStep.Title>
-        {t("fitnessBuddy.onboarding.weight.title")}
+        {t("gymbro.onboarding.weight.title")}
       </OnBoardingStep.Title>
 
       <OnBoardingStep.Content>
@@ -69,7 +69,7 @@ export function WeightStep({
           <View
             className="mb-12 flex-row rounded-2xl p-1"
             style={{
-              backgroundColor: colors.fitnessBuddy.card,
+              backgroundColor: colors.gymbro.card,
             }}
           >
             <TouchableOpacity
@@ -77,7 +77,7 @@ export function WeightStep({
               style={{
                 backgroundColor:
                   weightUnit === "kg"
-                    ? colors.fitnessBuddy.primary
+                    ? colors.gymbro.primary
                     : "transparent",
               }}
               onPress={() => handleUnitToggle("kg")}
@@ -87,7 +87,7 @@ export function WeightStep({
                 style={{
                   color:
                     weightUnit === "kg"
-                      ? colors.fitnessBuddy.primaryForeground
+                      ? colors.gymbro.primaryForeground
                       : colors.textSecondary,
                 }}
               >
@@ -99,7 +99,7 @@ export function WeightStep({
               style={{
                 backgroundColor:
                   weightUnit === "lb"
-                    ? colors.fitnessBuddy.primary
+                    ? colors.gymbro.primary
                     : "transparent",
               }}
               onPress={() => handleUnitToggle("lb")}
@@ -109,7 +109,7 @@ export function WeightStep({
                 style={{
                   color:
                     weightUnit === "lb"
-                      ? colors.fitnessBuddy.primaryForeground
+                      ? colors.gymbro.primaryForeground
                       : colors.textSecondary,
                 }}
               >
@@ -123,12 +123,12 @@ export function WeightStep({
             <View className="flex-row items-center justify-between">
               <TouchableOpacity
                 className="h-12 w-12 items-center justify-center rounded-full"
-                style={{ backgroundColor: colors.fitnessBuddy.primary }}
+                style={{ backgroundColor: colors.gymbro.primary }}
                 onPress={() => adjustWeight(-getIncrement())}
               >
                 <Text
                   className="text-2xl font-light"
-                  style={{ color: colors.fitnessBuddy.primaryForeground }}
+                  style={{ color: colors.gymbro.primaryForeground }}
                 >
                   -
                 </Text>
@@ -139,8 +139,8 @@ export function WeightStep({
                   <Text
                     className="w-20 pb-2 text-center text-4xl font-light"
                     style={{
-                      color: colors.fitnessBuddy.foreground,
-                      borderBottomColor: colors.fitnessBuddy.primary,
+                      color: colors.gymbro.foreground,
+                      borderBottomColor: colors.gymbro.primary,
                       borderBottomWidth: 2,
                     }}
                   >
@@ -148,7 +148,7 @@ export function WeightStep({
                   </Text>
                   <Text
                     className="mt-2 text-base font-medium"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
                     {weightUnit}
                   </Text>
@@ -157,12 +157,12 @@ export function WeightStep({
 
               <TouchableOpacity
                 className="h-12 w-12 items-center justify-center rounded-full"
-                style={{ backgroundColor: colors.fitnessBuddy.primary }}
+                style={{ backgroundColor: colors.gymbro.primary }}
                 onPress={() => adjustWeight(getIncrement())}
               >
                 <Text
                   className="text-2xl font-light"
-                  style={{ color: colors.fitnessBuddy.primaryForeground }}
+                  style={{ color: colors.gymbro.primaryForeground }}
                 >
                   +
                 </Text>
@@ -178,8 +178,8 @@ export function WeightStep({
         isNextEnabled={!!weight}
         totalSteps={totalSteps}
         step={currentStep}
-        nextLabel={t("fitnessBuddy.onboarding.next")}
-        finishLabel={t("fitnessBuddy.onboarding.finish")}
+        nextLabel={t("gymbro.onboarding.next")}
+        finishLabel={t("gymbro.onboarding.finish")}
       />
     </OnBoardingStep>
   );

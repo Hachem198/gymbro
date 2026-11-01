@@ -132,16 +132,16 @@ export const DaySelector: React.FC<DaySelectorProps> = ({
               paddingHorizontal: 8,
               paddingVertical: 8,
               backgroundColor: isSelected
-                ? colors.fitnessBuddy.primary
+                ? colors.gymbro.primary
                 : isToday
-                  ? colors.fitnessBuddy.card
-                  : colors.fitnessBuddy.card,
+                  ? colors.gymbro.card
+                  : colors.gymbro.card,
               borderWidth: isToday ? 2 : 1,
               borderColor: isToday
-                ? colors.fitnessBuddy.primary
+                ? colors.gymbro.primary
                 : isSelected
-                  ? colors.fitnessBuddy.primary
-                  : colors.fitnessBuddy.border,
+                  ? colors.gymbro.primary
+                  : colors.gymbro.border,
               opacity: isSelected ? 1 : 0.8,
             }}
             onPress={() => {
@@ -156,10 +156,10 @@ export const DaySelector: React.FC<DaySelectorProps> = ({
               className="text-[9px] font-bold"
               style={{
                 color: isSelected
-                  ? colors.fitnessBuddy.foreground
+                  ? colors.gymbro.foreground
                   : isToday
-                    ? colors.fitnessBuddy.primary
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.primary
+                    : colors.gymbro.mutedForeground,
               }}
             >
               {label}
@@ -168,10 +168,10 @@ export const DaySelector: React.FC<DaySelectorProps> = ({
               className="text-base font-bold"
               style={{
                 color: isSelected
-                  ? colors.fitnessBuddy.foreground
+                  ? colors.gymbro.foreground
                   : isToday
-                    ? colors.fitnessBuddy.primary
-                    : colors.fitnessBuddy.foreground,
+                    ? colors.gymbro.primary
+                    : colors.gymbro.foreground,
               }}
             >
               {num}

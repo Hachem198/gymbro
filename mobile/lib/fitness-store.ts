@@ -10,8 +10,8 @@ import {
   Muscle,
 } from "@/lib/config/fitness";
 import type {
-  FitnessBuddyPlan,
-  FitnessBuddyScheduleWorkout,
+  GymbroPlan,
+  GymbroScheduleWorkout,
   FitnessChallenge,
   FitnessNutritionPlan,
   FitnessPlanExercise,
@@ -57,8 +57,8 @@ export type LocalPlanDraft = PlanGeneratorAgentResult & { planId: string };
 
 type FitnessState = {
   profile: FitnessUserProfile | null;
-  plans: FitnessBuddyPlan[];
-  planWorkouts: FitnessBuddyScheduleWorkout[];
+  plans: GymbroPlan[];
+  planWorkouts: GymbroScheduleWorkout[];
   loggedWorkouts: LoggedWorkout[];
   challenges: FitnessChallenge[];
   upsertProfile: (input: ProfileInput) => string;
@@ -417,9 +417,9 @@ export const buildLocalPlan = (input: {
 
 const expandDraftToWorkouts = (
   draft: LocalPlanDraft,
-): FitnessBuddyScheduleWorkout[] => {
+): GymbroScheduleWorkout[] => {
   const start = new Date(`${draft.planStartDate}T00:00:00`);
-  const workouts: FitnessBuddyScheduleWorkout[] = [];
+  const workouts: GymbroScheduleWorkout[] = [];
   const now = Date.now();
 
   for (let week = 0; week < draft.planDurationInWeeks; week += 1) {
@@ -455,7 +455,7 @@ const expandDraftToWorkouts = (
   return workouts;
 };
 
-const draftToPlan = (draft: LocalPlanDraft): FitnessBuddyPlan => {
+const draftToPlan = (draft: LocalPlanDraft): GymbroPlan => {
   const now = Date.now();
   return {
     _id: draft.planId,

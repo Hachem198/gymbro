@@ -43,7 +43,7 @@ export const WorkoutConfirmationModal: React.FC<
       <View className="flex-1 items-center justify-center bg-black/50 px-6">
         <View
           className="w-full max-w-sm rounded-2xl p-6"
-          style={{ backgroundColor: colors.fitnessBuddy.card }}
+          style={{ backgroundColor: colors.gymbro.card }}
         >
           {/* Header */}
           <View className="mb-4">
@@ -51,16 +51,16 @@ export const WorkoutConfirmationModal: React.FC<
               <View className="flex-1">
                 <Text
                   className="mb-2 text-xl font-bold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
-                  {t("fitnessBuddy.confirmation.title", "Review Workout Data")}
+                  {t("gymbro.confirmation.title", "Review Workout Data")}
                 </Text>
                 <Text
                   className="text-base"
-                  style={{ color: colors.fitnessBuddy.mutedForeground }}
+                  style={{ color: colors.gymbro.mutedForeground }}
                 >
                   {t(
-                    "fitnessBuddy.confirmation.subtitle",
+                    "gymbro.confirmation.subtitle",
                     "We have automatically computed these approximate values for you:",
                   )}
                 </Text>
@@ -75,7 +75,7 @@ export const WorkoutConfirmationModal: React.FC<
               >
                 <Icon name="close"
                   size={24}
-                  color={colors.fitnessBuddy.mutedForeground}
+                  color={colors.gymbro.mutedForeground}
                 />
               </TouchableOpacity>
             </View>
@@ -86,16 +86,16 @@ export const WorkoutConfirmationModal: React.FC<
             {!!hasComputedCalories && !hasOriginalCalories && (
               <View
                 className="mb-3 flex-row items-center rounded-lg p-3"
-                style={{ backgroundColor: colors.fitnessBuddy.background }}
+                style={{ backgroundColor: colors.gymbro.background }}
               >
                 <Icon name="flame" size={20} color="#10b981" />
                 <View className="ml-3 flex-1">
                   <Text
                     className="text-sm font-medium"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
                     {t(
-                      "fitnessBuddy.confirmation.computedCalories",
+                      "gymbro.confirmation.computedCalories",
                       "Calories",
                     )}
                   </Text>
@@ -112,15 +112,15 @@ export const WorkoutConfirmationModal: React.FC<
             {!!hasComputedSteps && !hasOriginalSteps && (
               <View
                 className="mb-3 flex-row items-center rounded-lg p-3"
-                style={{ backgroundColor: colors.fitnessBuddy.background }}
+                style={{ backgroundColor: colors.gymbro.background }}
               >
                 <Icon name="footsteps" size={20} color="#3b82f6" />
                 <View className="ml-3 flex-1">
                   <Text
                     className="text-sm font-medium"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
-                    {t("fitnessBuddy.confirmation.computedSteps", "Steps")}
+                    {t("gymbro.confirmation.computedSteps", "Steps")}
                   </Text>
                   <Text
                     className="text-lg font-bold"
@@ -135,16 +135,16 @@ export const WorkoutConfirmationModal: React.FC<
             {!!hasComputedDistance && !hasOriginalDistance && (
               <View
                 className="mb-3 flex-row items-center rounded-lg p-3"
-                style={{ backgroundColor: colors.fitnessBuddy.background }}
+                style={{ backgroundColor: colors.gymbro.background }}
               >
                 <Icon name="location" size={20} color="#f59e0b" />
                 <View className="ml-3 flex-1">
                   <Text
                     className="text-sm font-medium"
-                    style={{ color: colors.fitnessBuddy.foreground }}
+                    style={{ color: colors.gymbro.foreground }}
                   >
                     {t(
-                      "fitnessBuddy.confirmation.computedDistance",
+                      "gymbro.confirmation.computedDistance",
                       "Distance",
                     )}
                   </Text>
@@ -164,10 +164,10 @@ export const WorkoutConfirmationModal: React.FC<
                 <View className="rounded-lg bg-gray-50 p-3">
                   <Text
                     className="text-sm"
-                    style={{ color: colors.fitnessBuddy.mutedForeground }}
+                    style={{ color: colors.gymbro.mutedForeground }}
                   >
                     {t(
-                      "fitnessBuddy.confirmation.noComputedData",
+                      "gymbro.confirmation.noComputedData",
                       "No additional data was computed for this workout.",
                     )}
                   </Text>
@@ -180,30 +180,30 @@ export const WorkoutConfirmationModal: React.FC<
             <TouchableOpacity
               className="flex-1 rounded-lg p-4"
               style={{
-                borderColor: colors.fitnessBuddy.border,
+                borderColor: colors.gymbro.border,
               }}
               onPress={() => onConfirm(false)}
               activeOpacity={0.7}
             >
               <Text
                 className="text-center text-base font-semibold"
-                style={{ color: colors.fitnessBuddy.foreground }}
+                style={{ color: colors.gymbro.foreground }}
               >
-                {t("fitnessBuddy.confirmation.saveWithout", "Save Without")}
+                {t("gymbro.confirmation.saveWithout", "Save Without")}
               </Text>
             </TouchableOpacity>
 
             <TouchableOpacity
               className="flex-1 rounded-lg p-4"
-              style={{ backgroundColor: colors.fitnessBuddy.primary }}
+              style={{ backgroundColor: colors.gymbro.primary }}
               onPress={() => onConfirm(true)}
               activeOpacity={0.7}
             >
               <Text
                 className="text-center text-base font-semibold"
-                style={{ color: colors.fitnessBuddy.primaryForeground }}
+                style={{ color: colors.gymbro.primaryForeground }}
               >
-                {t("fitnessBuddy.confirmation.saveWith", "Save With Data")}
+                {t("gymbro.confirmation.saveWith", "Save With Data")}
               </Text>
             </TouchableOpacity>
           </View>

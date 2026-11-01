@@ -34,21 +34,21 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
     switch (period) {
       case "daily":
         return {
-          text: t("fitnessBuddy.common.today"),
+          text: t("gymbro.common.today"),
           icon: Zap,
           color: "#FF6B35",
           bgColor: "#FF6B3520",
         };
       case "weekly":
         return {
-          text: t("fitnessBuddy.challenge.thisWeek"),
+          text: t("gymbro.challenge.thisWeek"),
           icon: Calendar,
           color: "#4F46E5",
           bgColor: "#4F46E520",
         };
       case "monthly":
         return {
-          text: t("fitnessBuddy.challenge.thisMonth"),
+          text: t("gymbro.challenge.thisMonth"),
           icon: Clock,
           color: "#7C3AED",
           bgColor: "#7C3AED20",
@@ -57,8 +57,8 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
         return {
           text: "",
           icon: Target,
-          color: colors.fitnessBuddy.mutedForeground,
-          bgColor: colors.fitnessBuddy.muted + "20",
+          color: colors.gymbro.mutedForeground,
+          bgColor: colors.gymbro.muted + "20",
         };
     }
   };
@@ -74,10 +74,10 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
   };
 
   const getStatusText = () => {
-    if (isCompleted) return t("fitnessBuddy.challenge.completed");
-    if (percentage >= 80) return t("fitnessBuddy.challenge.almostThere");
-    if (percentage >= 50) return t("fitnessBuddy.challenge.goodProgress");
-    return t("fitnessBuddy.challenge.keepGoing");
+    if (isCompleted) return t("gymbro.challenge.completed");
+    if (percentage >= 80) return t("gymbro.challenge.almostThere");
+    if (percentage >= 50) return t("gymbro.challenge.goodProgress");
+    return t("gymbro.challenge.keepGoing");
   };
 
   const statusColor = getStatusColor();
@@ -87,7 +87,7 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
       onPress={onPress}
       className="mb-4 rounded-2xl p-5"
       style={{
-        backgroundColor: colors.fitnessBuddy.card,
+        backgroundColor: colors.gymbro.card,
       }}
       disabled={!onPress}
     >
@@ -96,7 +96,7 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
         <View className="flex-1">
           <Text
             className="text-lg font-bold capitalize"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
             {title}
           </Text>
@@ -125,7 +125,7 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
             size={70}
             strokeWidth={6}
             progressColor={statusColor}
-            backgroundColor={colors.fitnessBuddy.background}
+            backgroundColor={colors.gymbro.background}
           >
             {() => (
               <View className="items-center justify-center">
@@ -152,7 +152,7 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
             </Text>
             <Text
               className="ml-2 text-lg"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               / {target.toLocaleString()}
             </Text>
@@ -177,10 +177,10 @@ export const ChallengeProgress: React.FC<ChallengeProgressProps> = ({
           {!isCompleted && (
             <Text
               className="mt-1 text-xs"
-              style={{ color: colors.fitnessBuddy.mutedForeground }}
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {Math.max(0, target - current).toLocaleString()}{" "}
-              {t("fitnessBuddy.challenge.left")}
+              {t("gymbro.challenge.left")}
             </Text>
           )}
         </View>

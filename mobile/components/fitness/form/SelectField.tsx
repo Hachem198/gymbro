@@ -62,11 +62,11 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
           <View className="mb-2 flex-row items-center">
             <Text
               className="text-base font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {label}
               {required && (
-                <Text style={{ color: colors.fitnessBuddy.destructive }}>
+                <Text style={{ color: colors.gymbro.destructive }}>
                   {" "}
                   *
                 </Text>
@@ -78,8 +78,8 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
             className="rounded-xl p-4"
             style={{
               backgroundColor: disabled
-                ? colors.fitnessBuddy.muted
-                : colors.fitnessBuddy.card,
+                ? colors.gymbro.muted
+                : colors.gymbro.card,
               opacity: disabled ? 0.6 : 1,
             }}
             onPress={() => !disabled && bottomSheetRef.current?.present()}
@@ -91,15 +91,15 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
                 className="text-base"
                 style={{
                   color: selectedOption
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground,
                 }}
               >
                 {selectedOption?.label || placeholder}
               </Text>
               <Icon name="chevron-down"
                 size={20}
-                color={colors.fitnessBuddy.mutedForeground}
+                color={colors.gymbro.mutedForeground}
               />
             </View>
           </TouchableOpacity>
@@ -107,7 +107,7 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
           {error && (
             <Text
               className="mt-1 text-sm"
-              style={{ color: colors.fitnessBuddy.destructive }}
+              style={{ color: colors.gymbro.destructive }}
             >
               {error}
             </Text>
@@ -124,8 +124,8 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
           keyboardBlurBehavior="restore"
           android_keyboardInputMode="adjustResize"
           backdropComponent={renderBackdrop}
-          backgroundStyle={{ backgroundColor: colors.fitnessBuddy.background }}
-          handleIndicatorStyle={{ backgroundColor: colors.fitnessBuddy.border }}
+          backgroundStyle={{ backgroundColor: colors.gymbro.background }}
+          handleIndicatorStyle={{ backgroundColor: colors.gymbro.border }}
         >
           <BottomSheetInputProvider>
             <BottomSheetScrollView
@@ -140,7 +140,7 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
               <View className="mb-4">
                 <Text
                   className="text-lg font-semibold"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {label}
                 </Text>
@@ -153,12 +153,12 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
                   style={{
                     backgroundColor:
                       value === option.value
-                        ? colors.fitnessBuddy.primary + "20"
-                        : colors.fitnessBuddy.card,
+                        ? colors.gymbro.primary + "20"
+                        : colors.gymbro.card,
                     borderWidth: value === option.value ? 1 : 0,
                     borderColor:
                       value === option.value
-                        ? colors.fitnessBuddy.primary
+                        ? colors.gymbro.primary
                         : "transparent",
                   }}
                   onPress={() => handleSelect(option.value)}
@@ -170,8 +170,8 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
                       style={{
                         color:
                           value === option.value
-                            ? colors.fitnessBuddy.primary
-                            : colors.fitnessBuddy.foreground,
+                            ? colors.gymbro.primary
+                            : colors.gymbro.foreground,
                       }}
                     >
                       {option.label}
@@ -179,11 +179,11 @@ export const SelectField = forwardRef<SelectFieldRef, SelectFieldProps>(
                     {value === option.value && (
                       <View
                         className="rounded-full p-1"
-                        style={{ backgroundColor: colors.fitnessBuddy.primary }}
+                        style={{ backgroundColor: colors.gymbro.primary }}
                       >
                         <Icon name="checkmark"
                           size={16}
-                          color={colors.fitnessBuddy.primaryForeground}
+                          color={colors.gymbro.primaryForeground}
                         />
                       </View>
                     )}

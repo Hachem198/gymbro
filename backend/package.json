@@ -1,5 +1,5 @@
 {
-  "name": "@fitness-buddy/backend",
+  "name": "@gymbro/backend",
   "version": "0.0.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
     "db:generate": "prisma generate"
   },
   "dependencies": {
-    "@fitness-buddy/models": "workspace:*",
+    "@gymbro/models": "workspace:*",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "dotenv": "18.0.9",

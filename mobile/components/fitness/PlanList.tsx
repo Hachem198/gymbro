@@ -1,15 +1,15 @@
 import React from "react";
 import { FlatList, View } from "react-native";
 import { PlanCardWithWorkouts } from "./PlanCardWithWorkouts";
-import type { FitnessBuddyPlan } from "@/lib/types/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 
 interface PlanListProps {
-  plans: FitnessBuddyPlan[];
-  onPlanPress?: (plan: FitnessBuddyPlan) => void;
+  plans: GymbroPlan[];
+  onPlanPress?: (plan: GymbroPlan) => void;
 }
 
 export const PlanList: React.FC<PlanListProps> = ({ plans, onPlanPress }) => {
-  const renderPlan = ({ item }: { item: FitnessBuddyPlan }) => (
+  const renderPlan = ({ item }: { item: GymbroPlan }) => (
     <PlanCardWithWorkouts plan={item} onPress={() => onPlanPress?.(item)} />
   );
 

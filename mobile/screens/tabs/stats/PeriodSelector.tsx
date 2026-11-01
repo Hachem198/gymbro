@@ -38,14 +38,14 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
   );
 
   const periods: { key: PeriodType; label: string }[] = [
-    { key: "daily", label: t("fitnessBuddy.stats.period.daily", "Daily") },
+    { key: "daily", label: t("gymbro.stats.period.daily", "Daily") },
     {
       key: "weekly",
-      label: t("fitnessBuddy.stats.period.weekly", "Weekly"),
+      label: t("gymbro.stats.period.weekly", "Weekly"),
     },
     {
       key: "monthly",
-      label: t("fitnessBuddy.stats.period.monthly", "Monthly"),
+      label: t("gymbro.stats.period.monthly", "Monthly"),
     },
   ];
 
@@ -96,7 +96,7 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
       <View
         className="mb-3 flex-row rounded-2xl p-1"
         style={{
-          backgroundColor: colors.fitnessBuddy.card,
+          backgroundColor: colors.gymbro.card,
         }}
       >
         {periods.map((period) => (
@@ -106,7 +106,7 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
             style={{
               backgroundColor:
                 selectedPeriod === period.key
-                  ? colors.fitnessBuddy.primary
+                  ? colors.gymbro.primary
                   : "transparent",
             }}
             onPress={() => onPeriodChange(period.key)}
@@ -116,8 +116,8 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
               style={{
                 color:
                   selectedPeriod === period.key
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground,
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground,
               }}
             >
               {period.label}
@@ -130,14 +130,14 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
       <TouchableOpacity
         className="flex-row items-center justify-center rounded-2xl px-4 py-3"
         style={{
-          backgroundColor: colors.fitnessBuddy.card,
+          backgroundColor: colors.gymbro.card,
         }}
         onPress={handleDatePress}
       >
-        <Calendar size={18} color={colors.fitnessBuddy.primary} />
+        <Calendar size={18} color={colors.gymbro.primary} />
         <Text
           className="ml-2 text-base font-medium"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {getFormattedDateRange()}
         </Text>
@@ -146,7 +146,7 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
       {/* Date Picker Bottom Sheet */}
       <DatePickerBottomSheet
         ref={datePickerRef}
-        title={t("fitnessBuddy.stats.selectDate", "Select Date")}
+        title={t("gymbro.stats.selectDate", "Select Date")}
         mode="date"
         value={selectedDate}
         maximumDate={new Date()}

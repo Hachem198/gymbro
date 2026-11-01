@@ -22,7 +22,7 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({
   return (
     <TouchableOpacity
       className="mb-4 rounded-2xl p-4"
-      style={{ backgroundColor: colors.fitnessBuddy.card }}
+      style={{ backgroundColor: colors.gymbro.card }}
       onPress={onPress}
       activeOpacity={0.8}
     >
@@ -37,14 +37,14 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({
           </View>
           <Text
             className="text-base font-semibold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.nutrition.dailyCalories")}
+            {t("gymbro.nutrition.dailyCalories")}
           </Text>
         </View>
         <Text
           className="text-lg font-bold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {nutritionPlan.caloriesPerDay.toFixed(0)} kcal
         </Text>
@@ -55,9 +55,9 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({
         <View className="items-center">
           <Text
             className="text-xs"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.nutrition.protein")}
+            {t("gymbro.nutrition.protein")}
           </Text>
           <Text className="text-sm font-bold" style={{ color: "#FF6B6B" }}>
             {nutritionPlan.proteinsPerDay}g
@@ -66,9 +66,9 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({
         <View className="items-center">
           <Text
             className="text-xs"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.nutrition.carbs")}
+            {t("gymbro.nutrition.carbs")}
           </Text>
           <Text className="text-sm font-bold" style={{ color: "#4ECDC4" }}>
             {nutritionPlan.carbohydratesPerDay}g
@@ -77,9 +77,9 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({
         <View className="items-center">
           <Text
             className="text-xs"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.nutrition.fat")}
+            {t("gymbro.nutrition.fat")}
           </Text>
           <Text className="text-sm font-bold" style={{ color: "#45B7D1" }}>
             {nutritionPlan.fatsPerDay}g
@@ -90,19 +90,19 @@ export const NutritionCard: React.FC<NutritionCardProps> = ({
       {/* Meals preview */}
       <View className="flex-row items-center justify-between">
         <View className="flex-row items-center">
-          <Utensils size={14} color={colors.fitnessBuddy.mutedForeground} />
+          <Utensils size={14} color={colors.gymbro.mutedForeground} />
           <Text
             className="ml-1 text-xs"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
             {nutritionPlan.meals.length} meals
           </Text>
         </View>
         <View className="flex-row items-center">
-          <Apple size={14} color={colors.fitnessBuddy.mutedForeground} />
+          <Apple size={14} color={colors.gymbro.mutedForeground} />
           <Text
             className="ml-1 text-xs"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
             foods
           </Text>

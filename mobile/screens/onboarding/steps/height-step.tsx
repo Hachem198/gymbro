@@ -65,7 +65,7 @@ export function HeightStep({
       <OnBoardingStep.Progress total={totalSteps} current={currentStep} />
 
       <OnBoardingStep.Title>
-        {t("fitnessBuddy.onboarding.height.title")}
+        {t("gymbro.onboarding.height.title")}
       </OnBoardingStep.Title>
 
       <OnBoardingStep.Content>
@@ -74,7 +74,7 @@ export function HeightStep({
           <View
             className="mb-12 flex-row rounded-2xl p-1"
             style={{
-              backgroundColor: colors.fitnessBuddy.card,
+              backgroundColor: colors.gymbro.card,
             }}
           >
             <TouchableOpacity
@@ -82,7 +82,7 @@ export function HeightStep({
               style={{
                 backgroundColor:
                   heightUnit === "cm"
-                    ? colors.fitnessBuddy.primary
+                    ? colors.gymbro.primary
                     : "transparent",
               }}
               onPress={() => handleUnitToggle("cm")}
@@ -92,7 +92,7 @@ export function HeightStep({
                 style={{
                   color:
                     heightUnit === "cm"
-                      ? colors.fitnessBuddy.primaryForeground
+                      ? colors.gymbro.primaryForeground
                       : colors.textSecondary,
                 }}
               >
@@ -104,7 +104,7 @@ export function HeightStep({
               style={{
                 backgroundColor:
                   heightUnit === "ft"
-                    ? colors.fitnessBuddy.primary
+                    ? colors.gymbro.primary
                     : "transparent",
               }}
               onPress={() => handleUnitToggle("ft")}
@@ -114,7 +114,7 @@ export function HeightStep({
                 style={{
                   color:
                     heightUnit === "ft"
-                      ? colors.fitnessBuddy.primaryForeground
+                      ? colors.gymbro.primaryForeground
                       : colors.textSecondary,
                 }}
               >
@@ -128,12 +128,12 @@ export function HeightStep({
             <View className="flex-row items-center justify-between">
               <TouchableOpacity
                 className="h-12 w-12 items-center justify-center rounded-full"
-                style={{ backgroundColor: colors.fitnessBuddy.primary }}
+                style={{ backgroundColor: colors.gymbro.primary }}
                 onPress={() => adjustHeight(-getIncrement())}
               >
                 <Text
                   className="text-2xl font-light"
-                  style={{ color: colors.fitnessBuddy.primaryForeground }}
+                  style={{ color: colors.gymbro.primaryForeground }}
                 >
                   -
                 </Text>
@@ -142,7 +142,7 @@ export function HeightStep({
               <View className="flex-1 items-center px-4">
                 <Text
                   className="text-4xl font-light"
-                  style={{ color: colors.fitnessBuddy.foreground }}
+                  style={{ color: colors.gymbro.foreground }}
                 >
                   {formatHeight(getCurrentHeight())}
                 </Text>
@@ -150,12 +150,12 @@ export function HeightStep({
 
               <TouchableOpacity
                 className="h-12 w-12 items-center justify-center rounded-full"
-                style={{ backgroundColor: colors.fitnessBuddy.primary }}
+                style={{ backgroundColor: colors.gymbro.primary }}
                 onPress={() => adjustHeight(getIncrement())}
               >
                 <Text
                   className="text-2xl font-light"
-                  style={{ color: colors.fitnessBuddy.primaryForeground }}
+                  style={{ color: colors.gymbro.primaryForeground }}
                 >
                   +
                 </Text>
@@ -171,8 +171,8 @@ export function HeightStep({
         isNextEnabled={!!height}
         totalSteps={totalSteps}
         step={currentStep}
-        nextLabel={t("fitnessBuddy.onboarding.next")}
-        finishLabel={t("fitnessBuddy.onboarding.finish")}
+        nextLabel={t("gymbro.onboarding.next")}
+        finishLabel={t("gymbro.onboarding.finish")}
       />
     </OnBoardingStep>
   );

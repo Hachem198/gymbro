@@ -1,5 +1,5 @@
 {
-  "name": "@fitness-buddy/mobile",
+  "name": "@gymbro/mobile",
   "version": "1.0.0",
   "private": true,
   "main": "index.ts",
@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@fitness-buddy/models": "workspace:*",
+    "@gymbro/models": "workspace:*",
     "@gorhom/bottom-sheet": "5.1.8",
     "@react-native-community/datetimepicker": "8.4.4",
     "date-fns": "4.1.0",

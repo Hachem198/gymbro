@@ -15,8 +15,8 @@ import { TabView } from "react-native-tab-view";
 import { useThemeColors } from "../contexts/ThemeContext";
 import "../styles/global.css";
 import { AddPlanBottomSheet, AddWorkoutBottomSheet } from "../components/fitness";
-import { useFitnessBuddyContext } from "../contexts/fitness-context";
-import { FitnessBuddyOnboarding } from "./onboarding";
+import { useGymbroContext } from "../contexts/fitness-context";
+import { GymbroOnboarding } from "./onboarding";
 import { ChallengesTab } from "./tabs/challenges";
 import { DailyPlanTab } from "./tabs/daily-plan";
 import { OverviewTab } from "./tabs/overview";
@@ -78,9 +78,9 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
       <View
         className="flex w-fit flex-row items-center justify-center gap-4 self-center rounded-full px-3 py-1.5"
         style={{
-          backgroundColor: colors.fitnessBuddy.card,
+          backgroundColor: colors.gymbro.card,
           borderWidth: 1,
-          borderColor: colors.fitnessBuddy.border,
+          borderColor: colors.gymbro.border,
         }}
       >
         {navigationState.routes.map((route, index) => {
@@ -92,7 +92,7 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
               className="w-10 items-center justify-center rounded-full p-2"
               style={{
                 backgroundColor: isActive
-                  ? colors.fitnessBuddy.primary
+                  ? colors.gymbro.primary
                   : "transparent",
               }}
               onPress={() => onIndexChange(index)}
@@ -101,8 +101,8 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
                 size={24}
                 color={
                   isActive
-                    ? colors.fitnessBuddy.foreground
-                    : colors.fitnessBuddy.mutedForeground
+                    ? colors.gymbro.foreground
+                    : colors.gymbro.mutedForeground
                 }
               />
             </TouchableOpacity>
@@ -113,7 +113,7 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
             className="w-10 items-center justify-center rounded-full p-2"
             onPress={onAddWorkoutPress}
           >
-            <Plus size={24} color={colors.fitnessBuddy.mutedForeground} />
+            <Plus size={24} color={colors.gymbro.mutedForeground} />
           </TouchableOpacity>
         ) : null}
       </View>
@@ -121,11 +121,11 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
   );
 };
 
-export const FitnessBuddyPageContent: React.FC = () => {
+export const GymbroPageContent: React.FC = () => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const layout = useWindowDimensions();
-  const { showOnboarding } = useFitnessBuddyContext();
+  const { showOnboarding } = useGymbroContext();
 
   const [index, setIndex] = useState(0);
   const [shouldDefaultToManual, setShouldDefaultToManual] = useState(false);
@@ -166,32 +166,32 @@ export const FitnessBuddyPageContent: React.FC = () => {
     }> = [
       {
         key: "overview",
-        title: t("fitnessBuddy.tabs.overview", "Overview"),
+        title: t("gymbro.tabs.overview", "Overview"),
         icon: Home,
       },
       {
         key: "dailyPlan",
-        title: t("fitnessBuddy.tabs.dailyPlan", "Daily Plan"),
+        title: t("gymbro.tabs.dailyPlan", "Daily Plan"),
         icon: Dumbbell,
       },
       {
         key: "challenges",
-        title: t("fitnessBuddy.tabs.challenges", "Challenges"),
+        title: t("gymbro.tabs.challenges", "Challenges"),
         icon: Trophy,
       },
       {
         key: "plans",
-        title: t("fitnessBuddy.tabs.plans", "Plans"),
+        title: t("gymbro.tabs.plans", "Plans"),
         icon: Sparkles,
       },
       {
         key: "stats",
-        title: t("fitnessBuddy.tabs.stats", "Stats"),
+        title: t("gymbro.tabs.stats", "Stats"),
         icon: BarChart3,
       },
       {
         key: "profile",
-        title: t("fitnessBuddy.tabs.profile", "Profile"),
+        title: t("gymbro.tabs.profile", "Profile"),
         icon: User,
       },
     ];
@@ -238,13 +238,13 @@ export const FitnessBuddyPageContent: React.FC = () => {
   );
 
   if (showOnboarding) {
-    return <FitnessBuddyOnboarding />;
+    return <GymbroOnboarding />;
   }
 
   return (
     <View
       className="flex-1"
-      style={{ backgroundColor: colors.fitnessBuddy.background }}
+      style={{ backgroundColor: colors.gymbro.background }}
     >
       <TabView
         navigationState={{ index, routes }}

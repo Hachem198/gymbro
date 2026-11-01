@@ -20,11 +20,11 @@ export const InputField: React.FC<FormFieldProps> = ({
       <View className="mb-2 flex-row items-center">
         <Text
           className="text-base font-semibold"
-          style={{ color: colors.fitnessBuddy.foreground }}
+          style={{ color: colors.gymbro.foreground }}
         >
           {label}
           {required && (
-            <Text style={{ color: colors.fitnessBuddy.destructive }}> *</Text>
+            <Text style={{ color: colors.gymbro.destructive }}> *</Text>
           )}
         </Text>
       </View>
@@ -34,13 +34,13 @@ export const InputField: React.FC<FormFieldProps> = ({
           className="rounded-xl p-4 text-base"
           style={{
             backgroundColor: disabled
-              ? colors.fitnessBuddy.muted
-              : colors.fitnessBuddy.card,
-            color: colors.fitnessBuddy.foreground,
+              ? colors.gymbro.muted
+              : colors.gymbro.card,
+            color: colors.gymbro.foreground,
             opacity: disabled ? 0.6 : 1,
           }}
           placeholder={placeholder}
-          placeholderTextColor={colors.fitnessBuddy.mutedForeground}
+          placeholderTextColor={colors.gymbro.mutedForeground}
           value={value?.toString() || ""}
           onChangeText={onChange}
           editable={!disabled}
@@ -51,7 +51,7 @@ export const InputField: React.FC<FormFieldProps> = ({
       {error && (
         <Text
           className="mt-1 text-sm"
-          style={{ color: colors.fitnessBuddy.destructive }}
+          style={{ color: colors.gymbro.destructive }}
         >
           {error}
         </Text>

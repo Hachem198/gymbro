@@ -18,7 +18,7 @@ import { PlanReview } from "./PlanReview";
 import type { PlanFormData } from "@/hooks/useAddPlanForm";
 import { useAddPlanForm } from "@/hooks/useAddPlanForm";
 import type { PlanGeneratorAgentResult } from "@/lib/types/fitness";
-import { useFitnessBuddyContext } from "../../contexts/fitness-context";
+import { useGymbroContext } from "../../contexts/fitness-context";
 
 interface AddPlanBottomSheetProps {
   bottomSheetRef: React.RefObject<BottomSheet | null> | null;
@@ -119,24 +119,24 @@ const VerticalStepItem: React.FC<VerticalStepItemProps> = ({
           height: 48,
           backgroundColor:
             status === "completed"
-              ? colors.fitnessBuddy.primary
+              ? colors.gymbro.primary
               : status === "active"
-                ? colors.fitnessBuddy.primary + "20"
-                : colors.fitnessBuddy.muted + "20",
+                ? colors.gymbro.primary + "20"
+                : colors.gymbro.muted + "20",
         }}
       >
         {status === "completed" ? (
           <Icon name="checkmark"
             size={24}
-            color={colors.fitnessBuddy.foreground}
+            color={colors.gymbro.foreground}
           />
         ) : (
           <Icon name={step.icon}
             size={24}
             color={
               status === "active"
-                ? colors.fitnessBuddy.primary
-                : colors.fitnessBuddy.mutedForeground
+                ? colors.gymbro.primary
+                : colors.gymbro.mutedForeground
             }
           />
         )}
@@ -149,17 +149,17 @@ const VerticalStepItem: React.FC<VerticalStepItemProps> = ({
           style={{
             color:
               status === "pending"
-                ? colors.fitnessBuddy.mutedForeground
-                : colors.fitnessBuddy.foreground,
+                ? colors.gymbro.mutedForeground
+                : colors.gymbro.foreground,
           }}
         >
           {step.title}
         </Text>
         {status === "active" && (
           <View className="mt-2 flex-row items-center gap-1.5">
-            <LoadingDot index={0} color={colors.fitnessBuddy.primary} />
-            <LoadingDot index={1} color={colors.fitnessBuddy.primary} />
-            <LoadingDot index={2} color={colors.fitnessBuddy.primary} />
+            <LoadingDot index={0} color={colors.gymbro.primary} />
+            <LoadingDot index={1} color={colors.gymbro.primary} />
+            <LoadingDot index={2} color={colors.gymbro.primary} />
           </View>
         )}
       </View>
@@ -180,20 +180,20 @@ const PlanGenerationLoadingView: React.FC<PlanGenerationLoadingViewProps> = ({
     {
       key: "loadingProfile",
       title: t(
-        "fitnessBuddy.addPlan.stepLoadingProfile",
+        "gymbro.addPlan.stepLoadingProfile",
         "Loading your profile",
       ),
       icon: "person-outline" as LucideIconName,
     },
     {
       key: "analyzing",
-      title: t("fitnessBuddy.addPlan.stepAnalyzing", "Analyzing requirements"),
+      title: t("gymbro.addPlan.stepAnalyzing", "Analyzing requirements"),
       icon: "analytics-outline" as LucideIconName,
     },
     {
       key: "generatingWorkouts",
       title: t(
-        "fitnessBuddy.addPlan.stepGeneratingWorkouts",
+        "gymbro.addPlan.stepGeneratingWorkouts",
         "Generating workouts",
       ),
       icon: "fitness-outline" as LucideIconName,
@@ -201,7 +201,7 @@ const PlanGenerationLoadingView: React.FC<PlanGenerationLoadingViewProps> = ({
     {
       key: "creatingNutrition",
       title: t(
-        "fitnessBuddy.addPlan.stepCreatingNutrition",
+        "gymbro.addPlan.stepCreatingNutrition",
         "Creating nutrition plan",
       ),
       icon: "restaurant-outline" as LucideIconName,
@@ -209,7 +209,7 @@ const PlanGenerationLoadingView: React.FC<PlanGenerationLoadingViewProps> = ({
     {
       key: "constructing",
       title: t(
-        "fitnessBuddy.addPlan.stepConstructing",
+        "gymbro.addPlan.stepConstructing",
         "Constructing ideal plan for you",
       ),
       icon: "construct-outline" as LucideIconName,
@@ -261,7 +261,7 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const { setIsGeneratingPlan } = useFitnessBuddyContext();
+  const { setIsGeneratingPlan } = useGymbroContext();
 
   const {
     currentView,
@@ -306,7 +306,7 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
     <View className="flex-1">
       <View
         className="border-b px-6 pb-2 pt-4"
-        style={{ borderBottomColor: colors.fitnessBuddy.border }}
+        style={{ borderBottomColor: colors.gymbro.border }}
       >
         <View className="flex-row items-center justify-between">
           <TouchableOpacity
@@ -319,25 +319,25 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
           >
             <Icon name="close"
               size={24}
-              color={colors.fitnessBuddy.mutedForeground}
+              color={colors.gymbro.mutedForeground}
             />
           </TouchableOpacity>
           <Text
             className="text-lg font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addPlan.title", "Create Workout Plan")}
+            {t("gymbro.addPlan.title", "Create Workout Plan")}
           </Text>
           <TouchableOpacity
             onPress={handleSubmit}
             className="rounded-full px-4 py-2"
-            style={{ backgroundColor: colors.fitnessBuddy.primary }}
+            style={{ backgroundColor: colors.gymbro.primary }}
             disabled={!canSubmit}
             activeOpacity={0.8}
           >
             <Text
               className="text-sm font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {t("common.generate", "Generate")}
             </Text>
@@ -359,9 +359,9 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
         <View className="flex-1 items-center justify-center px-6">
           <Text
             className="text-center text-lg"
-            style={{ color: colors.fitnessBuddy.mutedForeground }}
+            style={{ color: colors.gymbro.mutedForeground }}
           >
-            {t("fitnessBuddy.addPlan.noPlan", "No plan generated")}
+            {t("gymbro.addPlan.noPlan", "No plan generated")}
           </Text>
         </View>
       );
@@ -380,30 +380,30 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
           >
             <Icon name="chevron-back"
               size={24}
-              color={colors.fitnessBuddy.foreground}
+              color={colors.gymbro.foreground}
             />
             <Text
               className="ml-1 text-base font-medium"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {t("common.back", "Back")}
             </Text>
           </TouchableOpacity>
           <Text
             className="text-lg font-bold"
-            style={{ color: colors.fitnessBuddy.foreground }}
+            style={{ color: colors.gymbro.foreground }}
           >
-            {t("fitnessBuddy.addPlan.reviewTitle", "Review Generated Plan")}
+            {t("gymbro.addPlan.reviewTitle", "Review Generated Plan")}
           </Text>
           <TouchableOpacity
             onPress={handleConfirmPlan}
             className="rounded-full px-4 py-2"
-            style={{ backgroundColor: colors.fitnessBuddy.primary }}
+            style={{ backgroundColor: colors.gymbro.primary }}
             activeOpacity={0.8}
           >
             <Text
               className="text-sm font-semibold"
-              style={{ color: colors.fitnessBuddy.foreground }}
+              style={{ color: colors.gymbro.foreground }}
             >
               {t("common.confirm", "Confirm")}
             </Text>

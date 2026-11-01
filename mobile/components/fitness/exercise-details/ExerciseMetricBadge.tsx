@@ -22,23 +22,23 @@ export const ExerciseMetricBadge: React.FC<ExerciseMetricBadgeProps> = ({
     switch (variant) {
       case "primary":
         return {
-          bg: colors.fitnessBuddy.primary + "20",
-          text: colors.fitnessBuddy.primary,
+          bg: colors.gymbro.primary + "20",
+          text: colors.gymbro.primary,
         };
       case "secondary":
         return {
-          bg: colors.fitnessBuddy.accent + "20",
-          text: colors.fitnessBuddy.accent,
+          bg: colors.gymbro.accent + "20",
+          text: colors.gymbro.accent,
         };
       case "muted":
         return {
-          bg: colors.fitnessBuddy.muted,
-          text: colors.fitnessBuddy.mutedForeground,
+          bg: colors.gymbro.muted,
+          text: colors.gymbro.mutedForeground,
         };
       default:
         return {
-          bg: colors.fitnessBuddy.primary + "20",
-          text: colors.fitnessBuddy.primary,
+          bg: colors.gymbro.primary + "20",
+          text: colors.gymbro.primary,
         };
     }
   };
