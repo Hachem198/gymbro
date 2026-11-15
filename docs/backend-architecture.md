@@ -191,7 +191,7 @@ CREATE TABLE logged_workouts (
   date            DATE NOT NULL,
   activity_type   TEXT NOT NULL CHECK (activity_type IN (
                     'running', 'cycling', 'swimming', 'hiking',
-                    'yoga', 'hiit', 'strength', 'other')),
+                    'yoga', 'hiit', 'strength', 'mobility', 'pilates', 'other')),
   duration_min    INT  NOT NULL CHECK (duration_min > 0),
   distance_km     NUMERIC(6,2),
   calories_burned INT,
@@ -259,6 +259,48 @@ flowchart TD
 | PATCH | `/plan-workouts/:id/exercises/:exerciseId` | toggle an exercise done |
 | GET, POST | `/logged-workouts` | history and log a workout |
 
+## JSON
+
+Columns stay snake_case. HTTP bodies are camelCase.
+
+`PUT /profile`
+
+```json
+{
+  "gender": "male",
+  "level": "intermediate",
+  "heightCm": 170,
+  "weightKg": 70,
+  "yearOfBirth": 2000,
+  "goal": "MUSCLE_GAIN_STRENGTH"
+}
+```
+
+`goal` uses the same four values as `plans.goal`. No `timeZone`, no `healthCondition`.
+
+`POST /logged-workouts`
+
+```json
+{
+  "date": "2026-11-15",
+  "activityType": "strength",
+  "durationMin": 40,
+  "distanceKm": null,
+  "caloriesBurned": 280,
+  "notes": null,
+  "planId": 1,
+  "exercises": [
+    { "exerciseId": "push-up", "sets": 3, "reps": [10, 10, 8] }
+  ]
+}
+```
+
+Do not accept steps, heart rate, pace, speed, intensity, environment, or equipment. The client can compute those for display and must not send them.
+
+Dates are `YYYY-MM-DD`. Ids are integers. The client stringifies ids and parses a workout date with `Date.parse(date + "T00:00:00Z")`.
+
+The `POST /plans` response is specified in `AI_PLAN_GENERATION.md`.
+
 ## Enums
 
 Keep these in one shared constants file.
@@ -269,7 +311,7 @@ Keep these in one shared constants file.
 
 **Gender:** `male`, `female`
 
-**Activity:** `running`, `cycling`, `swimming`, `hiking`, `yoga`, `hiit`, `strength`, `other`
+**Activity:** `running`, `cycling`, `swimming`, `hiking`, `yoga`, `hiit`, `strength`, `mobility`, `pilates`, `other`
 
 ## Later (not in v1)
 
