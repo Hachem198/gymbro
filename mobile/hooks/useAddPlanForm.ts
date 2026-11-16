@@ -66,7 +66,7 @@ export const useAddPlanForm = ({
     environments: [],
     equipments: [],
     bodyParts: [],
-    goal: Goal.CARDIO_EXERCISE_FOR_FAT_LOSS,
+    goal: Goal.FAT_LOSS_CARDIO,
     level: Level.INTERMEDIATE,
     duration: "",
     notes: "",

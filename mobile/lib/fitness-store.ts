@@ -516,7 +516,7 @@ const seedDemoData = (): Pick<
   "plans" | "planWorkouts" | "loggedWorkouts" | "challenges"
 > => {
   const draft = buildLocalPlan({
-    goal: Goal.STRENGTH_TRAINING_FOR_MUSCLE_GAIN,
+    goal: Goal.MUSCLE_GAIN_STRENGTH,
     level: Level.INTERMEDIATE,
     environments: [Environment.HOME],
     sessionsPerWeek: "3",
