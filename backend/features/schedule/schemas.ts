@@ -33,3 +33,7 @@ export const todayQuerySchema = z.object({
 export const completeSchema = z.object({
   completed: z.boolean("completed must be true or false").optional(),
 });
+
+export const exerciseCompletionSchema = z.object({
+  isCompleted: z.boolean("isCompleted must be true or false"),
+});

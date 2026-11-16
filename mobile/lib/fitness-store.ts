@@ -22,6 +22,9 @@ import type {
   PlanGeneratorAgentResult,
 } from "@/lib/types/fitness";
 import type { WorkoutFormData } from "./types/workout";
+import { api } from "./api";
+import { mapWorkoutDetail, type ServerWorkoutDetail } from "./mapServerPlan";
+import { showErrorToast } from "./toast";
 
 const USER_ID = "local-user";
 
@@ -68,9 +71,41 @@ type FitnessState = {
   deleteChallenge: (id: string) => void;
   deletePlan: (planId: string) => void;
   togglePlanWorkoutExercise: (planWorkoutId: string, exerciseId: string) => void;
+  setExerciseCompleted: (
+    planWorkoutId: string,
+    exerciseId: string,
+    isCompleted: boolean,
+  ) => Promise<void>;
+  setWorkoutCompleted: (planWorkoutId: string, completed: boolean) => Promise<void>;
   commitGeneratedPlan: (draft: LocalPlanDraft) => void;
   saveExpandedPlan: (plan: GymbroPlan, workouts: GymbroScheduleWorkout[]) => void;
+  replacePlans: (plans: GymbroPlan[], workouts: GymbroScheduleWorkout[]) => void;
 };
+
+function failureMessage(error: unknown, fallback: string): string {
+  return error instanceof Error ? error.message : fallback;
+}
+
+async function patchWorkout(
+  path: string,
+  body: unknown,
+  previous: GymbroScheduleWorkout[],
+  apply: (detail: ServerWorkoutDetail) => void,
+): Promise<void> {
+  try {
+    const detail = await api<ServerWorkoutDetail>(path, { method: "PATCH", body });
+    apply(detail);
+    console.log("Workout updated", {
+      id: detail.id,
+      completed: detail.completed,
+    });
+  } catch (error) {
+    console.error("Failed to update workout", path, error);
+    useFitnessStore.setState({ planWorkouts: previous });
+    showErrorToast(failureMessage(error, "Failed to update workout"));
+    throw error;
+  }
+}
 
 const createId = (prefix: string): string =>
   `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -629,6 +664,73 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
     console.log("Plan deleted", planId);
   },
 
+  setExerciseCompleted: async (planWorkoutId, exerciseId, isCompleted) => {
+    const previous = get().planWorkouts;
+    console.log("Updating exercise completion", {
+      planWorkoutId,
+      exerciseId,
+      isCompleted,
+    });
+    set({
+      planWorkouts: previous.map((workout) => {
+        if (workout._id !== planWorkoutId) return workout;
+        const exercisesIds = workout.exercisesIds.map((exercise) =>
+          exercise.exerciseId === exerciseId
+            ? { ...exercise, isCompleted }
+            : exercise,
+        );
+        const completed =
+          exercisesIds.length > 0 &&
+          exercisesIds.every((exercise) => exercise.isCompleted);
+        return { ...workout, exercisesIds, completed, updatedAt: Date.now() };
+      }),
+    });
+    await patchWorkout(
+      `/plan-workouts/${planWorkoutId}/exercises/${encodeURIComponent(exerciseId)}`,
+      { isCompleted },
+      previous,
+      (detail) => {
+        useFitnessStore.setState({
+          planWorkouts: useFitnessStore
+            .getState()
+            .planWorkouts.map((workout) =>
+              workout._id === detail.id
+                ? mapWorkoutDetail(workout, detail)
+                : workout,
+            ),
+        });
+      },
+    );
+  },
+
+  setWorkoutCompleted: async (planWorkoutId, completed) => {
+    const previous = get().planWorkouts;
+    console.log("Updating workout completion", { planWorkoutId, completed });
+    set({
+      planWorkouts: previous.map((workout) =>
+        workout._id === planWorkoutId
+          ? { ...workout, completed, updatedAt: Date.now() }
+          : workout,
+      ),
+    });
+    await patchWorkout(
+      `/plan-workouts/${planWorkoutId}/complete`,
+      { completed },
+      previous,
+      (detail) => {
+        useFitnessStore.setState({
+          planWorkouts: useFitnessStore
+            .getState()
+            .planWorkouts.map((workout) =>
+              workout._id === detail.id
+                ? mapWorkoutDetail(workout, detail)
+                : workout,
+            ),
+        });
+      },
+    );
+  },
+
   togglePlanWorkoutExercise: (planWorkoutId, exerciseId) => {
     set((state) => ({
       planWorkouts: state.planWorkouts.map((workout) => {
@@ -676,6 +778,11 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
       planWorkouts: [...workouts, ...state.planWorkouts],
     }));
     console.log("Plan saved", { planId: plan._id, name: plan.name });
+  },
+
+  replacePlans: (plans, workouts) => {
+    set({ plans, planWorkouts: workouts });
+    console.log("Plans replaced", plans.length);
   },
 }));
 

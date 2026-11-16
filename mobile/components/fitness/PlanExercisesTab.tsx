@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from "react";
-import { View, Text, ScrollView } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity } from "react-native";
 import { useFitnessStore } from "../../lib/fitness-store";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
@@ -41,6 +41,9 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
   };
 
   const planWorkouts = useFitnessStore((state) => state.planWorkouts);
+  const setWorkoutCompleted = useFitnessStore(
+    (state) => state.setWorkoutCompleted,
+  );
   const workouts = planWorkouts.filter((workout) => workout.planId === plan._id);
 
   // Group workouts by week
@@ -168,12 +171,18 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                         >
                           {workout.name}
                         </Text>
-                        <View
+                        <TouchableOpacity
                           className="rounded-full px-3 py-1"
                           style={{
                             backgroundColor: workout.completed
                               ? colors.gymbro.primary
                               : colors.gymbro.muted,
+                          }}
+                          onPress={() => {
+                            void setWorkoutCompleted(
+                              workout._id,
+                              !workout.completed,
+                            ).catch(() => undefined);
                           }}
                         >
                           <Text
@@ -188,7 +197,7 @@ export const PlanExercisesTab: React.FC<PlanExercisesTabProps> = ({
                               ? t("gymbro.exerciseDetails.completed")
                               : t("gymbro.exerciseDetails.pending")}
                           </Text>
-                        </View>
+                        </TouchableOpacity>
                       </View>
 
                       {/* Workout meta */}

@@ -44,3 +44,36 @@ export async function setWorkoutCompleted(
   });
   return result.count > 0;
 }
+
+export async function setExerciseCompleted(
+  userId: number,
+  workoutId: number,
+  exerciseId: string,
+  isCompleted: boolean,
+): Promise<{ completed: boolean } | null> {
+  return prisma.$transaction(async (tx) => {
+    const workout = await tx.planWorkout.findFirst({
+      where: { id: workoutId, plan: { userId } },
+      select: { id: true },
+    });
+    if (!workout) return null;
+
+    const updated = await tx.planWorkoutExercise.updateMany({
+      where: { planWorkoutId: workoutId, exerciseId },
+      data: { isCompleted },
+    });
+    if (updated.count === 0) return null;
+
+    const rows = await tx.planWorkoutExercise.findMany({
+      where: { planWorkoutId: workoutId },
+      select: { isCompleted: true },
+    });
+    const completed =
+      rows.length > 0 && rows.every((row) => row.isCompleted);
+    await tx.planWorkout.update({
+      where: { id: workoutId },
+      data: { completed },
+    });
+    return { completed };
+  });
+}

@@ -19,6 +19,7 @@ import type {
   FitnessStatsWithChallenges,
 } from "@/lib/types/fitness";
 import { ApiError, api } from "../lib/api";
+import { mapServerPlan, type ServerPlan } from "../lib/mapServerPlan";
 import {
   deriveStatsWithChallenges,
   useFitnessStore,
@@ -64,6 +65,19 @@ function deviceTimeZone(): string {
   return (
     getCalendars()[0]?.timeZone ??
     Intl.DateTimeFormat().resolvedOptions().timeZone
+  );
+}
+
+async function loadPlans(): Promise<void> {
+  const summaries = await api<{ id: number }[]>("/plans");
+  console.log("Loaded plans", summaries.length);
+  const details = await Promise.all(
+    summaries.map((plan) => api<ServerPlan>(`/plans/${plan.id}`)),
+  );
+  const mapped = details.map((plan) => mapServerPlan(plan));
+  useFitnessStore.getState().replacePlans(
+    mapped.map((item) => item.plan),
+    mapped.flatMap((item) => item.workouts),
   );
 }
 
@@ -180,6 +194,17 @@ export const GymbroProvider: React.FC<{ children: React.ReactNode }> = ({
       setShowOnboarding(false);
       upsertProfile(profileToStoreInput(remote));
       console.log("Profile loaded");
+      try {
+        await loadPlans();
+      } catch (planError) {
+        console.error("Failed to load plans", planError);
+        Toast.show({
+          type: "error",
+          text1:
+            planError instanceof Error ? planError.message : "Failed to load plans",
+        });
+      }
+      if (profileRequest.current !== requestId) return;
       setProfileGate("ready");
     } catch (error) {
       if (profileRequest.current !== requestId) return;

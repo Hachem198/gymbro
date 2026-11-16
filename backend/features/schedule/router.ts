@@ -4,7 +4,12 @@
 import { Router } from "express";
 import { authenticate } from "../../middlewares/authenticate";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { completeMyWorkout, getMyWorkout, listMyWorkouts } from "./controller";
+import {
+  completeMyExercise,
+  completeMyWorkout,
+  getMyWorkout,
+  listMyWorkouts,
+} from "./controller";
 
 export const scheduleRouter = Router();
 
@@ -12,3 +17,7 @@ scheduleRouter.use(authenticate);
 scheduleRouter.get("/", asyncHandler(listMyWorkouts));
 scheduleRouter.get("/:id", asyncHandler(getMyWorkout));
 scheduleRouter.patch("/:id/complete", asyncHandler(completeMyWorkout));
+scheduleRouter.patch(
+  "/:id/exercises/:exerciseId",
+  asyncHandler(completeMyExercise),
+);

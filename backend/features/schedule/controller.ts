@@ -6,8 +6,18 @@ import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
 import { sendSuccess } from "../../utils/respond";
 import { parseBody } from "../auth/schemas";
-import { completeSchema, listQuerySchema, todayQuerySchema } from "./schemas";
-import { getWorkout, listWorkouts, markWorkoutCompleted } from "./service";
+import {
+  completeSchema,
+  exerciseCompletionSchema,
+  listQuerySchema,
+  todayQuerySchema,
+} from "./schemas";
+import {
+  getWorkout,
+  listWorkouts,
+  markExerciseCompleted,
+  markWorkoutCompleted,
+} from "./service";
 
 function currentUserId(req: Request): number {
   if (!req.user) {
@@ -20,6 +30,14 @@ function workoutId(req: Request): number {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id <= 0) {
     throw new AppError(400, "Invalid id");
+  }
+  return id;
+}
+
+function exerciseId(req: Request): string {
+  const id = req.params.exerciseId;
+  if (typeof id !== "string" || id.length === 0) {
+    throw new AppError(400, "Invalid exercise id");
   }
   return id;
 }
@@ -40,6 +58,20 @@ export async function completeMyWorkout(req: Request, res: Response): Promise<vo
     currentUserId(req),
     workoutId(req),
     completed ?? true,
+  );
+  sendSuccess(res, workout);
+}
+
+export async function completeMyExercise(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const { isCompleted } = parseBody(exerciseCompletionSchema, req.body);
+  const workout = await markExerciseCompleted(
+    currentUserId(req),
+    workoutId(req),
+    exerciseId(req),
+    isCompleted,
   );
   sendSuccess(res, workout);
 }

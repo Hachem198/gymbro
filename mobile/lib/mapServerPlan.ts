@@ -102,6 +102,37 @@ function weekOneSchedules(server: ServerPlan): FitnessWeekSchedule[] {
     .map(([dayInWeek, workouts]) => ({ dayInWeek, workouts }));
 }
 
+export type ServerWorkoutDetail = {
+  id: string;
+  planId: string;
+  date: string;
+  type: string;
+  name: string;
+  durationMin: number;
+  completed: boolean;
+  exercises: { exerciseId: string; isCompleted: boolean }[];
+};
+
+export function mapWorkoutDetail(
+  current: GymbroScheduleWorkout,
+  detail: ServerWorkoutDetail,
+): GymbroScheduleWorkout {
+  return {
+    ...current,
+    planId: detail.planId,
+    date: Date.parse(`${detail.date}T00:00:00Z`),
+    type: detail.type,
+    name: detail.name,
+    durationMin: detail.durationMin,
+    completed: detail.completed,
+    exercisesIds: detail.exercises.map((row) => ({
+      exerciseId: row.exerciseId,
+      isCompleted: row.isCompleted,
+    })),
+    updatedAt: Date.now(),
+  };
+}
+
 export function mapServerPlan(server: ServerPlan): {
   plan: MappedPlan;
   workouts: GymbroScheduleWorkout[];

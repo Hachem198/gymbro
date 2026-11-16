@@ -7,9 +7,11 @@ import type {
   WorkoutStatus,
 } from "@gymbro/models";
 import { AppError } from "../../utils/AppError";
+import { logger } from "../../utils/logger";
 import {
   findWorkoutsInRange,
   findWorkoutWithExercises,
+  setExerciseCompleted,
   setWorkoutCompleted,
 } from "./repository";
 
@@ -97,4 +99,40 @@ export async function markWorkoutCompleted(
     throw new AppError(404, "Workout not found");
   }
   return getWorkout(userId, id);
+}
+
+export async function markExerciseCompleted(
+  userId: number,
+  workoutId: number,
+  exerciseId: string,
+  isCompleted: boolean,
+): Promise<ScheduledWorkoutDetail> {
+  logger.info(
+    `updating exercise ${exerciseId} on workout ${workoutId} for user ${userId} isCompleted ${isCompleted}`,
+  );
+  try {
+    const updated = await setExerciseCompleted(
+      userId,
+      workoutId,
+      exerciseId,
+      isCompleted,
+    );
+    if (!updated) {
+      logger.error(
+        `workout ${workoutId} exercise ${exerciseId} not found for user ${userId}`,
+      );
+      throw new AppError(404, "Workout not found");
+    }
+    logger.info(
+      `workout ${workoutId} exercise ${exerciseId} completed flag ${updated.completed}`,
+    );
+    return getWorkout(userId, workoutId);
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    logger.error(
+      `failed to update exercise ${exerciseId} on workout ${workoutId} for user ${userId}`,
+      error,
+    );
+    throw error;
+  }
 }
