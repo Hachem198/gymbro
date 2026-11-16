@@ -6,4 +6,4 @@ const openrouter = createOpenAI({
 });
 
 // OpenRouter serves chat completions. The default provider call uses /responses.
-export const planModel = openrouter.chat("openai/gpt-4o-mini");
+export const planModel = openrouter.chat("deepseek/deepseek-v4.1-flash-1017");
