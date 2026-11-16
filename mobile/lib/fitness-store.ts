@@ -69,6 +69,7 @@ type FitnessState = {
   deletePlan: (planId: string) => void;
   togglePlanWorkoutExercise: (planWorkoutId: string, exerciseId: string) => void;
   commitGeneratedPlan: (draft: LocalPlanDraft) => void;
+  saveExpandedPlan: (plan: GymbroPlan, workouts: GymbroScheduleWorkout[]) => void;
 };
 
 const createId = (prefix: string): string =>
@@ -663,6 +664,18 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
       planWorkouts: [...workouts, ...state.planWorkouts],
     }));
     console.log("Local plan saved", { planId: plan._id, name: plan.name });
+  },
+
+  saveExpandedPlan: (plan, workouts) => {
+    if (get().plans.some((existing) => existing._id === plan._id)) {
+      console.log("Plan already saved", plan._id);
+      return;
+    }
+    set((state) => ({
+      plans: [plan, ...state.plans],
+      planWorkouts: [...workouts, ...state.planWorkouts],
+    }));
+    console.log("Plan saved", { planId: plan._id, name: plan.name });
   },
 }));
 
