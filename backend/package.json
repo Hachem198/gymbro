@@ -10,9 +10,11 @@
     "db:generate": "prisma generate"
   },
   "dependencies": {
+    "@ai-sdk/openai": "^4.0.118",
     "@gymbro/models": "workspace:*",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "ai": "^7.0.173",
     "bcryptjs": "^3.0.3",
     "dotenv": "18.0.9",
     "express": "4.21.2",

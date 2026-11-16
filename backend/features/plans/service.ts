@@ -4,8 +4,8 @@
 import { AppError } from "../../utils/AppError";
 import { logger } from "../../utils/logger";
 import { findProfileByUserId } from "../profile/repository";
+import { generatePlan } from "./ai/generatePlan";
 import { expandToDates } from "./expandToDates";
-import { fakeWeek } from "./fakeWeek";
 import {
   deletePlanForUser,
   findPlanForUser,
@@ -151,10 +151,7 @@ export async function createPlan(
   }
   logger.info(`loaded profile for user ${userId}`);
 
-  const weekly = fakeWeek({
-    goal: input.goal,
-    sessionsPerWeek: input.sessionsPerWeek,
-  });
+  const weekly = await generatePlan(profile, input);
   const workouts = expandToDates(weekly, input.startDate, input.durationInWeeks);
   logger.info(
     `expanded plan user ${userId} goal ${input.goal} workouts ${workouts.length}`,
