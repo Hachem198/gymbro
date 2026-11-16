@@ -13,6 +13,87 @@ model User {
   passwordHash String   @map("password_hash")
   name         String
   createdAt    DateTime @default(now()) @map("created_at")
-
+  profile      Profile?
+  plans        Plan[]
   @@map("users")
+}
+model Profile {
+  id          Int      @id @default(autoincrement())
+  userId      Int      @unique @map("user_id")
+  gender      String
+  level       String
+  goal        String
+  heightCm    Int      @map("height_cm")
+  weightKg    Float    @map("weight_kg")
+  yearOfBirth Int      @map("year_of_birth")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("profiles")
+}
+
+model Exercise {
+  id            String   @id
+  name          String
+  gifUrl        String   @map("gif_url")
+  bodyPart      String   @map("body_part")
+  equipment     String
+  targetMuscles String[] @default([]) @map("target_muscles")
+  instructions  String[] @default([])
+
+  planWorkoutExercises PlanWorkoutExercise[]
+
+  @@map("exercises")
+}
+
+model Plan {
+  id              Int      @id @default(autoincrement())
+  userId          Int      @map("user_id")
+  name            String
+  goal            String
+  level           String
+  durationInWeeks Int      @map("duration_in_weeks")
+  startDate       DateTime @map("start_date") @db.Date
+  sessionsPerWeek Int      @map("sessions_per_week")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workouts PlanWorkout[]
+
+  @@index([userId])
+  @@map("plans")
+}
+
+model PlanWorkout {
+  id          Int      @id @default(autoincrement())
+  planId      Int      @map("plan_id")
+  date        DateTime @db.Date
+  type        String
+  name        String
+  durationMin Int      @map("duration_min")
+  completed   Boolean  @default(false)
+
+  plan      Plan                  @relation(fields: [planId], references: [id], onDelete: Cascade)
+  exercises PlanWorkoutExercise[]
+
+  @@index([planId, date])
+  @@map("plan_workouts")
+}
+
+model PlanWorkoutExercise {
+  id            Int     @id @default(autoincrement())
+  planWorkoutId Int     @map("plan_workout_id")
+  exerciseId    String  @map("exercise_id")
+  position      Int     @default(0)
+  sets          Int?
+  reps          Int[]   @default([])
+  isCompleted   Boolean @default(false) @map("is_completed")
+
+  planWorkout PlanWorkout @relation(fields: [planWorkoutId], references: [id], onDelete: Cascade)
+  exercise    Exercise    @relation(fields: [exerciseId], references: [id])
+
+  @@index([planWorkoutId])
+  @@map("plan_workout_exercises")
 }
