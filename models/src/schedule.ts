@@ -1,0 +1,30 @@
+export type WorkoutStatus = "upcoming" | "done" | "missed";
+
+export type ScheduledWorkout = {
+  id: string;
+  planId: string;
+  date: string; // "YYYY-MM-DD"
+  type: string;
+  name: string;
+  durationMin: number;
+  completed: boolean;
+  status: WorkoutStatus;
+};
+
+export type ScheduledExercise = {
+  exerciseId: string;
+  name: string;
+  gifUrl: string;
+  bodyPart: string;
+  equipment: string;
+  targetMuscles: string[];
+  instructions: string[];
+  position: number;
+  sets: number | null;
+  reps: number[];
+  isCompleted: boolean;
+};
+
+export type ScheduledWorkoutDetail = ScheduledWorkout & {
+  exercises: ScheduledExercise[];
+};

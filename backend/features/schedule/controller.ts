@@ -1,0 +1,45 @@
+/**
+ * Schedule HTTP adapter. Reads the request, calls the service, writes the response.
+ * No database access in this file.
+ */
+import type { Request, Response } from "express";
+import { AppError } from "../../utils/AppError";
+import { sendSuccess } from "../../utils/respond";
+import { parseBody } from "../auth/schemas";
+import { completeSchema, listQuerySchema, todayQuerySchema } from "./schemas";
+import { getWorkout, listWorkouts, markWorkoutCompleted } from "./service";
+
+function currentUserId(req: Request): number {
+  if (!req.user) {
+    throw new AppError(401, "Authentication required");
+  }
+  return req.user.id;
+}
+
+function workoutId(req: Request): number {
+  const id = Number(req.params.id);
+  if (!Number.isInteger(id) || id <= 0) {
+    throw new AppError(400, "Invalid id");
+  }
+  return id;
+}
+
+export async function listMyWorkouts(req: Request, res: Response): Promise<void> {
+  const query = parseBody(listQuerySchema, req.query);
+  sendSuccess(res, await listWorkouts(currentUserId(req), query));
+}
+
+export async function getMyWorkout(req: Request, res: Response): Promise<void> {
+  const { today } = parseBody(todayQuerySchema, req.query);
+  sendSuccess(res, await getWorkout(currentUserId(req), workoutId(req), today));
+}
+
+export async function completeMyWorkout(req: Request, res: Response): Promise<void> {
+  const { completed } = parseBody(completeSchema, req.body);
+  const workout = await markWorkoutCompleted(
+    currentUserId(req),
+    workoutId(req),
+    completed ?? true,
+  );
+  sendSuccess(res, workout);
+}

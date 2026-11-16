@@ -4,13 +4,21 @@
  */
 import type { Request, Response } from "express";
 import { sendSuccess } from "../../utils/respond";
-import { login as loginUser } from "./service";
+import { loginSchema, parseBody, registerSchema } from "./schemas";
+import { login as loginUser, register as registerUser } from "./service";
+
+export async function register(req: Request, res: Response): Promise<void> {
+  const input = parseBody(registerSchema, req.body);
+  const result = await registerUser(input);
+  sendSuccess(res, result, 201);
+}
 
 export async function login(req: Request, res: Response): Promise<void> {
-  const body = (req.body ?? {}) as { email?: string; password?: string };
-  const user = await loginUser({
-    email: body.email ?? "",
-    password: body.password ?? "",
-  });
-  sendSuccess(res, user);
+  const input = parseBody(loginSchema, req.body);
+  const result = await loginUser(input);
+  sendSuccess(res, result);
+}
+
+export async function logout(_req: Request, res: Response): Promise<void> {
+  sendSuccess(res, { message: "Logged out successfully" });
 }

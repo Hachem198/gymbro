@@ -6,6 +6,8 @@ import "dotenv/config";
 import express from "express";
 import { connectDatabase, disconnectDatabase, prisma } from "./db/client";
 import { authRouter } from "./features/auth/router";
+import { profileRouter } from "./features/profile/router";
+import { scheduleRouter } from "./features/schedule/router";
 import { userRouter } from "./features/user/router";
 import { errorHandler } from "./middlewares/errorHandler";
 import { notFound } from "./middlewares/notFound";
@@ -37,6 +39,8 @@ app.get(
 
 app.use("/auth", authRouter);
 app.use("/users", userRouter);
+app.use("/profile", profileRouter);
+app.use("/plan-workouts", scheduleRouter);
 
 app.use(notFound);
 app.use(errorHandler);
