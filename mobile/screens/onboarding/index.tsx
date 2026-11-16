@@ -1,10 +1,13 @@
 import { Gender, Goal, Level } from "@/lib/config/fitness";
+import type { Profile } from "@gymbro/models";
 import { getCalendars } from "expo-localization";
 import { useFitnessStore } from "../../lib/fitness-store";
 import React, { useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import PagerView from "react-native-pager-view";
+import Toast from "react-native-toast-message";
 import { useThemeColors } from "../../contexts/ThemeContext";
+import { api } from "../../lib/api";
 import { BirthYearStep } from "./steps/birth-year-step";
 import { GenderStep } from "./steps/gender-step";
 import { HealthConditionStep } from "./steps/health-condition-step";
@@ -49,6 +52,7 @@ export function GymbroOnboarding() {
   const [gender, setGender] = useState<Gender>(Gender.MALE);
   const [healthCondition, setHealthCondition] = useState("");
   const upsertUserProfile = useFitnessStore((state) => state.upsertProfile);
+  const savingRef = useRef(false);
 
   const timezone =
     getCalendars()[0].timeZone ??
@@ -59,23 +63,45 @@ export function GymbroOnboarding() {
   };
   const colors = useThemeColors();
   const handleFinishOnboarding = async () => {
-    console.log({ yearOfBirth });
-    await upsertUserProfile({
-      gender,
-      heightCm:
-        heightUnit === "cm"
-          ? parseInt(height)
-          : parseInt(convertHeight(height, heightUnit, "cm")),
-      weightKg:
-        weightUnit === "kg"
-          ? parseInt(weight)
-          : parseInt(convertWeight(weight, weightUnit, "kg")),
-      healthCondition: healthCondition || undefined,
-      overallGoal,
-      timeZone: timezone,
-      level: Level.INTERMEDIATE,
-      yearOfBirth: parseInt(yearOfBirth),
-    });
+    if (savingRef.current) return;
+    savingRef.current = true;
+    try {
+      const saved = await api<Profile>("/profile", {
+        method: "PUT",
+        body: {
+          gender,
+          level: Level.INTERMEDIATE,
+          goal: overallGoal,
+          heightCm:
+            heightUnit === "cm"
+              ? parseInt(height)
+              : parseInt(convertHeight(height, heightUnit, "cm")),
+          weightKg:
+            weightUnit === "kg"
+              ? parseInt(weight)
+              : parseInt(convertWeight(weight, weightUnit, "kg")),
+          yearOfBirth: parseInt(yearOfBirth),
+        },
+      });
+      upsertUserProfile({
+        gender: saved.gender,
+        level: saved.level,
+        heightCm: saved.heightCm,
+        weightKg: saved.weightKg,
+        yearOfBirth: saved.yearOfBirth,
+        overallGoal: saved.goal,
+        timeZone: timezone,
+      });
+      console.log("Onboarding profile saved");
+    } catch (error) {
+      console.error("Failed to save onboarding profile", error);
+      Toast.show({
+        type: "error",
+        text1: error instanceof Error ? error.message : "Erreur",
+      });
+    } finally {
+      savingRef.current = false;
+    }
   };
 
   return (
