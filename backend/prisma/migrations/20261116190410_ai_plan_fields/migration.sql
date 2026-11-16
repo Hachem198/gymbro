@@ -7,7 +7,7 @@ ALTER COLUMN "equipment" DROP NOT NULL;
 ALTER TABLE "plan_workout_exercises" ADD COLUMN     "notes" TEXT;
 
 -- AlterTable
-ALTER TABLE "plans" ADD COLUMN     "body_parts" TEXT[] DEFAULT ARRAY[]::TEXT[],
-ADD COLUMN     "environments" TEXT[] DEFAULT ARRAY[]::TEXT[],
-ADD COLUMN     "equipment" TEXT[] DEFAULT ARRAY[]::TEXT[],
+ALTER TABLE "plans" ADD COLUMN     "body_parts" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN     "environments" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
+ADD COLUMN     "equipment" TEXT[] NOT NULL DEFAULT ARRAY[]::TEXT[],
 ADD COLUMN     "notes" TEXT;
