@@ -89,6 +89,9 @@ importers:
       expo-localization:
         specifier: 16.1.6
         version: 16.1.6(expo@53.0.23(@babel/core@7.25.2(supports-color@8.1.1))(react-native@0.79.5(@babel/core@7.25.2(supports-color@8.1.1))(@types/react@19.0.0)(react@19.0.0)(supports-color@8.1.1))(react@19.0.0)(supports-color@8.1.1))(react@19.0.0)
+      expo-secure-store:
+        specifier: ~14.2.4
+        version: 14.2.4(expo@53.0.23(@babel/core@7.25.2(supports-color@8.1.1))(react-native@0.79.5(@babel/core@7.25.2(supports-color@8.1.1))(@types/react@19.0.0)(react@19.0.0)(supports-color@8.1.1))(react@19.0.0)(supports-color@8.1.1))
       expo-status-bar:
         specifier: ~2.2.3
         version: 2.2.3(react-native@0.79.5(@babel/core@7.25.2(supports-color@8.1.1))(@types/react@19.0.0)(react@19.0.0)(supports-color@8.1.1))(react@19.0.0)
@@ -2224,6 +2227,11 @@ packages:
 
   expo-modules-core@2.5.0:
     resolution: {integrity: sha512-aIbQxZE2vdCKsolQUl6Q9Farlf8tjh/ROR4hfN1qT7QBGPl1XrJGnaOKkcgYaGrlzCPg/7IBe0Np67GzKMZKKQ==}
+
+  expo-secure-store@14.2.4:
+    resolution: {integrity: sha512-ePaz4fnTitJJZjAiybaVYGfLWWyaEtepZC+vs9ZBMhQMfG5HUotIcVsDaSo3FnwpHmgwsLVPY2qFeryI6AtULw==}
+    peerDependencies:
+      expo: '*'
 
   expo-status-bar@2.2.3:
     resolution: {integrity: sha512-+c8R3AESBoduunxTJ8353SqKAKpxL6DvcD8VKBuh81zzJyUUbfB4CVjr1GufSJEKsMzNPXZU+HJwXx7Xh7lx8Q==}
@@ -6796,6 +6804,10 @@ snapshots:
   expo-modules-core@2.5.0:
     dependencies:
       invariant: 2.2.4
+
+  expo-secure-store@14.2.4(expo@53.0.23(@babel/core@7.25.2(supports-color@8.1.1))(react-native@0.79.5(@babel/core@7.25.2(supports-color@8.1.1))(@types/react@19.0.0)(react@19.0.0)(supports-color@8.1.1))(react@19.0.0)(supports-color@8.1.1)):
+    dependencies:
+      expo: 53.0.23(@babel/core@7.25.2(supports-color@8.1.1))(react-native@0.79.5(@babel/core@7.25.2(supports-color@8.1.1))(@types/react@19.0.0)(react@19.0.0)(supports-color@8.1.1))(react@19.0.0)(supports-color@8.1.1)
 
   expo-status-bar@2.2.3(react-native@0.79.5(@babel/core@7.25.2(supports-color@8.1.1))(@types/react@19.0.0)(react@19.0.0)(supports-color@8.1.1))(react@19.0.0):
     dependencies:
