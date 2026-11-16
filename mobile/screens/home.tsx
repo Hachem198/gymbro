@@ -6,7 +6,9 @@ import { useThemeColors } from "../contexts/ThemeContext";
 import { GymbroProvider } from "../contexts/fitness-context";
 import { GymbroPageContent } from "./home-content";
 
-export const GymbroPage: React.FC = () => {
+export const GymbroPage: React.FC<{ onLogout: () => void }> = ({
+  onLogout,
+}) => {
   const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
@@ -39,7 +41,7 @@ export const GymbroPage: React.FC = () => {
             {t("gymbro.widget.title", "Gymbro")}
           </Text>
         </View>
-        <GymbroPageContent />
+        <GymbroPageContent onLogout={onLogout} />
       </View>
     </GymbroProvider>
   );

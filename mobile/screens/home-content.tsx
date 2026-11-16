@@ -121,7 +121,9 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
   );
 };
 
-export const GymbroPageContent: React.FC = () => {
+export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
+  onLogout,
+}) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
   const layout = useWindowDimensions();
@@ -229,12 +231,12 @@ export const GymbroPageContent: React.FC = () => {
         case "stats":
           return <StatsTab />;
         case "profile":
-          return <ProfileTab />;
+          return <ProfileTab onLogout={onLogout} />;
         default:
           return null;
       }
     },
-    [handleAddWorkoutFromExerciseCompletion, handleAddPlanPress],
+    [handleAddWorkoutFromExerciseCompletion, handleAddPlanPress, onLogout],
   );
 
   if (showOnboarding) {

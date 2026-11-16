@@ -6,6 +6,7 @@ import type { User } from "@gymbro/models";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { KeyboardAwareInput } from "../../components/shared";
 import { api } from "../../lib/api";
+import { setToken } from "../../lib/session";
 
 type AuthResult = { accessToken: string; user: User };
 
@@ -13,7 +14,7 @@ export function RegisterScreen({
   onAuthenticated,
   onSwitchToLogin,
 }: {
-  onAuthenticated: (result: AuthResult) => void;
+  onAuthenticated: () => void;
   onSwitchToLogin: () => void;
 }) {
   const colors = useThemeColors();
@@ -29,9 +30,13 @@ export function RegisterScreen({
       const result = await api<AuthResult>("/auth/register", {
         method: "POST",
         body: { name, email, password },
+        token: null,
       });
-      onAuthenticated(result);
+      await setToken(result.accessToken);
+      console.log("Register succeeded");
+      onAuthenticated();
     } catch (error) {
+      console.error("Register failed", error);
       Toast.show({
         type: "error",
         text1: error instanceof Error ? error.message : "Erreur",
