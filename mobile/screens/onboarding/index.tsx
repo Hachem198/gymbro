@@ -44,7 +44,7 @@ export function GymbroOnboarding() {
   const [weightUnit, setWeightUnit] = useState("kg");
   const [heightUnit, setHeightUnit] = useState("cm");
   const [overallGoal, setOverallGoal] = useState<Goal>(
-    Goal.STRENGTH_TRAINING_FOR_MUSCLE_GAIN,
+    Goal.MUSCLE_GAIN_STRENGTH,
   );
   const [gender, setGender] = useState<Gender>(Gender.MALE);
   const [healthCondition, setHealthCondition] = useState("");

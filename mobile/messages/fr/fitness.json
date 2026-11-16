@@ -61,10 +61,10 @@
       "outdoor": "Extérieur"
     },
     "goalOptions": {
-      "CARDIO_EXERCISE_FOR_FAT_LOSS": "Cardio pour la perte de graisse",
-      "STRENGTH_TRAINING_FOR_MUSCLE_GAIN": "Musculation pour gagner du muscle",
-      "HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS": "HIIT pour la perte de graisse",
-      "FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS": "Entraînement fonctionnel"
+      "FAT_LOSS_CARDIO": "Cardio pour la perte de graisse",
+      "MUSCLE_GAIN_STRENGTH": "Musculation pour gagner du muscle",
+      "FAT_LOSS_HIIT": "HIIT pour la perte de graisse",
+      "GENERAL_FITNESS": "Entraînement fonctionnel"
     },
     "levelOptions": {
       "beginner": "Débutant",
@@ -333,10 +333,10 @@
       "workoutCount": "{count} entraînements"
     },
     "goals": {
-      "CARDIO_EXERCISE_FOR_FAT_LOSS": "Cardio pour Perte de Graisse",
-      "STRENGTH_TRAINING_FOR_MUSCLE_GAIN": "Musculation pour Prise de Muscle",
-      "HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS": "HIIT pour Perte de Graisse",
-      "FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS": "Entraînement Fonctionnel pour Forme Globale"
+      "FAT_LOSS_CARDIO": "Cardio pour Perte de Graisse",
+      "MUSCLE_GAIN_STRENGTH": "Musculation pour Prise de Muscle",
+      "FAT_LOSS_HIIT": "HIIT pour Perte de Graisse",
+      "GENERAL_FITNESS": "Entraînement Fonctionnel pour Forme Globale"
     },
     "levels": {
       "beginner": "Débutant",
