@@ -74,9 +74,9 @@ export async function getWorkout(
     exercises: row.exercises.map((item) => ({
       exerciseId: item.exerciseId,
       name: item.exercise.name,
-      gifUrl: item.exercise.gifUrl,
-      bodyPart: item.exercise.bodyPart,
-      equipment: item.exercise.equipment,
+      gifUrl: item.exercise.gifUrl ?? "",
+      bodyPart: item.exercise.bodyPart ?? "",
+      equipment: item.exercise.equipment ?? "",
       targetMuscles: item.exercise.targetMuscles,
       instructions: item.exercise.instructions,
       position: item.position,
