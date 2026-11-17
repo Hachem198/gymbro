@@ -6,7 +6,7 @@ import type { User } from "@gymbro/models";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { KeyboardAwareInput } from "../../components/shared";
 import { api } from "../../lib/api";
-import { setToken } from "../../lib/session";
+import { setToken, setUserName } from "../../lib/session";
 
 type AuthResult = { accessToken: string; user: User };
 
@@ -33,6 +33,7 @@ export function RegisterScreen({
         token: null,
       });
       await setToken(result.accessToken);
+      await setUserName(result.user.name);
       console.log("Register succeeded");
       onAuthenticated();
     } catch (error) {
