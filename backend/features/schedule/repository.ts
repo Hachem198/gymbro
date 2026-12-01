@@ -107,3 +107,12 @@ export async function setExerciseLog(
   });
   return result.count > 0;
 }
+export async function findPerformedSets(userId: number) {
+  return prisma.planWorkoutExercise.findMany({
+    where: {
+      planWorkout: { plan: { userId } },
+      performedReps: { isEmpty: false },
+    },
+    select: { performedReps: true, performedWeights: true },
+  });
+}

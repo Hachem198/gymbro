@@ -7,6 +7,9 @@ export type {
   WorkoutStatus,
   WeekSummary,
   Streak,
+  Stats,
+  GoalStatus,
+  CustomGoalItem,
 } from "./schedule";
 export * from "./apiResponse";
 export * from "./fitness/enums";

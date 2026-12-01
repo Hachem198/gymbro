@@ -16,7 +16,7 @@ import { requestLogger } from "./middlewares/requestLogger";
 import { asyncHandler } from "./utils/asyncHandler";
 import { logger } from "./utils/logger";
 import { sendFailure, sendSuccess } from "./utils/respond";
-
+import { goalsRouter } from "./features/goals/router";
 const port = Number(process.env.PORT) || 4000;
 const app = express();
 
@@ -43,6 +43,7 @@ app.use("/users", userRouter);
 app.use("/profile", profileRouter);
 app.use("/plans", plansRouter);
 app.use("/plan-workouts", scheduleRouter);
+app.use("/goals", goalsRouter);
 
 app.use(notFound);
 app.use(errorHandler);

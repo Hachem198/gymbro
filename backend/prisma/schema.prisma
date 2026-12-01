@@ -16,6 +16,7 @@ model User {
   profile      Profile?
   plans        Plan[]
   passwordResets PasswordReset[]
+  customGoals    CustomGoal[]
   @@map("users")
   
 }
@@ -118,4 +119,20 @@ model PlanWorkoutExercise {
 
   @@index([planWorkoutId])
   @@map("plan_workout_exercises")
+}
+model CustomGoal {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @map("user_id")
+  title        String
+  unit         String?
+  targetValue  Float    @map("target_value")
+  currentValue Float    @default(0) @map("current_value")
+  startDate    DateTime @map("start_date") @db.Date
+  endDate      DateTime @map("end_date") @db.Date
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("custom_goals")
 }

@@ -24,6 +24,7 @@ import {
   moveWorkout,
   logExerciseSets,
   getStreak,
+  getStats,
 } from "./service";
 
 function currentUserId(req: Request): number {
@@ -104,4 +105,8 @@ export async function logMyExerciseSets(
 export async function getMyStreak(req: Request, res: Response): Promise<void> {
   const { today } = parseBody(todayQuerySchema, req.query);
   sendSuccess(res, await getStreak(currentUserId(req), { today }));
+}
+export async function getMyStats(req: Request, res: Response): Promise<void> {
+  const { today } = parseBody(todayQuerySchema, req.query);
+  sendSuccess(res, await getStats(currentUserId(req), { today }));
 }

@@ -40,3 +40,24 @@ export type WeekSummary = {
   percent: number;
 };
 export type Streak = { current: number; best: number };
+export type Stats = {
+  completed: number;
+  missed: number;
+  upcoming: number;
+  completionRate: number;
+  totalMinutes: number;
+  totalVolumeKg: number;
+};
+export type GoalStatus = "active" | "achieved" | "expired";
+
+export type CustomGoalItem = {
+  id: string;
+  title: string;
+  unit: string | null;
+  targetValue: number;
+  currentValue: number;
+  startDate: string; // "YYYY-MM-DD"
+  endDate: string; // "YYYY-MM-DD"
+  successRate: number; // 0 à 100
+  status: GoalStatus;
+};

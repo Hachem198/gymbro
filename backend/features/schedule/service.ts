@@ -7,6 +7,7 @@ import type {
   WorkoutStatus,
   WeekSummary,
   Streak,
+  Stats,
 } from "@gymbro/models";
 import { AppError } from "../../utils/AppError";
 import { logger } from "../../utils/logger";
@@ -17,6 +18,7 @@ import {
   setWorkoutCompleted,
   setWorkoutDate,
   setExerciseLog,
+  findPerformedSets,
 } from "./repository";
 
 function todayUtc(): string {
@@ -220,4 +222,43 @@ export async function getStreak(
     }
   }
   return { current, best };
+}
+export async function getStats(
+  userId: number,
+  query: { today?: string },
+): Promise<Stats> {
+  const today = query.today ?? todayUtc();
+  const all = await listWorkouts(userId, {
+    from: "2000-01-01",
+    to: "2100-01-01",
+    today,
+  });
+
+  const completed = all.filter((w) => w.status === "done").length;
+  const missed = all.filter((w) => w.status === "missed").length;
+  const upcoming = all.filter((w) => w.status === "upcoming").length;
+  const finished = completed + missed;
+  const completionRate =
+    finished === 0 ? 0 : Math.round((completed / finished) * 100);
+  const totalMinutes = all
+    .filter((w) => w.status === "done")
+    .reduce((sum, w) => sum + w.durationMin, 0);
+
+  const performed = await findPerformedSets(userId);
+  let volume = 0;
+  for (const row of performed) {
+    row.performedReps.forEach((reps, index) => {
+      volume += reps * (row.performedWeights[index] ?? 0);
+    });
+  }
+  const totalVolumeKg = Math.round(volume * 10) / 10;
+
+  return {
+    completed,
+    missed,
+    upcoming,
+    completionRate,
+    totalMinutes,
+    totalVolumeKg,
+  };
 }
