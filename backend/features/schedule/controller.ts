@@ -12,6 +12,8 @@ import {
   listQuerySchema,
   todayQuerySchema,
   weekQuerySchema,
+  moveSchema,
+  logSetsSchema,
 } from "./schemas";
 import {
   getWeekSummary,
@@ -19,6 +21,8 @@ import {
   listWorkouts,
   markExerciseCompleted,
   markWorkoutCompleted,
+  moveWorkout,
+  logExerciseSets,
 } from "./service";
 
 function currentUserId(req: Request): number {
@@ -81,4 +85,18 @@ export async function completeMyExercise(
     isCompleted,
   );
   sendSuccess(res, workout);
+}
+export async function moveMyWorkout(req: Request, res: Response): Promise<void> {
+  const { date, today } = parseBody(moveSchema, req.body);
+  sendSuccess(res, await moveWorkout(currentUserId(req), workoutId(req), date, today));
+}
+export async function logMyExerciseSets(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const { sets } = parseBody(logSetsSchema, req.body);
+  sendSuccess(
+    res,
+    await logExerciseSets(currentUserId(req), workoutId(req), exerciseId(req), sets),
+  );
 }

@@ -1,3 +1,4 @@
+
 /**
  * Schedule HTTP routes. Every route here requires a valid token.
  */
@@ -10,6 +11,8 @@ import {
   getMyWeekSummary,
   getMyWorkout,
   listMyWorkouts,
+  moveMyWorkout,
+  logMyExerciseSets,
 } from "./controller";
 
 export const scheduleRouter = Router();
@@ -18,9 +21,14 @@ scheduleRouter.use(authenticate);
 
 scheduleRouter.get("/", asyncHandler(listMyWorkouts));
 scheduleRouter.get("/week-summary", asyncHandler(getMyWeekSummary));
+scheduleRouter.patch("/:id/date", asyncHandler(moveMyWorkout));
 scheduleRouter.get("/:id", asyncHandler(getMyWorkout));
 scheduleRouter.patch("/:id/complete", asyncHandler(completeMyWorkout));
 scheduleRouter.patch(
   "/:id/exercises/:exerciseId",
   asyncHandler(completeMyExercise),
+);
+scheduleRouter.put(
+  "/:id/exercises/:exerciseId/log",
+  asyncHandler(logMyExerciseSets),
 );

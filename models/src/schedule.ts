@@ -22,6 +22,8 @@ export type ScheduledExercise = {
   position: number;
   sets: number | null;
   reps: number[];
+  performedReps: number[];
+  performedWeights: number[];
   isCompleted: boolean;
 };
 

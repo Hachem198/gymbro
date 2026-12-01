@@ -42,3 +42,17 @@ export const weekQuerySchema = z.object({
 export const exerciseCompletionSchema = z.object({
   isCompleted: z.boolean("isCompleted must be true or false"),
 });
+export const moveSchema = z.object({
+  date: dateString,
+  today: dateString.optional(),
+});
+export const logSetsSchema = z.object({
+  sets: z
+    .array(
+      z.object({
+        reps: z.number("reps must be a number").int().min(0).max(1000),
+        weightKg: z.number("weightKg must be a number").min(0).max(1000),
+      }),
+    )
+    .max(20, "At most 20 sets"),
+});

@@ -108,6 +108,8 @@ model PlanWorkoutExercise {
   position      Int     @default(0)
   sets          Int?
   reps          Int[]   @default([])
+  performedReps    Int[]   @default([]) @map("performed_reps")
+  performedWeights Float[] @default([]) @map("performed_weights")
   notes         String?
   isCompleted   Boolean @default(false) @map("is_completed")
 

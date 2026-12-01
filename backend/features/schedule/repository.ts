@@ -77,3 +77,33 @@ export async function setExerciseCompleted(
     return { completed };
   });
 }
+export async function setWorkoutDate(
+  userId: number,
+  id: number,
+  date: string,
+): Promise<boolean> {
+  const result = await prisma.planWorkout.updateMany({
+    where: { id, plan: { userId } },
+    data: { date: new Date(`${date}T00:00:00Z`) },
+  });
+  return result.count > 0;
+}
+export async function setExerciseLog(
+  userId: number,
+  workoutId: number,
+  exerciseId: string,
+  sets: { reps: number; weightKg: number }[],
+): Promise<boolean> {
+  const result = await prisma.planWorkoutExercise.updateMany({
+    where: {
+      planWorkoutId: workoutId,
+      exerciseId,
+      planWorkout: { plan: { userId } },
+    },
+    data: {
+      performedReps: sets.map((set) => set.reps),
+      performedWeights: sets.map((set) => set.weightKg),
+    },
+  });
+  return result.count > 0;
+}

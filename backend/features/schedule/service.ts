@@ -14,6 +14,8 @@ import {
   findWorkoutWithExercises,
   setExerciseCompleted,
   setWorkoutCompleted,
+  setWorkoutDate,
+  setExerciseLog,
 } from "./repository";
 
 function todayUtc(): string {
@@ -86,6 +88,8 @@ export async function getWorkout(
       sets: item.sets,
       reps: item.reps,
       isCompleted: item.isCompleted,
+      performedReps: item.performedReps,
+      performedWeights: item.performedWeights,
     })),
   };
 }
@@ -164,4 +168,31 @@ export async function markExerciseCompleted(
     );
     throw error;
   }
+}
+export async function moveWorkout(
+  userId: number,
+  id: number,
+  date: string,
+  today: string = todayUtc(),
+): Promise<ScheduledWorkoutDetail> {
+  if (date < today) {
+    throw new AppError(400, "Cannot move a workout to a past date");
+  }
+  const moved = await setWorkoutDate(userId, id, date);
+  if (!moved) {
+    throw new AppError(404, "Workout not found");
+  }
+  return getWorkout(userId, id, today);
+}
+export async function logExerciseSets(
+  userId: number,
+  workoutId: number,
+  exerciseId: string,
+  sets: { reps: number; weightKg: number }[],
+): Promise<ScheduledWorkoutDetail> {
+  const ok = await setExerciseLog(userId, workoutId, exerciseId, sets);
+  if (!ok) {
+    throw new AppError(404, "Workout not found");
+  }
+  return getWorkout(userId, workoutId);
 }
