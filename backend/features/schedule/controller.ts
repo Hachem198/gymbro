@@ -23,6 +23,7 @@ import {
   markWorkoutCompleted,
   moveWorkout,
   logExerciseSets,
+  getStreak,
 } from "./service";
 
 function currentUserId(req: Request): number {
@@ -99,4 +100,8 @@ export async function logMyExerciseSets(
     res,
     await logExerciseSets(currentUserId(req), workoutId(req), exerciseId(req), sets),
   );
+}
+export async function getMyStreak(req: Request, res: Response): Promise<void> {
+  const { today } = parseBody(todayQuerySchema, req.query);
+  sendSuccess(res, await getStreak(currentUserId(req), { today }));
 }

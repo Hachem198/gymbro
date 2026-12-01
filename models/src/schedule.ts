@@ -39,3 +39,4 @@ export type WeekSummary = {
   upcoming: number;
   percent: number;
 };
+export type Streak = { current: number; best: number };

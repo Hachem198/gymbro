@@ -6,6 +6,7 @@ import type {
   ScheduledWorkoutDetail,
   WorkoutStatus,
   WeekSummary,
+  Streak,
 } from "@gymbro/models";
 import { AppError } from "../../utils/AppError";
 import { logger } from "../../utils/logger";
@@ -195,4 +196,28 @@ export async function logExerciseSets(
     throw new AppError(404, "Workout not found");
   }
   return getWorkout(userId, workoutId);
+}
+export async function getStreak(
+  userId: number,
+  query: { today?: string },
+): Promise<Streak> {
+  const today = query.today ?? todayUtc();
+  const all = await listWorkouts(userId, {
+    from: "2000-01-01",
+    to: "2100-01-01",
+    today,
+  });
+
+  let current = 0;
+  let best = 0;
+  for (const workout of all) {
+    if (workout.status === "upcoming") continue;
+    if (workout.status === "done") {
+      current += 1;
+      best = Math.max(best, current);
+    } else {
+      current = 0;
+    }
+  }
+  return { current, best };
 }
