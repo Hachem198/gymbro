@@ -15,7 +15,22 @@ model User {
   createdAt    DateTime @default(now()) @map("created_at")
   profile      Profile?
   plans        Plan[]
+  passwordResets PasswordReset[]
   @@map("users")
+  
+}
+model PasswordReset {
+  id        Int       @id @default(autoincrement())
+  userId    Int       @map("user_id")
+  codeHash  String    @map("code_hash")
+  expiresAt DateTime  @map("expires_at")
+  usedAt    DateTime? @map("used_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_resets")
 }
 model Profile {
   id          Int      @id @default(autoincrement())

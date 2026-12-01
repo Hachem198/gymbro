@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
 import { sendSuccess } from "../../utils/respond";
 import { parseBody } from "../auth/schemas";
-import { completeSchema, listQuerySchema, todayQuerySchema } from "./schemas";
-import { getWorkout, listWorkouts, markWorkoutCompleted } from "./service";
+import { completeSchema, listQuerySchema, todayQuerySchema, weekQuerySchema } from "./schemas";
+import { getWorkout, listWorkouts, markWorkoutCompleted ,getWeekSummary } from "./service";
 
 function currentUserId(req: Request): number {
   if (!req.user) {
@@ -42,4 +42,8 @@ export async function completeMyWorkout(req: Request, res: Response): Promise<vo
     completed ?? true,
   );
   sendSuccess(res, workout);
+}
+export async function getMyWeekSummary(req: Request, res: Response): Promise<void> {
+  const query = parseBody(weekQuerySchema, req.query);
+  sendSuccess(res, await getWeekSummary(currentUserId(req), query));
 }

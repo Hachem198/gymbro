@@ -28,3 +28,12 @@ export type ScheduledExercise = {
 export type ScheduledWorkoutDetail = ScheduledWorkout & {
   exercises: ScheduledExercise[];
 };
+export type WeekSummary = {
+  from: string;
+  to: string;
+  planned: number;
+  done: number;
+  missed: number;
+  upcoming: number;
+  percent: number;
+};

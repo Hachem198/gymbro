@@ -5,6 +5,7 @@ import type {
   ScheduledWorkout,
   ScheduledWorkoutDetail,
   WorkoutStatus,
+  WeekSummary,
 } from "@gymbro/models";
 import { AppError } from "../../utils/AppError";
 import {
@@ -97,4 +98,31 @@ export async function markWorkoutCompleted(
     throw new AppError(404, "Workout not found");
   }
   return getWorkout(userId, id);
+}
+function weekBounds(day: string): { from: string; to: string } {
+  const d = new Date(`${day}T00:00:00Z`);
+  const offset = (d.getUTCDay() + 6) % 7; // lundi = 0
+  const start = new Date(d.getTime() - offset * 86_400_000);
+  const end = new Date(start.getTime() + 6 * 86_400_000);
+  return {
+    from: start.toISOString().slice(0, 10),
+    to: end.toISOString().slice(0, 10),
+  };
+}
+
+export async function getWeekSummary(
+  userId: number,
+  query: { date?: string; today?: string },
+): Promise<WeekSummary> {
+  const today = query.today ?? todayUtc();
+  const { from, to } = weekBounds(query.date ?? today);
+  const workouts = await listWorkouts(userId, { from, to, today });
+
+  const planned = workouts.length;
+  const done = workouts.filter((w) => w.status === "done").length;
+  const missed = workouts.filter((w) => w.status === "missed").length;
+  const upcoming = workouts.filter((w) => w.status === "upcoming").length;
+  const percent = planned === 0 ? 0 : Math.round((done / planned) * 100);
+
+  return { from, to, planned, done, missed, upcoming, percent };
 }

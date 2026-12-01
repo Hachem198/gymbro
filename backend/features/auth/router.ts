@@ -5,10 +5,12 @@
 import { Router } from "express";
 import { authenticate } from "../../middlewares/authenticate";
 import { asyncHandler } from "../../utils/asyncHandler";
-import { login, logout, register } from "./controller";
+import { forgotPassword, login, logout, register, resetPassword } from "./controller";
 
 export const authRouter = Router();
 
 authRouter.post("/register", asyncHandler(register));
 authRouter.post("/login", asyncHandler(login));
 authRouter.post("/logout", authenticate, asyncHandler(logout));
+authRouter.post("/forgot-password", asyncHandler(forgotPassword));
+authRouter.post("/reset-password", asyncHandler(resetPassword));

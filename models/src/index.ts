@@ -2,7 +2,7 @@ export type { User } from "./user";
 export type { Profile } from "./profile";
 export type {
   ScheduledExercise,
-  ScheduledWorkout,
+  ScheduledWorkout,WeekSummary,
   ScheduledWorkoutDetail,
   WorkoutStatus,
 } from "./schedule";

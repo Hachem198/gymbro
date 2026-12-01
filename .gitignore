@@ -9,3 +9,7 @@ web-build
 **/.env
 !**/.env.example
 backend/generated
+backend/.agents/
+backend/.claude/
+backend/.windsurf/
+backend/skills-lock.json
