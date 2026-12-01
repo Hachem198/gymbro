@@ -13,6 +13,9 @@
     "android": {
       "package": "com.gymbro.app"
     },
-    "plugins": ["expo-localization"]
+    "plugins": [
+      "expo-localization",
+      "expo-secure-store"
+    ]
   }
 }

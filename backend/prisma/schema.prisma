@@ -52,9 +52,9 @@ model Profile {
 model Exercise {
   id            String   @id
   name          String
-  gifUrl        String   @map("gif_url")
-  bodyPart      String   @map("body_part")
-  equipment     String
+  gifUrl        String?  @map("gif_url")
+  bodyPart      String?  @map("body_part")
+  equipment     String?
   targetMuscles String[] @default([]) @map("target_muscles")
   instructions  String[] @default([])
 
@@ -72,6 +72,10 @@ model Plan {
   durationInWeeks Int      @map("duration_in_weeks")
   startDate       DateTime @map("start_date") @db.Date
   sessionsPerWeek Int      @map("sessions_per_week")
+  environments    String[] @default([])
+  bodyParts       String[] @default([]) @map("body_parts")
+  equipment       String[] @default([])
+  notes           String?
   createdAt       DateTime @default(now()) @map("created_at")
 
   user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -104,6 +108,7 @@ model PlanWorkoutExercise {
   position      Int     @default(0)
   sets          Int?
   reps          Int[]   @default([])
+  notes         String?
   isCompleted   Boolean @default(false) @map("is_completed")
 
   planWorkout PlanWorkout @relation(fields: [planWorkoutId], references: [id], onDelete: Cascade)

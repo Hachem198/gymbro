@@ -111,30 +111,30 @@ export const PlanForm: React.FC<PlanFormProps> = ({ data, onDataChange }) => {
   const goalOptions = useMemo(
     () => [
       {
-        value: Goal.CARDIO_EXERCISE_FOR_FAT_LOSS,
+        value: Goal.FAT_LOSS_CARDIO,
         label: t(
-          "gymbro.addPlan.goalOptions.CARDIO_EXERCISE_FOR_FAT_LOSS",
+          "gymbro.addPlan.goalOptions.FAT_LOSS_CARDIO",
           "Cardio for Fat Loss",
         ),
       },
       {
-        value: Goal.STRENGTH_TRAINING_FOR_MUSCLE_GAIN,
+        value: Goal.MUSCLE_GAIN_STRENGTH,
         label: t(
-          "gymbro.addPlan.goalOptions.STRENGTH_TRAINING_FOR_MUSCLE_GAIN",
+          "gymbro.addPlan.goalOptions.MUSCLE_GAIN_STRENGTH",
           "Strength for Muscle Gain",
         ),
       },
       {
-        value: Goal.HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS,
+        value: Goal.FAT_LOSS_HIIT,
         label: t(
-          "gymbro.addPlan.goalOptions.HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS",
+          "gymbro.addPlan.goalOptions.FAT_LOSS_HIIT",
           "HIIT for Fat Loss",
         ),
       },
       {
-        value: Goal.FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS,
+        value: Goal.GENERAL_FITNESS,
         label: t(
-          "gymbro.addPlan.goalOptions.FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS",
+          "gymbro.addPlan.goalOptions.GENERAL_FITNESS",
           "Functional Training",
         ),
       },

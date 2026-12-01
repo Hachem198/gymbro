@@ -35,25 +35,25 @@ export function OverallGoalStep({
 
   const goals: GoalOption[] = [
     {
-      id: Goal.STRENGTH_TRAINING_FOR_MUSCLE_GAIN,
+      id: Goal.MUSCLE_GAIN_STRENGTH,
       title: "Strength Training",
       Icon: Dumbbell,
       description: "Build muscle and increase strength",
     },
     {
-      id: Goal.HIGH_INTENSITY_INTERVAL_TRAINING_FOR_FAT_LOSS,
+      id: Goal.FAT_LOSS_HIIT,
       title: "HIIT Training",
       Icon: Zap,
       description: "High-intensity fat burning workouts",
     },
     {
-      id: Goal.CARDIO_EXERCISE_FOR_FAT_LOSS,
+      id: Goal.FAT_LOSS_CARDIO,
       title: "Cardio Fitness",
       Icon: Heart,
       description: "Improve cardiovascular health",
     },
     {
-      id: Goal.FUNCTIONAL_TRAINING_FOR_OVERALL_FITNESS,
+      id: Goal.GENERAL_FITNESS,
       title: "Functional Training",
       Icon: Activity,
       description: "Overall fitness and mobility",

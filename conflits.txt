@@ -1,0 +1,205 @@
+﻿diff --cc backend/.env.example
+index d1c9dc7,641c323..0000000
+--- a/backend/.env.example
++++ b/backend/.env.example
+@@@ -3,4 -3,4 +3,8 @@@ PORT=400
+  DATABASE_URL=postgresql://postgres:postgres@localhost:5432/gymbro
+  JWT_SECRET=change-me-with-a-long-random-string
+  JWT_EXPIRES_IN=7d
+- RESET_CODE_IN_RESPONSE=true
+ -OPENROUTER_API_KEY=
+++<<<<<<< HEAD
+++RESET_CODE_IN_RESPONSE=true
+++=======
+++OPENROUTER_API_KEY=
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+diff --cc backend/features/schedule/controller.ts
+index a37e831,75e0847..0000000
+--- a/backend/features/schedule/controller.ts
++++ b/backend/features/schedule/controller.ts
+@@@ -6,8 -6,18 +6,23 @@@ import type { Request, Response } from 
+  import { AppError } from "../../utils/AppError";
+  import { sendSuccess } from "../../utils/respond";
+  import { parseBody } from "../auth/schemas";
+++<<<<<<< HEAD
+ +import { completeSchema, listQuerySchema, todayQuerySchema, weekQuerySchema } from "./schemas";
+ +import { getWorkout, listWorkouts, markWorkoutCompleted ,getWeekSummary } from "./service";
+++=======
++ import {
++   completeSchema,
++   exerciseCompletionSchema,
++   listQuerySchema,
++   todayQuerySchema,
++ } from "./schemas";
++ import {
++   getWorkout,
++   listWorkouts,
++   markExerciseCompleted,
++   markWorkoutCompleted,
++ } from "./service";
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+  
+  function currentUserId(req: Request): number {
+    if (!req.user) {
+@@@ -43,7 -61,17 +66,23 @@@ export async function completeMyWorkout
+    );
+    sendSuccess(res, workout);
+  }
+++<<<<<<< HEAD
+ +export async function getMyWeekSummary(req: Request, res: Response): Promise<void> {
+ +  const query = parseBody(weekQuerySchema, req.query);
+ +  sendSuccess(res, await getWeekSummary(currentUserId(req), query));
+++=======
++ 
++ export async function completeMyExercise(
++   req: Request,
++   res: Response,
++ ): Promise<void> {
++   const { isCompleted } = parseBody(exerciseCompletionSchema, req.body);
++   const workout = await markExerciseCompleted(
++     currentUserId(req),
++     workoutId(req),
++     exerciseId(req),
++     isCompleted,
++   );
++   sendSuccess(res, workout);
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+  }
+diff --cc backend/features/schedule/router.ts
+index a28f587,ef17ca2..0000000
+--- a/backend/features/schedule/router.ts
++++ b/backend/features/schedule/router.ts
+@@@ -6,17 -5,19 +6,30 @@@ import { Router } from "express"
+  import { authenticate } from "../../middlewares/authenticate";
+  import { asyncHandler } from "../../utils/asyncHandler";
+  import {
+++<<<<<<< HEAD
+ +  completeMyWorkout,
+ +  getMyWorkout,
+ +  getMyWeekSummary,
+++=======
++   completeMyExercise,
++   completeMyWorkout,
++   getMyWorkout,
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+    listMyWorkouts,
+  } from "./controller";
+  
+  export const scheduleRouter = Router();
+  
+  scheduleRouter.use(authenticate);
+ +
+  scheduleRouter.get("/", asyncHandler(listMyWorkouts));
+ +scheduleRouter.get("/week-summary", asyncHandler(getMyWeekSummary));
+  scheduleRouter.get("/:id", asyncHandler(getMyWorkout));
+  scheduleRouter.patch("/:id/complete", asyncHandler(completeMyWorkout));
+++<<<<<<< HEAD
+++=======
++ scheduleRouter.patch(
++   "/:id/exercises/:exerciseId",
++   asyncHandler(completeMyExercise),
+ -);
+++);
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+diff --cc backend/features/schedule/schemas.ts
+index a98cd03,6d1a740..0000000
+--- a/backend/features/schedule/schemas.ts
++++ b/backend/features/schedule/schemas.ts
+@@@ -33,7 -33,7 +33,13 @@@ export const todayQuerySchema = z.objec
+  export const completeSchema = z.object({
+    completed: z.boolean("completed must be true or false").optional(),
+  });
+++<<<<<<< HEAD
+ +export const weekQuerySchema = z.object({
+ +  date: dateString.optional(),
+ +  today: dateString.optional(),
+++=======
++ 
++ export const exerciseCompletionSchema = z.object({
++   isCompleted: z.boolean("isCompleted must be true or false"),
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+  });
+diff --cc backend/features/schedule/service.ts
+index ff21435,fa966a0..0000000
+--- a/backend/features/schedule/service.ts
++++ b/backend/features/schedule/service.ts
+@@@ -5,9 -5,9 +5,10 @@@ import type 
+    ScheduledWorkout,
+    ScheduledWorkoutDetail,
+    WorkoutStatus,
+ +  WeekSummary,
+  } from "@gymbro/models";
+  import { AppError } from "../../utils/AppError";
++ import { logger } from "../../utils/logger";
+  import {
+    findWorkoutsInRange,
+    findWorkoutWithExercises,
+@@@ -99,30 -100,39 +101,68 @@@ export async function markWorkoutComple
+    }
+    return getWorkout(userId, id);
+  }
+++<<<<<<< HEAD
+ +function weekBounds(day: string): { from: string; to: string } {
+ +  const d = new Date(`${day}T00:00:00Z`);
+ +  const offset = (d.getUTCDay() + 6) % 7; // lundi = 0
+ +  const start = new Date(d.getTime() - offset * 86_400_000);
+ +  const end = new Date(start.getTime() + 6 * 86_400_000);
+ +  return {
+ +    from: start.toISOString().slice(0, 10),
+ +    to: end.toISOString().slice(0, 10),
+ +  };
+ +}
+ +
+ +export async function getWeekSummary(
+ +  userId: number,
+ +  query: { date?: string; today?: string },
+ +): Promise<WeekSummary> {
+ +  const today = query.today ?? todayUtc();
+ +  const { from, to } = weekBounds(query.date ?? today);
+ +  const workouts = await listWorkouts(userId, { from, to, today });
+ +
+ +  const planned = workouts.length;
+ +  const done = workouts.filter((w) => w.status === "done").length;
+ +  const missed = workouts.filter((w) => w.status === "missed").length;
+ +  const upcoming = workouts.filter((w) => w.status === "upcoming").length;
+ +  const percent = planned === 0 ? 0 : Math.round((done / planned) * 100);
+ +
+ +  return { from, to, planned, done, missed, upcoming, percent };
+++=======
++ 
++ export async function markExerciseCompleted(
++   userId: number,
++   workoutId: number,
++   exerciseId: string,
++   isCompleted: boolean,
++ ): Promise<ScheduledWorkoutDetail> {
++   logger.info(
++     `updating exercise ${exerciseId} on workout ${workoutId} for user ${userId} isCompleted ${isCompleted}`,
++   );
++   try {
++     const updated = await setExerciseCompleted(
++       userId,
++       workoutId,
++       exerciseId,
++       isCompleted,
++     );
++     if (!updated) {
++       logger.error(
++         `workout ${workoutId} exercise ${exerciseId} not found for user ${userId}`,
++       );
++       throw new AppError(404, "Workout not found");
++     }
++     logger.info(
++       `workout ${workoutId} exercise ${exerciseId} completed flag ${updated.completed}`,
++     );
++     return getWorkout(userId, workoutId);
++   } catch (error) {
++     if (error instanceof AppError) throw error;
++     logger.error(
++       `failed to update exercise ${exerciseId} on workout ${workoutId} for user ${userId}`,
++       error,
++     );
++     throw error;
++   }
+++>>>>>>> e911487fff2513337a36694b457b5813f7885800
+  }

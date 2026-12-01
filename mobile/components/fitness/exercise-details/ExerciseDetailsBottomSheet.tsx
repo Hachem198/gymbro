@@ -63,8 +63,8 @@ export const ExerciseDetailsBottomSheet = forwardRef<
     const colors = useThemeColors();
     const [visible, setVisible] = useState(false);
     const [optimisticCompleted, setOptimisticCompleted] = useState(isCompleted);
-    const toggleExerciseCompletion = useFitnessStore(
-      (state) => state.togglePlanWorkoutExercise,
+    const setExerciseCompleted = useFitnessStore(
+      (state) => state.setExerciseCompleted,
     );
 
     // Reset optimistic state when exercise changes or modal opens
@@ -85,7 +85,11 @@ export const ExerciseDetailsBottomSheet = forwardRef<
       setOptimisticCompleted(newCompletedState);
 
       try {
-        await toggleExerciseCompletion(planWorkoutId, exercise.exerciseId);
+        await setExerciseCompleted(
+          planWorkoutId,
+          exercise.exerciseId,
+          newCompletedState,
+        );
         onCompletionChange?.();
 
         // If marking as completed (not incomplete), show toast and close modal
@@ -104,8 +108,7 @@ export const ExerciseDetailsBottomSheet = forwardRef<
           onExerciseCompleted?.();
         }
       } catch (error) {
-        console.error("Failed to toggle exercise completion:", error);
-        // Revert optimistic update on error
+        console.error("Failed to toggle exercise completion", error);
         setOptimisticCompleted(!newCompletedState);
       }
     };

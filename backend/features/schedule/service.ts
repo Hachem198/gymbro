@@ -8,9 +8,11 @@ import type {
   WeekSummary,
 } from "@gymbro/models";
 import { AppError } from "../../utils/AppError";
+import { logger } from "../../utils/logger";
 import {
   findWorkoutsInRange,
   findWorkoutWithExercises,
+  setExerciseCompleted,
   setWorkoutCompleted,
 } from "./repository";
 
@@ -75,9 +77,9 @@ export async function getWorkout(
     exercises: row.exercises.map((item) => ({
       exerciseId: item.exerciseId,
       name: item.exercise.name,
-      gifUrl: item.exercise.gifUrl,
-      bodyPart: item.exercise.bodyPart,
-      equipment: item.exercise.equipment,
+      gifUrl: item.exercise.gifUrl ?? "",
+      bodyPart: item.exercise.bodyPart ?? "",
+      equipment: item.exercise.equipment ?? "",
       targetMuscles: item.exercise.targetMuscles,
       instructions: item.exercise.instructions,
       position: item.position,
@@ -99,6 +101,7 @@ export async function markWorkoutCompleted(
   }
   return getWorkout(userId, id);
 }
+
 function weekBounds(day: string): { from: string; to: string } {
   const d = new Date(`${day}T00:00:00Z`);
   const offset = (d.getUTCDay() + 6) % 7; // lundi = 0
@@ -125,4 +128,40 @@ export async function getWeekSummary(
   const percent = planned === 0 ? 0 : Math.round((done / planned) * 100);
 
   return { from, to, planned, done, missed, upcoming, percent };
+}
+
+export async function markExerciseCompleted(
+  userId: number,
+  workoutId: number,
+  exerciseId: string,
+  isCompleted: boolean,
+): Promise<ScheduledWorkoutDetail> {
+  logger.info(
+    `updating exercise ${exerciseId} on workout ${workoutId} for user ${userId} isCompleted ${isCompleted}`,
+  );
+  try {
+    const updated = await setExerciseCompleted(
+      userId,
+      workoutId,
+      exerciseId,
+      isCompleted,
+    );
+    if (!updated) {
+      logger.error(
+        `workout ${workoutId} exercise ${exerciseId} not found for user ${userId}`,
+      );
+      throw new AppError(404, "Workout not found");
+    }
+    logger.info(
+      `workout ${workoutId} exercise ${exerciseId} completed flag ${updated.completed}`,
+    );
+    return getWorkout(userId, workoutId);
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    logger.error(
+      `failed to update exercise ${exerciseId} on workout ${workoutId} for user ${userId}`,
+      error,
+    );
+    throw error;
+  }
 }

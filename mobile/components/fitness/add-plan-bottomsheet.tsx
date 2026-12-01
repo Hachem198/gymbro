@@ -298,9 +298,10 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
   }, [handleFormCancelFromHook, bottomSheetRef]);
 
   const handleConfirmPlan = useCallback(() => {
+    console.log("Confirmed plan", generatedPlan?.planId);
     handleConfirmPlanFromHook();
     bottomSheetRef?.current?.close();
-  }, [handleConfirmPlanFromHook, bottomSheetRef]);
+  }, [generatedPlan, handleConfirmPlanFromHook, bottomSheetRef]);
 
   const renderFormView = () => (
     <View className="flex-1">
