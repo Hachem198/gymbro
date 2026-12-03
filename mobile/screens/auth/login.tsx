@@ -13,9 +13,11 @@ type AuthResult = { accessToken: string; user: User };
 export function LoginScreen({
   onAuthenticated,
   onSwitchToRegister,
+  onForgotPassword,
 }: {
   onAuthenticated: () => void;
   onSwitchToRegister: () => void;
+  onForgotPassword: () => void;
 }) {
   const colors = useThemeColors();
   const { t } = useTranslation();
@@ -113,6 +115,11 @@ export function LoginScreen({
         </Text>
       </TouchableOpacity>
 
+      <TouchableOpacity className="mt-6 items-center" onPress={onForgotPassword}>
+        <Text style={{ color: colors.gymbro.mutedForeground }}>
+          Mot de passe oublié ?
+        </Text>
+      </TouchableOpacity>
       <TouchableOpacity className="mt-6 items-center" onPress={onSwitchToRegister}>
         <Text style={{ color: colors.gymbro.mutedForeground }}>
           {t("gymbro.auth.login.switch", "Pas encore de compte ? S'inscrire")}

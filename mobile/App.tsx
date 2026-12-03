@@ -13,13 +13,13 @@ import { RegisterScreen } from "./screens/auth/register";
 import { ThemeProvider, useThemeColors } from "./contexts/ThemeContext";
 import { LoginScreen } from "./screens/auth/login";
 import { getToken } from "./lib/session";
+import { ForgotPasswordScreen } from "./screens/auth/forgot-password";
 
 function Root(): React.ReactElement {
   const colors = useThemeColors();
   const [ready, setReady] = useState(false);
   const [authed, setAuthed] = useState(false);
-  const [mode, setMode] = useState<"register" | "login">("register");
-
+  const [mode, setMode] = useState<"register" | "login" | "forgot">("register");
   useEffect(() => {
     let active = true;
     getToken()
@@ -49,7 +49,10 @@ function Root(): React.ReactElement {
     );
   }
 
-  if (!authed) {
+    if (!authed) {
+    if (mode === "forgot") {
+      return <ForgotPasswordScreen onBack={() => setMode("login")} />;
+    }
     return mode === "register" ? (
       <RegisterScreen
         onAuthenticated={() => setAuthed(true)}
@@ -59,10 +62,11 @@ function Root(): React.ReactElement {
       <LoginScreen
         onAuthenticated={() => setAuthed(true)}
         onSwitchToRegister={() => setMode("register")}
+        onForgotPassword={() => setMode("forgot")}
       />
     );
   }
-
+  
   return <GymbroPage onLogout={() => setAuthed(false)} />;
 }
 
