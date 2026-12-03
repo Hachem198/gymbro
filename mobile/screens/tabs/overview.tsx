@@ -13,6 +13,7 @@ import { useGymbroContext } from "../../contexts/fitness-context";
 import { WeekSummaryCard } from "../../components/fitness/WeekSummaryCard";
 import { StreakCard } from "../../components/fitness/StreakCard";
 import { StatsSummaryCard } from "../../components/fitness/StatsSummaryCard";
+import { GoalsCard } from "../../components/fitness/GoalsCard";
 import {
   StatCard,
   ChallengeProgress,
@@ -115,6 +116,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
           <WeekSummaryCard />
           <StreakCard />
           <StatsSummaryCard />
+          <GoalsCard />
 
           {/* Today's Stats */}
           <View className="mb-6">
