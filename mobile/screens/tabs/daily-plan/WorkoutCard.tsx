@@ -20,6 +20,7 @@ interface WorkoutCardProps {
   total: number;
   onExercisePress: (exercise: FitnessPlanExercise) => void;
   planName?: string;
+  onMovePress?: () => void;
 }
 
 type ExerciseStatus = "completed" | "pending" | "overdue";
@@ -342,6 +343,7 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
   total,
   onExercisePress,
   planName,
+  onMovePress,
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
@@ -526,7 +528,26 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
           label={notesLabel}
           colors={colors}
         />
-      </TouchableOpacity>
+            </TouchableOpacity>
+
+      {onMovePress && !workout.completed ? (
+        <TouchableOpacity
+          className="mt-2 items-center rounded-full px-4 py-2"
+          style={{ backgroundColor: colors.gymbro.muted }}
+          onPress={() => {
+            triggerHapticSoft();
+            onMovePress();
+          }}
+          activeOpacity={0.8}
+        >
+          <Text
+            className="text-sm font-semibold"
+            style={{ color: colors.gymbro.foreground }}
+          >
+            Déplacer la séance
+          </Text>
+        </TouchableOpacity>
+      ) : null}
     </View>
   );
 };

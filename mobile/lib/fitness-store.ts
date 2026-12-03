@@ -77,6 +77,7 @@ type FitnessState = {
     isCompleted: boolean,
   ) => Promise<void>;
   setWorkoutCompleted: (planWorkoutId: string, completed: boolean) => Promise<void>;
+  moveWorkout: (planWorkoutId: string, date: string) => Promise<void>;
   commitGeneratedPlan: (draft: LocalPlanDraft) => void;
   saveExpandedPlan: (plan: GymbroPlan, workouts: GymbroScheduleWorkout[]) => void;
   replacePlans: (plans: GymbroPlan[], workouts: GymbroScheduleWorkout[]) => void;
@@ -730,7 +731,26 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
       },
     );
   },
-
+    moveWorkout: async (planWorkoutId, date) => {
+    const previous = get().planWorkouts;
+    console.log("Moving workout", { planWorkoutId, date });
+    await patchWorkout(
+      `/plan-workouts/${planWorkoutId}/date`,
+      { date },
+      previous,
+      (detail) => {
+        useFitnessStore.setState({
+          planWorkouts: useFitnessStore
+            .getState()
+            .planWorkouts.map((workout) =>
+              workout._id === detail.id
+                ? mapWorkoutDetail(workout, detail)
+                : workout,
+            ),
+        });
+      },
+    );
+  },
   togglePlanWorkoutExercise: (planWorkoutId, exerciseId) => {
     set((state) => ({
       planWorkouts: state.planWorkouts.map((workout) => {

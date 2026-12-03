@@ -14,7 +14,11 @@ import {
 import { useGymbroContext } from "../../../contexts/fitness-context";
 import { DaySelector } from "./DaySelector";
 import { WorkoutCard } from "./WorkoutCard";
-
+import Toast from "react-native-toast-message";
+import {
+  DatePickerBottomSheet,
+  type DatePickerBottomSheetRef,
+} from "../../../components/ui/DatePickerBottomSheet";
 // Helper: start/end of day in UTC
 function getDayBounds(d: Date): { start: number; end: number } {
   const start = new Date(
@@ -55,7 +59,10 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
   const [selectedWorkout, setSelectedWorkout] =
     useState<GymbroScheduleWorkout | null>(null);
   const exerciseDetailsRef = useRef<ExerciseDetailsBottomSheetRef>(null);
-
+  const datePickerRef = useRef<DatePickerBottomSheetRef>(null);
+  const [movingWorkout, setMovingWorkout] =
+    useState<GymbroScheduleWorkout | null>(null);
+  const moveWorkout = useFitnessStore((state) => state.moveWorkout);
   const { plans, getExerciseDetails } = useGymbroContext();
 
   const plansById = useMemo(() => {
@@ -98,8 +105,26 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
     setSelectedWorkout(workout || null);
     exerciseDetailsRef.current?.open();
   };
+    const handleMovePress = (workout: GymbroScheduleWorkout) => {
+    setMovingWorkout(workout);
+    datePickerRef.current?.open({ value: new Date() });
+  };
 
+  const applyMove = async (date: Date) => {
+    if (!movingWorkout) return;
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const iso = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    try {
+      await moveWorkout(movingWorkout._id, iso);
+      Toast.show({ type: "success", text1: "Séance déplacée" });
+    } catch (error) {
+      console.error("Move workout failed", error);
+    } finally {
+      setMovingWorkout(null);
+    }
+  };
   // Loading/empty states
+
   if (plans === undefined) {
     return (
       <View className="flex-1 items-center justify-center px-6">
@@ -168,6 +193,7 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
                     handleExercisePress(exercise, w)
                   }
                   planName={planName}
+                  onMovePress={() => handleMovePress(w)}
                 />
               );
             })
@@ -203,6 +229,13 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
           setSelectedExercise({ ...selectedExercise! });
         }}
         onExerciseCompleted={onExerciseCompleted}
+      />
+      <DatePickerBottomSheet
+        ref={datePickerRef}
+        title="Déplacer la séance"
+        mode="date"
+        minimumDate={new Date()}
+        onApply={applyMove}
       />
     </View>
   );
