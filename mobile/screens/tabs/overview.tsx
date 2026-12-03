@@ -11,6 +11,8 @@ import Footprints from "lucide-react-native/dist/esm/icons/footprints";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useGymbroContext } from "../../contexts/fitness-context";
 import { WeekSummaryCard } from "../../components/fitness/WeekSummaryCard";
+import { StreakCard } from "../../components/fitness/StreakCard";
+import { StatsSummaryCard } from "../../components/fitness/StatsSummaryCard";
 import {
   StatCard,
   ChallengeProgress,
@@ -109,8 +111,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
             </Text>
           </View>
 
-          {/* Today's Stats */}
+            {/* Week, streak and stats (US11, US15, US16) */}
           <WeekSummaryCard />
+          <StreakCard />
+          <StatsSummaryCard />
+
+          {/* Today's Stats */}
           <View className="mb-6">
             <Text
               className="mb-4 text-xl font-semibold"
