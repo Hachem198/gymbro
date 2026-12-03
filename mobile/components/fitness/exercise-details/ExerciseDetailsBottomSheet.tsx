@@ -28,6 +28,7 @@ import { ExerciseInstructions } from "./ExerciseInstructions";
 import { ExerciseInfoRow } from "./ExerciseInfoRow";
 import { ExerciseMuscleGroups } from "./ExerciseMuscleGroups";
 import { ExerciseBodyDiagram } from "./ExerciseBodyDiagram";
+import { ExerciseLogCard } from "./ExerciseLogCard";
 import type { FitnessPlanExercise } from "@/lib/types/fitness";
 
 const { height: SCREEN_HEIGHT } = Dimensions.get("window");
@@ -355,6 +356,18 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                     <ExerciseInstructions
                       instructions={exercise.tips}
                       title={t("gymbro.exerciseDetails.tips")}
+                    />
+                  </View>
+                )}
+
+                {/* Log real sets (US14) */}
+                {planWorkoutId && (
+                  <View className="mb-5">
+                    <ExerciseLogCard
+                      planWorkoutId={planWorkoutId}
+                      exerciseId={exercise.exerciseId}
+                      plannedSets={exercise.sets}
+                      plannedReps={exercise.reps}
                     />
                   </View>
                 )}
