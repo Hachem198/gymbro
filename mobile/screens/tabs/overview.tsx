@@ -10,6 +10,7 @@ import Flame from "lucide-react-native/dist/esm/icons/flame";
 import Footprints from "lucide-react-native/dist/esm/icons/footprints";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useGymbroContext } from "../../contexts/fitness-context";
+import { WeekSummaryCard } from "../../components/fitness/WeekSummaryCard";
 import {
   StatCard,
   ChallengeProgress,
@@ -109,6 +110,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
           </View>
 
           {/* Today's Stats */}
+          <WeekSummaryCard />
           <View className="mb-6">
             <Text
               className="mb-4 text-xl font-semibold"
