@@ -29,7 +29,7 @@ export type PlanSummary = {
 };
 
 export type PlanDetail = PlanSummary & {
-  exercises: { id: string; name: string }[];
+  exercises: { id: string; name: string; bodyPart: string | null }[];
   workouts: {
     id: number;
     date: string;
@@ -62,7 +62,7 @@ type WorkoutRow = {
     reps: number[];
     notes: string | null;
     isCompleted: boolean;
-    exercise: { id: string; name: string };
+    exercise: { id: string; name: string; bodyPart: string | null };
   }[];
 };
 
@@ -105,7 +105,7 @@ function toDetail(plan: PlanRow, workouts: WorkoutRow[]): PlanDetail {
     const byDate = left.date.getTime() - right.date.getTime();
     return byDate !== 0 ? byDate : left.id - right.id;
   });
-  const exercises: { id: string; name: string }[] = [];
+  const exercises: { id: string; name: string; bodyPart: string | null }[] = [];
   const seen = new Set<string>();
 
   return {
@@ -121,7 +121,11 @@ function toDetail(plan: PlanRow, workouts: WorkoutRow[]): PlanDetail {
       exercises: workout.exercises.map((item) => {
         if (!seen.has(item.exercise.id)) {
           seen.add(item.exercise.id);
-          exercises.push({ id: item.exercise.id, name: item.exercise.name });
+          exercises.push({
+            id: item.exercise.id,
+            name: item.exercise.name,
+            bodyPart: item.exercise.bodyPart,
+          });
         }
         return {
           exerciseId: item.exerciseId,

@@ -204,7 +204,7 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
         </View>
       )}
 
-      {/* Nutrition Plan */}
+      {/* MVP: nutrition hidden
       {plan.nutritionPlan && (
         <View className="mb-6">
           <Text
@@ -312,6 +312,7 @@ export const PlanReview: React.FC<PlanReviewProps> = ({ plan }) => {
           </View>
         </View>
       )}
+      */}
 
       {/* Weekly Schedule Preview */}
       <View className="mb-6">

@@ -7,7 +7,8 @@ import { useTranslation } from "react-i18next";
 import type { GymbroPlan } from "@/lib/types/fitness";
 import { PlanOverviewTab } from "./PlanOverviewTab";
 import { PlanExercisesTab } from "./PlanExercisesTab";
-import { PlanNutritionTab } from "./PlanNutritionTab";
+// MVP: nutrition hidden
+// import { PlanNutritionTab } from "./PlanNutritionTab";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useFitnessStore } from "../../lib/fitness-store";
 import { showSuccessToast } from "@/lib/toast";
@@ -27,9 +28,10 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
-  const [activeTab, setActiveTab] = useState<
-    "overview" | "exercises" | "nutrition"
-  >("overview");
+  const [activeTab, setActiveTab] = useState<"overview" | "exercises">(
+    "overview",
+  );
+  // MVP: nutrition tab hidden ("nutrition")
   const [isDeleting, setIsDeleting] = useState(false);
   const deletePlan = useFitnessStore((state) => state.deletePlan);
 
@@ -58,6 +60,7 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               try {
                 setIsDeleting(true);
                 await deletePlan(plan._id);
+                setIsDeleting(false);
 
                 showSuccessToast(
                   t(
@@ -183,6 +186,7 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               {t("gymbro.exerciseDetails.exercisesTab")}
             </Text>
           </TouchableOpacity>
+          {/* MVP: nutrition hidden
           <TouchableOpacity
             className="flex-1 items-center rounded-2xl py-3"
             style={{
@@ -206,20 +210,22 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
               {t("gymbro.nutrition.tab")}
             </Text>
           </TouchableOpacity>
+          */}
         </View>
 
         {/* Tab Content */}
         <View className="flex-1">
           {activeTab === "overview" ? (
             <PlanOverviewTab plan={plan} />
-          ) : activeTab === "exercises" ? (
+          ) : (
             <PlanExercisesTab
               plan={plan}
               onExerciseCompleted={onExerciseCompleted}
             />
-          ) : (
-            <PlanNutritionTab plan={plan} />
           )}
+          {/* MVP: nutrition hidden
+          <PlanNutritionTab plan={plan} />
+          */}
         </View>
 
         {/* Bottom sticky action */}

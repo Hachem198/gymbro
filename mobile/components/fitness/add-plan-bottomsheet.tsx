@@ -16,7 +16,10 @@ import ExpandableBottomSheet from "../shared/ExpandableBottomSheet";
 import { PlanForm } from "./PlanForm";
 import { PlanReview } from "./PlanReview";
 import type { PlanFormData } from "@/hooks/useAddPlanForm";
-import { useAddPlanForm } from "@/hooks/useAddPlanForm";
+import {
+  PLAN_GENERATION_LOADING_MS,
+  useAddPlanForm,
+} from "@/hooks/useAddPlanForm";
 import type { PlanGeneratorAgentResult } from "@/lib/types/fitness";
 import { useGymbroContext } from "../../contexts/fitness-context";
 
@@ -198,14 +201,15 @@ const PlanGenerationLoadingView: React.FC<PlanGenerationLoadingViewProps> = ({
       ),
       icon: "fitness-outline" as LucideIconName,
     },
-    {
-      key: "creatingNutrition",
-      title: t(
-        "gymbro.addPlan.stepCreatingNutrition",
-        "Creating nutrition plan",
-      ),
-      icon: "restaurant-outline" as LucideIconName,
-    },
+    // MVP: nutrition hidden
+    // {
+    //   key: "creatingNutrition",
+    //   title: t(
+    //     "gymbro.addPlan.stepCreatingNutrition",
+    //     "Creating nutrition plan",
+    //   ),
+    //   icon: "restaurant-outline" as LucideIconName,
+    // },
     {
       key: "constructing",
       title: t(
@@ -217,20 +221,26 @@ const PlanGenerationLoadingView: React.FC<PlanGenerationLoadingViewProps> = ({
   ];
 
   const [currentStepIndex, setCurrentStepIndex] = useState(0);
+  const stepMs = Math.round(PLAN_GENERATION_LOADING_MS / steps.length);
+  const stepKey = steps[currentStepIndex]?.key;
 
   useEffect(() => {
-    // Progress through steps sequentially, staying on the last one
+    if (!stepKey) return;
+    console.log("Plan generation step", stepKey, currentStepIndex + 1);
+  }, [currentStepIndex, stepKey]);
+
+  useEffect(() => {
+    // Walk every step across the loading window, then hold the last one.
     if (currentStepIndex < steps.length - 1) {
       const stepTimer = setTimeout(() => {
         setCurrentStepIndex((prev) => prev + 1);
-      }, 10000); // 4 seconds per step
+      }, stepMs);
 
       return () => {
         clearTimeout(stepTimer);
       };
     }
-    // Stay on the last step until loading completes
-  }, [currentStepIndex, steps.length]);
+  }, [currentStepIndex, stepMs, steps.length]);
 
   const getStepStatus = (index: number): "completed" | "active" | "pending" => {
     if (index < currentStepIndex) return "completed";

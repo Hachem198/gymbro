@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef } from "react";
 import { Text, TouchableOpacity, ScrollView } from "react-native";
+import { useTranslation } from "react-i18next";
 import { HorizontalScrollableView } from "@/components/ui/HorizontalScrollableView";
 import { useThemeColors } from "@/contexts/ThemeContext";
 
@@ -24,28 +25,28 @@ function isSameDay(date1: Date, date2: Date): boolean {
   return getDayBounds(date1).start === getDayBounds(date2).start;
 }
 
-// Helper: format date for display
-function formatDateForDisplay(date: Date) {
+function formatDateForDisplay(
+  date: Date,
+  locale: string,
+  labels: { today: string; yesterday: string; tomorrow: string },
+) {
   const today = new Date();
   const yesterday = new Date(today);
   yesterday.setDate(yesterday.getDate() - 1);
   const tomorrow = new Date(today);
   tomorrow.setDate(tomorrow.getDate() + 1);
 
-  if (isSameDay(date, today)) {
-    return { label: "TODAY", num: date.getDate() };
-  } else if (isSameDay(date, yesterday)) {
-    return { label: "YEST", num: date.getDate() };
-  } else if (isSameDay(date, tomorrow)) {
-    return { label: "TOM", num: date.getDate() };
-  } else {
-    return {
-      label: date
-        .toLocaleDateString("en-US", { weekday: "short" })
-        .toUpperCase(),
-      num: date.getDate(),
-    };
-  }
+  const num = date.getDate();
+  if (isSameDay(date, today)) return { label: labels.today, num };
+  if (isSameDay(date, yesterday)) return { label: labels.yesterday, num };
+  if (isSameDay(date, tomorrow)) return { label: labels.tomorrow, num };
+
+  return {
+    label: new Intl.DateTimeFormat(locale, { weekday: "short" })
+      .format(date)
+      .replace(/\./g, ""),
+    num,
+  };
 }
 
 export const DaySelector: React.FC<DaySelectorProps> = ({
@@ -53,7 +54,14 @@ export const DaySelector: React.FC<DaySelectorProps> = ({
   onDateSelect,
 }) => {
   const colors = useThemeColors();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language || "en";
   const scrollViewRef = useRef<ScrollView>(null);
+  const dayLabels = {
+    today: t("common.today", "Today"),
+    yesterday: t("common.yesterday", "Yesterday"),
+    tomorrow: t("common.tomorrow", "Tomorrow"),
+  };
 
   // Generate 30 days before and 30 days after today
   const planDays = useMemo(() => {
@@ -120,7 +128,7 @@ export const DaySelector: React.FC<DaySelectorProps> = ({
       {planDays.map((date) => {
         const isSelected = isSameDay(date, selectedDate);
         const isToday = isSameDay(date, new Date());
-        const { label, num } = formatDateForDisplay(date);
+        const { label, num } = formatDateForDisplay(date, locale, dayLabels);
 
         return (
           <TouchableOpacity
@@ -154,6 +162,9 @@ export const DaySelector: React.FC<DaySelectorProps> = ({
           >
             <Text
               className="text-[9px] font-bold"
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.6}
               style={{
                 color: isSelected
                   ? colors.gymbro.foreground

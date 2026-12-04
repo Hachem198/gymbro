@@ -2,7 +2,7 @@
  * Input rules for plans (zod). Request values come from the shared models enums.
  * The weekly plan is what the generator returns for one week.
  */
-import { Environment, Goal, Level } from "@gymbro/models";
+import { BodyPart, Environment, Goal, Level } from "@gymbro/models";
 import { z } from "zod";
 
 const dateString = z
@@ -50,6 +50,7 @@ const workoutTypes = ["strength", "cardio"] as const;
 
 export const exerciseItemSchema = z.object({
   name: z.string(),
+  bodyPart: z.enum(BodyPart, "Invalid body part"),
   sets: z.number().int().min(1).max(8).nullable(),
   reps: z.array(z.number().int().min(1)).nullable(),
   notes: z.string().nullable(),

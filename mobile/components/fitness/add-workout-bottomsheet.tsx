@@ -20,12 +20,9 @@ interface AddWorkoutBottomSheetProps {
   fromCompletedExercise?: boolean;
 }
 
-const snapPoints = {
-  menu: ["60%"],
-  manual: ["100%"],
-  loading: ["100%"],
-  review: ["90%"],
-};
+// Stable points so switching menu → form does not remount the sheet.
+// Index 0 is the menu, index 1 is the form.
+const SNAP_POINTS = ["60%", "100%"];
 
 export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
   bottomSheetRef,
@@ -82,19 +79,6 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
     },
   ];
 
-  const currentSnapPoints = (() => {
-    switch (currentView) {
-      case "manual":
-        return snapPoints.manual;
-      case "loading":
-        return snapPoints.loading;
-      case "review":
-        return snapPoints.review;
-      default:
-        return snapPoints.menu;
-    }
-  })();
-
   const handleOptionPress = useCallback(
     (option: MenuOption) => {
       if (option.switchesToForm) {
@@ -105,10 +89,13 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
   );
 
   const handleFormCancel = useCallback(() => {
+    console.log("Add workout form cancelled, back to menu");
     setCurrentView("menu");
-  }, [setCurrentView]);
+    bottomSheetRef?.current?.snapToIndex(0);
+  }, [setCurrentView, bottomSheetRef]);
 
   const handleClose = useCallback(() => {
+    console.log("Add workout sheet closed");
     setCurrentView("menu");
     onClose?.();
   }, [setCurrentView, onClose]);
@@ -196,7 +183,7 @@ export const AddWorkoutBottomSheet: React.FC<AddWorkoutBottomSheetProps> = ({
   return (
     <ExpandableBottomSheet
       bottomSheetRef={bottomSheetRef}
-      snapPoints={currentSnapPoints}
+      snapPoints={SNAP_POINTS}
       autoExpand={currentView === "manual" || currentView === "loading"}
       onClose={handleClose}
       useScrollView

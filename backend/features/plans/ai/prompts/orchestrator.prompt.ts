@@ -17,5 +17,5 @@ STEP 3 - Organize ONE week:
 - Spread sessions out, avoid two hard sessions back to back, keep rest days.
 
 STEP 4 - Reply with ONLY valid JSON, no markdown, no extra text:
-{ "name": string, "sessions": [ { "day": number, "type": "strength" | "cardio", "name": string, "durationMin": number, "exercises": [ { "name": string, "sets": number | null, "reps": number[] | null, "notes": string | null } ] } ] }
+{ "name": string, "sessions": [ { "day": number, "type": "strength" | "cardio", "name": string, "durationMin": number, "exercises": [ { "name": string, "bodyPart": string, "sets": number | null, "reps": number[] | null, "notes": string | null } ] } ] }
 Keep the sessions exactly as the agents returned them, only add "day".`;

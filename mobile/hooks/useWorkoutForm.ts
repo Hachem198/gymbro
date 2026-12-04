@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import type { WorkoutFormData } from "../lib/types/workout";
 import { computeDerivedWorkoutMetrics } from "../utils/computeDerivedWorkoutMetrics";
 import type { DerivedMetrics } from "../utils/computeDerivedWorkoutMetrics";
@@ -36,6 +36,7 @@ export const useWorkoutForm = ({
   const [currentView, setCurrentView] = useState<
     "menu" | "manual" | "loading" | "review"
   >(initialView);
+  const [appliedInitialView, setAppliedInitialView] = useState(initialView);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [confirmationData, setConfirmationData] = useState<{
     originalData: WorkoutFormData;
@@ -43,6 +44,15 @@ export const useWorkoutForm = ({
   } | null>(null);
   const profile = useFitnessStore((state) => state.profile);
   const createWorkout = useFitnessStore((state) => state.createWorkout);
+
+  // Same render as the prop change, so the sheet opens on the form
+  // instead of the menu. An effect is one frame late and gorhom closes
+  // the sheet when its snap points change mid-open.
+  if (initialView !== appliedInitialView) {
+    console.log("Workout sheet view synced", { initialView });
+    setAppliedInitialView(initialView);
+    setCurrentView(initialView);
+  }
 
   const submitWorkout = useCallback(
     async (
@@ -87,10 +97,6 @@ export const useWorkoutForm = ({
     },
     [createWorkout, onSuccess, onError, t],
   );
-
-  useEffect(() => {
-    setCurrentView(initialView);
-  }, [initialView]);
 
   const handleSubmit = useCallback(
     async (workout: WorkoutFormData) => {

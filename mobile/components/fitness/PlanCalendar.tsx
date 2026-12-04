@@ -21,25 +21,35 @@ interface CalendarDay {
 }
 
 export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const colors = useThemeColors();
   const [currentDate, setCurrentDate] = useState(new Date());
+  const locale = i18n.language || "en";
 
   const currentMonth = currentDate.getMonth();
   const currentYear = currentDate.getFullYear();
 
-  // Get month name
   const monthName = useMemo(() => {
-    return currentDate.toLocaleDateString("en-US", {
+    const label = new Intl.DateTimeFormat(locale, {
       month: "long",
       year: "numeric",
-    });
-  }, [currentDate]);
+    }).format(currentDate);
+    console.log("Plan calendar month", { locale, label });
+    return label;
+  }, [currentDate, locale]);
 
-  // Get days of week
+  // Monday-first, same order as the grid below.
   const daysOfWeek = useMemo(() => {
-    return ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
-  }, []);
+    const monday = new Date(2024, 0, 1);
+    return Array.from({ length: 7 }, (_, index) => {
+      const day = new Date(monday);
+      day.setDate(monday.getDate() + index);
+      return new Intl.DateTimeFormat(locale, { weekday: "short" })
+        .format(day)
+        .replace(/\./g, "")
+        .toLocaleUpperCase(locale);
+    });
+  }, [locale]);
 
   // Generate calendar days
   const calendarDays = useMemo(() => {
@@ -47,7 +57,8 @@ export const PlanCalendar: React.FC<PlanCalendarProps> = ({ workouts }) => {
     const firstDay = new Date(currentYear, currentMonth, 1);
     const lastDay = new Date(currentYear, currentMonth + 1, 0);
     const daysInMonth = lastDay.getDate();
-    const startingDayOfWeek = firstDay.getDay();
+    // JS getDay() is Sunday-first. Headers are Monday-first.
+    const startingDayOfWeek = (firstDay.getDay() + 6) % 7;
 
     const days: CalendarDay[] = [];
 

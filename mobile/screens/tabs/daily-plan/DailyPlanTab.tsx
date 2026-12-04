@@ -44,7 +44,7 @@ interface DailyPlanTabProps {
 export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
   onExerciseCompleted,
 }) => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const colors = useThemeColors();
   const [selectedDate, setSelectedDate] = useState<Date>(() => {
     const today = new Date();
@@ -147,8 +147,8 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
           style={{ color: colors.gymbro.foreground }}
         >
           {isSameDay(selectedDate, new Date())
-            ? t("gymbro.exerciseDetails.today", { defaultValue: "Today" })
-            : selectedDate.toLocaleDateString("en-US", {
+            ? t("common.today", "Today")
+            : selectedDate.toLocaleDateString(i18n.language || "en", {
               month: "long",
               day: "numeric",
               year: "numeric",

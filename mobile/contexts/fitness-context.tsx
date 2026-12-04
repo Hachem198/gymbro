@@ -233,8 +233,20 @@ export const GymbroProvider: React.FC<{ children: React.ReactNode }> = ({
   }, [loadProfile]);
 
   const statsWithChallenges = useMemo(
-    () => deriveStatsWithChallenges(challenges, loggedWorkouts),
-    [challenges, loggedWorkouts],
+    () =>
+      deriveStatsWithChallenges(
+        challenges,
+        loggedWorkouts,
+        planWorkouts,
+        profile
+          ? {
+              heightCm: profile.heightCm,
+              weightKg: profile.weightKg,
+              gender: profile.gender === "female" ? "female" : "male",
+            }
+          : undefined,
+      ),
+    [challenges, loggedWorkouts, planWorkouts, profile],
   );
 
   const upcomingWorkouts = useMemo(() => {

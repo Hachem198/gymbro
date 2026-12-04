@@ -1,4 +1,4 @@
-import { getToken } from "./session";
+import { clearToken, getToken } from "./session";
 
 const API_URL = process.env.EXPO_PUBLIC_API_URL?.trim() || "";
 
@@ -22,6 +22,35 @@ type Options = {
   body?: unknown;
   token?: string | null;
 };
+
+type UnauthorizedHandler = () => void;
+
+let unauthorizedHandler: UnauthorizedHandler | null = null;
+let unauthorizedPromise: Promise<void> | null = null;
+
+export function setUnauthorizedHandler(
+  handler: UnauthorizedHandler | null,
+): void {
+  unauthorizedHandler = handler;
+}
+
+function rejectSession(path: string): Promise<void> {
+  if (unauthorizedPromise) return unauthorizedPromise;
+
+  console.log("Access token rejected, logging out", path);
+  unauthorizedPromise = (async () => {
+    try {
+      await clearToken();
+    } catch (error) {
+      console.error("Failed to clear session after rejected token", error);
+    }
+    unauthorizedHandler?.();
+  })().finally(() => {
+    unauthorizedPromise = null;
+  });
+
+  return unauthorizedPromise;
+}
 
 export async function api<T>(path: string, options: Options = {}): Promise<T> {
   if (!API_URL) {
@@ -58,13 +87,15 @@ export async function api<T>(path: string, options: Options = {}): Promise<T> {
 
   const json = await response.json();
   if (!json.success) {
-    console.error(
-      "API error",
-      path,
-      json.error?.statusCode,
-      json.error?.message,
-    );
-    throw new ApiError(json.error.statusCode, json.error.message);
+    const statusCode = json.error?.statusCode;
+    const message = json.error?.message;
+    console.error("API error", path, statusCode, message);
+
+    if (token && statusCode === 401) {
+      await rejectSession(path);
+    }
+
+    throw new ApiError(statusCode, message);
   }
   return json.data as T;
 }

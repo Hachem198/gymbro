@@ -7,13 +7,7 @@ import Heart from "lucide-react-native/dist/esm/icons/heart";
 import Zap from "lucide-react-native/dist/esm/icons/zap";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  useWindowDimensions,
-  View,
-} from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { api } from "../../lib/api";
 import { clearToken, getUserName } from "../../lib/session";
 
@@ -45,46 +39,35 @@ function StatTile({
   value,
   unit,
   label,
-  big,
 }: {
   value: string;
   unit: string;
   label: string;
-  big: boolean;
 }) {
   const colors = useThemeColors();
   return (
     <View
-      style={{
-        flex: 1,
-        alignItems: "center",
-        borderRadius: 16,
-        paddingVertical: big ? 28 : 18,
-        backgroundColor: colors.gymbro.card,
-      }}
+      className="flex-1 rounded-3xl p-4"
+      style={{ backgroundColor: colors.gymbro.card }}
     >
       <Text
-        style={{
-          color: colors.gymbro.foreground,
-          fontSize: big ? 36 : 26,
-          fontWeight: "700",
-        }}
+        className="mb-2 text-sm font-medium"
+        style={{ color: colors.gymbro.mutedForeground }}
+      >
+        {label}
+      </Text>
+      <Text
+        className="text-2xl font-bold"
+        style={{ color: colors.gymbro.foreground }}
       >
         {value}
-        <Text style={{ fontSize: big ? 18 : 14, fontWeight: "500" }}>
+        <Text
+          className="text-sm font-medium"
+          style={{ color: colors.gymbro.mutedForeground }}
+        >
           {" "}
           {unit}
         </Text>
-      </Text>
-      <Text
-        style={{
-          marginTop: 6,
-          color: colors.gymbro.foreground,
-          opacity: 0.7,
-          fontSize: big ? 18 : 14,
-        }}
-      >
-        {label}
       </Text>
     </View>
   );
@@ -93,44 +76,38 @@ function StatTile({
 function InfoRow({
   label,
   value,
-  big,
+  icon,
   last,
 }: {
   label: string;
   value: string;
-  big: boolean;
+  icon?: React.ReactNode;
   last?: boolean;
 }) {
   const colors = useThemeColors();
   return (
     <View
+      className="flex-row items-center justify-between py-3.5"
       style={{
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "center",
-        paddingVertical: big ? 20 : 14,
         borderBottomWidth: last ? 0 : 1,
         borderBottomColor: colors.gymbro.border,
       }}
     >
       <Text
-        style={{
-          color: colors.gymbro.foreground,
-          opacity: 0.7,
-          fontSize: big ? 20 : 16,
-        }}
+        className="text-sm"
+        style={{ color: colors.gymbro.mutedForeground }}
       >
         {label}
       </Text>
-      <Text
-        style={{
-          color: colors.gymbro.foreground,
-          fontWeight: "600",
-          fontSize: big ? 20 : 16,
-        }}
-      >
-        {value}
-      </Text>
+      <View className="flex-row items-center gap-2">
+        {icon}
+        <Text
+          className="text-sm font-semibold"
+          style={{ color: colors.gymbro.foreground }}
+        >
+          {value}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -139,8 +116,6 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
   ({ onLogout }) => {
     const { t } = useTranslation();
     const colors = useThemeColors();
-    const { width } = useWindowDimensions();
-    const big = width >= 600;
     const [loading, setLoading] = useState(false);
     const [profile, setProfile] = useState<Profile | null>(null);
     const [profileLoading, setProfileLoading] = useState(true);
@@ -150,15 +125,19 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
     useEffect(() => {
       getUserName()
         .then(setName)
-        .catch(() => setName(null));
+        .catch((error) => {
+          console.error("Failed to load user name", error);
+          setName(null);
+        });
     }, []);
 
     useEffect(() => {
       api<Profile>("/profile")
         .then(setProfile)
-        .catch((error) =>
-          setProfileError(error instanceof Error ? error.message : "Erreur"),
-        )
+        .catch((error) => {
+          console.error("Failed to load profile", error);
+          setProfileError(error instanceof Error ? error.message : "Erreur");
+        })
         .finally(() => setProfileLoading(false));
     }, []);
 
@@ -185,48 +164,35 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
       ? (GOAL_ICONS[profile.goal] ?? Activity)
       : Activity;
     const age = profile ? new Date().getFullYear() - profile.yearOfBirth : 0;
-    const avatar = big ? 140 : 96;
+    const initial = name?.trim().charAt(0).toUpperCase() || "?";
 
     return (
-      <View
-        style={{
-          flex: 1,
-          backgroundColor: colors.gymbro.background,
-          paddingHorizontal: 16,
-          paddingTop: 16,
-        }}
+      <ScrollView
+        className="flex-1"
+        style={{ backgroundColor: colors.gymbro.background }}
+        showsVerticalScrollIndicator={false}
       >
-        <View style={{ width: "100%", maxWidth: 560, alignSelf: "center" }}>
-          <Text
-            style={{
-              color: colors.gymbro.foreground,
-              fontSize: big ? 36 : 30,
-              fontWeight: "700",
-            }}
-          >
-            {t("gymbro.tabs.profile", "Profile")}
-          </Text>
-        </View>
+        <View className="p-4 pb-24">
+          {/* Header */}
+          <View className="mb-6">
+            <Text
+              className="mb-2 text-3xl font-bold"
+              style={{ color: colors.gymbro.foreground }}
+            >
+              {t("gymbro.tabs.profile", "Profile")}
+            </Text>
+            <Text
+              className="text-base"
+              style={{ color: colors.gymbro.mutedForeground }}
+            >
+              {t("gymbro.profile.subtitle", "Your personal information")}
+            </Text>
+          </View>
 
-        <ScrollView
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{
-            flexGrow: 1,
-            justifyContent: "center",
-            width: "100%",
-            maxWidth: 560,
-            alignSelf: "center",
-            paddingTop: 16,
-            paddingBottom: big ? 160 : 120,
-          }}
-        >
           {profileLoading && (
             <Text
-              style={{
-                color: colors.gymbro.foreground,
-                opacity: 0.7,
-                textAlign: "center",
-              }}
+              className="py-12 text-center text-base"
+              style={{ color: colors.gymbro.mutedForeground }}
             >
               {t("gymbro.auth.loading", "Chargement...")}
             </Text>
@@ -234,7 +200,8 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
 
           {profileError && (
             <Text
-              style={{ color: colors.gymbro.destructive, textAlign: "center" }}
+              className="py-4 text-center text-sm"
+              style={{ color: colors.gymbro.destructive }}
             >
               {profileError}
             </Text>
@@ -242,96 +209,97 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
 
           {profile && (
             <>
-              <View style={{ alignItems: "center", marginBottom: 28 }}>
+              {/* Identity */}
+              <View
+                className="mb-6 flex-row items-center rounded-3xl p-4"
+                style={{ backgroundColor: colors.gymbro.card }}
+              >
                 <View
-                  style={{
-                    width: avatar,
-                    height: avatar,
-                    borderRadius: avatar / 2,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: colors.gymbro.primary,
-                    borderWidth: 8,
-                    borderColor: colors.gymbro.primary + "40",
-                  }}
+                  className="h-14 w-14 items-center justify-center rounded-full"
+                  style={{ backgroundColor: colors.gymbro.primary }}
                 >
-                  <GoalIcon
-                    size={big ? 64 : 44}
-                    color={colors.gymbro.primaryForeground}
+                  <Text
+                    className="text-2xl font-bold"
+                    style={{ color: colors.gymbro.primaryForeground }}
+                  >
+                    {initial}
+                  </Text>
+                </View>
+                <View className="ml-4 flex-1">
+                  {name && (
+                    <Text
+                      numberOfLines={1}
+                      className="text-xl font-semibold"
+                      style={{ color: colors.gymbro.foreground }}
+                    >
+                      {name}
+                    </Text>
+                  )}
+                </View>
+              </View>
+
+              {/* Body stats */}
+              <View className="mb-6">
+                <Text
+                  className="mb-4 text-xl font-semibold"
+                  style={{ color: colors.gymbro.foreground }}
+                >
+                  {t("gymbro.profile.body", "Body")}
+                </Text>
+                <View className="flex-row gap-3">
+                  <StatTile
+                    value={String(profile.heightCm)}
+                    unit="cm"
+                    label={t("gymbro.profile.height", "Taille")}
+                  />
+                  <StatTile
+                    value={String(profile.weightKg)}
+                    unit="kg"
+                    label={t("gymbro.profile.weight", "Poids")}
+                  />
+                  <StatTile
+                    value={String(age)}
+                    unit="ans"
+                    label={t("gymbro.profile.age", "Âge")}
                   />
                 </View>
-                {name && (
-                  <Text
-                    style={{
-                      marginTop: 16,
-                      color: colors.gymbro.foreground,
-                      fontSize: big ? 32 : 24,
-                      fontWeight: "700",
-                    }}
-                  >
-                    {name}
-                  </Text>
-                )}
               </View>
 
-              <View style={{ flexDirection: "row", gap: 12, marginBottom: 16 }}>
-                <StatTile
-                  big={big}
-                  value={String(profile.heightCm)}
-                  unit="cm"
-                  label={t("gymbro.profile.height", "Taille")}
-                />
-                <StatTile
-                  big={big}
-                  value={String(profile.weightKg)}
-                  unit="kg"
-                  label={t("gymbro.profile.weight", "Poids")}
-                />
-                <StatTile
-                  big={big}
-                  value={String(age)}
-                  unit="ans"
-                  label={t("gymbro.profile.age", "Âge")}
-                />
-              </View>
-
-              <View
-                style={{
-                  borderRadius: 16,
-                  paddingHorizontal: 16,
-                  backgroundColor: colors.gymbro.card,
-                }}
-              >
-                <InfoRow
-                  big={big}
-                  label={t("gymbro.profile.gender", "Genre")}
-                  value={genderLabel(profile.gender)}
-                />
-                <InfoRow
-                  big={big}
-                  label={t("gymbro.profile.goal", "Objectif")}
-                  value={goalLabel(profile.goal)}
-                />
-                <InfoRow
-                  big={big}
-                  last
-                  label={t("gymbro.profile.birthYear", "Année de naissance")}
-                  value={String(profile.yearOfBirth)}
-                />
+              {/* Details */}
+              <View className="mb-6">
+                <Text
+                  className="mb-4 text-xl font-semibold"
+                  style={{ color: colors.gymbro.foreground }}
+                >
+                  {t("gymbro.profile.details", "Details")}
+                </Text>
+                <View
+                  className="rounded-3xl px-4"
+                  style={{ backgroundColor: colors.gymbro.card }}
+                >
+                  <InfoRow
+                    label={t("gymbro.profile.gender", "Genre")}
+                    value={genderLabel(profile.gender)}
+                  />
+                  <InfoRow
+                    label={t("gymbro.profile.goal", "Objectif")}
+                    value={goalLabel(profile.goal)}
+                    icon={<GoalIcon size={16} color={colors.gymbro.primary} />}
+                  />
+                  <InfoRow
+                    last
+                    label={t("gymbro.profile.birthYear", "Année de naissance")}
+                    value={String(profile.yearOfBirth)}
+                  />
+                </View>
               </View>
             </>
           )}
 
           <TouchableOpacity
+            className="mt-2 items-center justify-center rounded-full py-4"
             style={{
-              marginTop: 40,
-              alignSelf: "stretch",
-              alignItems: "center",
-              justifyContent: "center",
-              borderRadius: 999,
-              paddingVertical: 16,
-              paddingHorizontal: 32,
-              backgroundColor: colors.gymbro.destructive,
+              backgroundColor: colors.gymbro.primary,
               opacity: loading ? 0.6 : 1,
             }}
             onPress={logout}
@@ -340,20 +308,16 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
           >
             <Text
               numberOfLines={1}
-              style={{
-                fontSize: 18,
-                fontWeight: "600",
-                textAlign: "center",
-                color: colors.gymbro.destructiveForeground,
-              }}
+              className="text-base font-semibold"
+              style={{ color: colors.gymbro.primaryForeground }}
             >
               {loading
                 ? t("gymbro.auth.loading", "Chargement...")
                 : t("gymbro.auth.logout", "Se déconnecter")}
             </Text>
           </TouchableOpacity>
-        </ScrollView>
-      </View>
+        </View>
+      </ScrollView>
     );
   },
 );

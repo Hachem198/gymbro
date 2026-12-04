@@ -5,6 +5,7 @@ import {
   BottomSheetModal,
   BottomSheetScrollView,
 } from "@gorhom/bottom-sheet";
+import { useTranslation } from "react-i18next";
 import { useThemeColors } from "../../contexts/ThemeContext";
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-ignore
@@ -48,7 +49,9 @@ export const DatePickerBottomSheet = forwardRef<
     ref,
   ) => {
     const colors = useThemeColors();
+    const { i18n } = useTranslation();
     const bottomSheetRef = useRef<BottomSheetModal>(null);
+    const pickerLocale = i18n.language === "fr" ? "fr_FR" : "en_US";
     const snapPoints = useMemo(() => ["60%"], []);
 
     const [workingValue, setWorkingValue] = useState<Date>(value ?? new Date());
@@ -64,6 +67,8 @@ export const DatePickerBottomSheet = forwardRef<
 
     React.useImperativeHandle(ref, () => ({
       open: (initial) => {
+        const nextMode = initial?.mode ?? workingMode;
+        console.log("Date picker opened", { locale: pickerLocale, mode: nextMode });
         setWorkingValue(initial?.value || new Date());
         if (initial?.mode) setWorkingMode(initial.mode);
         if (Platform.OS === "android") {
@@ -103,6 +108,7 @@ export const DatePickerBottomSheet = forwardRef<
           minimumDate={minimumDate}
           maximumDate={maximumDate}
           display={workingMode === "date" ? "calendar" : "spinner"}
+          locale={pickerLocale}
           onChange={handleAndroidDateChange}
         />
       );
@@ -147,6 +153,7 @@ export const DatePickerBottomSheet = forwardRef<
               minimumDate={minimumDate}
               maximumDate={maximumDate}
               display="inline"
+              locale={pickerLocale}
               onChange={(_e: unknown, date?: Date) => {
                 if (date) setWorkingValue(date);
               }}

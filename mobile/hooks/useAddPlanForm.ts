@@ -13,6 +13,9 @@ import { showErrorToast } from "../lib/toast";
 
 export type ViewState = "form" | "loading" | "review";
 
+// Minimum time the generation steps stay on screen, even when the plan is already ready.
+export const PLAN_GENERATION_LOADING_MS = 12_000;
+
 interface UseAddPlanFormProps {
   onSubmit?: (data: PlanFormData) => void;
   onCancel?: () => void;
@@ -82,6 +85,13 @@ export const useAddPlanForm = ({
   const pendingPlanIdRef = useRef<string | null>(null);
   const keepPlanRef = useRef(false);
   const requestRef = useRef(0);
+  const revealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearRevealTimer = useCallback(() => {
+    if (!revealTimerRef.current) return;
+    clearTimeout(revealTimerRef.current);
+    revealTimerRef.current = null;
+  }, []);
 
   const handleFormDataChange = useCallback(
     (
@@ -96,8 +106,11 @@ export const useAddPlanForm = ({
   const discardPlan = useCallback(
     async (planId: string, removeLocal: boolean) => {
       try {
-        await api(`/plans/${planId}`, { method: "DELETE" });
-        if (removeLocal) deletePlan(planId);
+        if (removeLocal) {
+          await deletePlan(planId);
+        } else {
+          await api(`/plans/${planId}`, { method: "DELETE" });
+        }
         console.log("Dismissed plan", planId);
       } catch (error) {
         const message = errorMessage(error, "Failed to delete plan");
@@ -111,13 +124,16 @@ export const useAddPlanForm = ({
   const handleSubmit = useCallback(async () => {
     const requestId = requestRef.current + 1;
     requestRef.current = requestId;
+    clearRevealTimer();
     const previousPlanId = pendingPlanIdRef.current;
     pendingPlanIdRef.current = null;
     keepPlanRef.current = false;
+    const startedAt = Date.now();
 
     try {
       setIsSubmitting(true);
       setCurrentView("loading");
+      console.log("Plan generation started", formData.goal);
 
       if (previousPlanId) {
         await discardPlan(previousPlanId, true);
@@ -145,20 +161,44 @@ export const useAddPlanForm = ({
       }
 
       const mapped = mapServerPlan(data);
-      saveExpandedPlan(mapped.plan, mapped.workouts);
       pendingPlanIdRef.current = mapped.plan.planId;
-      setGeneratedPlan(mapped.plan);
-      setCurrentView("review");
+
+      const reveal = () => {
+        revealTimerRef.current = null;
+        if (requestRef.current !== requestId) return;
+        saveExpandedPlan(mapped.plan, mapped.workouts);
+        setGeneratedPlan(mapped.plan);
+        setCurrentView("review");
+        setIsSubmitting(false);
+        console.log("Showing generated plan", mapped.plan.planId);
+      };
+
+      const remaining = PLAN_GENERATION_LOADING_MS - (Date.now() - startedAt);
+      if (remaining > 0) {
+        console.log(
+          "Plan ready, holding loading view",
+          mapped.plan.planId,
+          remaining,
+        );
+        revealTimerRef.current = setTimeout(reveal, remaining);
+        return;
+      }
+
+      console.log(
+        "Plan ready after loading window",
+        mapped.plan.planId,
+        Date.now() - startedAt,
+      );
+      reveal();
     } catch (error) {
       if (requestRef.current !== requestId) return;
       const message = errorMessage(error, "Failed to create plan");
       console.error(message, error);
       showErrorToast(message);
       setCurrentView("form");
-    } finally {
       setIsSubmitting(false);
     }
-  }, [discardPlan, formData, saveExpandedPlan]);
+  }, [clearRevealTimer, discardPlan, formData, saveExpandedPlan]);
 
   const handleFormCancel = useCallback(() => {
     onCancel?.();
@@ -166,6 +206,8 @@ export const useAddPlanForm = ({
 
   const handleClose = useCallback(() => {
     requestRef.current += 1;
+    clearRevealTimer();
+    setIsSubmitting(false);
     const planId = pendingPlanIdRef.current;
     const keep = keepPlanRef.current;
     pendingPlanIdRef.current = null;
@@ -173,9 +215,10 @@ export const useAddPlanForm = ({
     setCurrentView("form");
     setGeneratedPlan(null);
     if (planId && !keep) {
+      console.log("Plan generation dismissed", planId);
       void discardPlan(planId, true);
     }
-  }, [discardPlan]);
+  }, [clearRevealTimer, discardPlan]);
 
   const handleConfirmPlan = useCallback(() => {
     keepPlanRef.current = true;

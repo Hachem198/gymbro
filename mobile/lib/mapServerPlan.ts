@@ -1,4 +1,4 @@
-import type { Environment } from "@/lib/config/fitness";
+import { BodyPart, type Environment } from "@/lib/config/fitness";
 import type {
   FitnessPlanExercise,
   FitnessWeekSchedule,
@@ -10,6 +10,7 @@ import type {
 export type ServerPlanExercise = {
   id: string;
   name: string;
+  bodyPart: string | null;
 };
 
 export type ServerWorkoutExercise = {
@@ -56,6 +57,17 @@ const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
 function utcMidnight(date: string): number {
   return Date.parse(date + "T00:00:00Z");
+}
+
+const BODY_PART_VALUES = new Set<string>(Object.values(BodyPart));
+
+function exerciseBodyParts(bodyPart: string | null | undefined): BodyPart[] {
+  if (!bodyPart) return [];
+  if (!BODY_PART_VALUES.has(bodyPart)) {
+    console.error("Unknown exercise body part", bodyPart);
+    return [];
+  }
+  return [bodyPart as BodyPart];
 }
 
 function sessionType(type: string): FitnessWorkout["type"] {
@@ -146,7 +158,7 @@ export function mapServerPlan(server: ServerPlan): {
       exerciseId: exercise.id,
       name: exercise.name,
       gifUrl: "",
-      bodyParts: [],
+      bodyParts: exerciseBodyParts(exercise.bodyPart),
       targetMuscles: [],
       secondaryMuscles: [],
       equipments: [],

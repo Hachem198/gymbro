@@ -293,9 +293,9 @@ const ExerciseStatusList: React.FC<{
       </View>
     ) : (
       <View className="gap-2">
-        {exercises.map((item) => (
+        {exercises.map((item, index) => (
           <ExerciseStatusItem
-            key={item.detail.exerciseId}
+            key={`${item.detail.exerciseId}-${index}`}
             exercise={item.detail}
             status={item.status}
             statusLabel={statusLabels[item.status]}

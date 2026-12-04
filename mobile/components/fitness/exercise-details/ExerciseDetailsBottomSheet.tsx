@@ -323,7 +323,14 @@ export const ExerciseDetailsBottomSheet = forwardRef<
                       <ExerciseInfoRow
                         icon={Dumbbell}
                         label={t("gymbro.exerciseDetails.bodyParts")}
-                        value={exercise.bodyParts || []}
+                        value={(exercise.bodyParts || []).map((part) =>
+                          t(
+                            `gymbro.bodyParts.${part
+                              .replace(/[^a-z0-9]+/gi, "_")
+                              .toLowerCase()}`,
+                            part,
+                          ),
+                        )}
                       />
                     </View>
                     <ExerciseBodyDiagram exercise={exercise} />

@@ -241,6 +241,7 @@
     "welcome": {
       "title": "Welcome to Gymbro",
       "subtitle": "Let's get you started with your fitness journey",
+      "readyToTrain": "Ready to train",
       "startButton": "Get Started"
     },
     "gender": {
@@ -648,5 +649,16 @@
         "description": "No workouts recorded for this period"
       }
     }
+  },
+  "profile": {
+    "subtitle": "Your personal information",
+    "body": "Body",
+    "details": "Details",
+    "height": "Height",
+    "weight": "Weight",
+    "age": "Age",
+    "gender": "Gender",
+    "goal": "Goal",
+    "birthYear": "Year of birth"
   }
 }

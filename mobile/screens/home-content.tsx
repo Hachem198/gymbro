@@ -3,7 +3,7 @@ import type { PlanFormData } from "@/hooks/useAddPlanForm";
 import { useBottomSheetVisibility } from "@/lib/store/useBottomSheetVisibility";
 import Dumbbell from "lucide-react-native/dist/esm/icons/dumbbell";
 import Home from "lucide-react-native/dist/esm/icons/house";
-import Plus from "lucide-react-native/dist/esm/icons/plus";
+// import Plus from "lucide-react-native/dist/esm/icons/plus";
 import Sparkles from "lucide-react-native/dist/esm/icons/sparkles";
 import Trophy from "lucide-react-native/dist/esm/icons/trophy";
 import BarChart3 from "lucide-react-native/dist/esm/icons/chart-column";
@@ -34,7 +34,7 @@ type RouteKey =
   | "profile";
 
 const HIDDEN_TAB_KEYS = new Set<RouteKey>(["challenges", "stats"]);
-const SHOW_ADD_WORKOUT_BUTTON = false;
+// const SHOW_ADD_WORKOUT_BUTTON = true;
 
 interface TabBarProps {
   navigationState: {
@@ -55,7 +55,7 @@ interface TabBarPropsWithAddWorkout extends TabBarProps {
 const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
   navigationState,
   onIndexChange,
-  onAddWorkoutPress,
+  // onAddWorkoutPress,
 }) => {
   const insets = useSafeAreaInsets();
   const colors = useThemeColors();
@@ -108,6 +108,7 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
             </TouchableOpacity>
           );
         })}
+        {/* Create your own workout
         {SHOW_ADD_WORKOUT_BUTTON ? (
           <TouchableOpacity
             className="w-10 items-center justify-center rounded-full p-2"
@@ -116,6 +117,7 @@ const TabBar: React.FC<TabBarPropsWithAddWorkout> = ({
             <Plus size={24} color={colors.gymbro.mutedForeground} />
           </TouchableOpacity>
         ) : null}
+        */}
       </View>
     </View>
   );
@@ -130,16 +132,10 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
   const { showOnboarding } = useGymbroContext();
 
   const [index, setIndex] = useState(0);
-  const [shouldDefaultToManual, setShouldDefaultToManual] = useState(false);
   const addWorkoutBottomSheetRef = useRef<BottomSheet>(null);
   const addPlanBottomSheetRef = useRef<BottomSheet>(null);
 
   const handleAddWorkoutPress = React.useCallback(() => {
-    addWorkoutBottomSheetRef.current?.snapToIndex(0);
-  }, []);
-
-  const handleAddWorkoutFromExerciseCompletion = React.useCallback(() => {
-    setShouldDefaultToManual(true);
     addWorkoutBottomSheetRef.current?.snapToIndex(0);
   }, []);
 
@@ -213,9 +209,7 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
       switch (route.key) {
         case "dailyPlan":
           return (
-            <DailyPlanTab
-              onExerciseCompleted={handleAddWorkoutFromExerciseCompletion}
-            />
+            <DailyPlanTab />
           );
         case "overview":
           return <OverviewTab onNavigateToTab={setIndex} />;
@@ -223,10 +217,7 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
           return <ChallengesTab />;
         case "plans":
           return (
-            <PlansTab
-              onGeneratePlanPress={handleAddPlanPress}
-              onExerciseCompleted={handleAddWorkoutFromExerciseCompletion}
-            />
+            <PlansTab onGeneratePlanPress={handleAddPlanPress} />
           );
         case "stats":
           return <StatsTab />;
@@ -236,7 +227,7 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
           return null;
       }
     },
-    [handleAddWorkoutFromExerciseCompletion, handleAddPlanPress, onLogout],
+    [handleAddPlanPress, onLogout],
   );
 
   if (showOnboarding) {
@@ -270,9 +261,6 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
       <AddWorkoutBottomSheet
         bottomSheetRef={addWorkoutBottomSheetRef}
         onManualPress={handleManualPress}
-        defaultToManual={shouldDefaultToManual}
-        fromCompletedExercise={shouldDefaultToManual}
-        onClose={() => setShouldDefaultToManual(false)}
       />
 
       <AddPlanBottomSheet

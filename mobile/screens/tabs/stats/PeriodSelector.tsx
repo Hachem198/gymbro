@@ -29,7 +29,7 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
   onDateChange,
 }) => {
   const colors = useThemeColors();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const datePickerRef = React.useRef<DatePickerBottomSheetRef>(null);
 
   const { value: dateFormat } = useStoredValue<DateFormat>(
@@ -67,11 +67,13 @@ export const PeriodSelector: React.FC<PeriodSelectorProps> = ({
       }
 
       case "monthly": {
-        // Use locale-aware month formatting
-        return date.toLocaleDateString(undefined, {
+        const locale = i18n.language || "en";
+        const label = date.toLocaleDateString(locale, {
           month: "long",
           year: "numeric",
         });
+        console.log("Stats period month", { locale, label });
+        return label;
       }
 
       default:

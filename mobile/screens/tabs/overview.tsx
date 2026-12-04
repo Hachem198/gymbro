@@ -18,7 +18,8 @@ import {
   StatCard,
   ChallengeProgress,
   UpcomingWorkout,
-  SuggestedMeal,
+  // MVP: nutrition hidden
+  // SuggestedMeal,
 } from "../../components/fitness";
 
 interface OverviewTabProps {
@@ -32,8 +33,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
     const {
       statsWithChallenges,
       upcomingWorkouts,
-      suggestedMeals,
-      dailyCaloriesTarget,
+      // MVP: nutrition hidden
+      // suggestedMeals,
+      // dailyCaloriesTarget,
       isLoading,
     } = useGymbroContext();
     const todayStats = statsWithChallenges?.todayStats;
@@ -268,7 +270,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
             </View>
           )}
 
-          {/* Suggested Meals */}
+          {/* MVP: nutrition hidden
           {suggestedMeals && suggestedMeals.length > 0 && (
             <View className="mb-6">
               <View className="mb-4 flex-row items-center justify-between">
@@ -307,12 +309,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
               ))}
             </View>
           )}
+          */}
 
           {/* Empty State */}
           {!todayStats &&
             !activeChallenges.length &&
-            !formattedUpcomingWorkouts.length &&
-            !suggestedMeals?.length && (
+            !formattedUpcomingWorkouts.length && (
               <View className="flex-1 items-center justify-center py-12">
                 <Calendar
                   size={48}

@@ -46,7 +46,7 @@ const MET_BY_ACTIVITY: Record<Activity, number> = {
   [Activity.PILATES]: 3,
 };
 
-function getMetForActivity(activity?: Activity): number {
+export function getMetForActivity(activity?: Activity): number {
   if (!activity) return 0;
   return MET_BY_ACTIVITY[activity] ?? 0;
 }
@@ -55,7 +55,7 @@ function getMetForActivity(activity?: Activity): number {
 // Only compute for activities that involve stepping motions
 // Heuristic: per-step length ≈ 0.413 (male) / 0.415 (female) * height
 // If no height, use 0.72 m per step baseline
-function estimateStepsFromDistance(
+export function estimateStepsFromDistance(
   activity?: Activity,
   distanceKm?: number,
   anthropo?: UserAnthropometrics,

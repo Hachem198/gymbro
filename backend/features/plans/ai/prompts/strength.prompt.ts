@@ -6,5 +6,6 @@ Design the requested number of strength sessions for this user.
 - Every session has type "strength".
 - 4 to 6 exercises per session. "sets" and "reps" (one number per set) are required.
 - Use short, standard exercise names (e.g. "Push-Up", "Dumbbell Row"), no extra words in the name.
+- Set "bodyPart" to exactly one of: arms, chest, neck, shoulders, waist, upper legs, lower legs, back, full body.
 - Beginners: fewer sets, higher reps. Advanced: more sets, lower reps.
 - Short answer: no explanations, only the JSON object.`;

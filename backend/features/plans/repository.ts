@@ -3,6 +3,7 @@
  * No Express types in this file.
  */
 import { prisma } from "../../db/client";
+import { logger } from "../../utils/logger";
 import type { DatedSession } from "./expandToDates";
 import type { PlanRequest, WeeklyPlan } from "./schemas";
 import { toExerciseId } from "./slug";
@@ -15,7 +16,7 @@ const workoutInclude = {
   exercises: {
     orderBy: { position: "asc" as const },
     include: {
-      exercise: { select: { id: true, name: true } },
+      exercise: { select: { id: true, name: true, bodyPart: true } },
     },
   },
 };
@@ -26,18 +27,28 @@ export async function insertPlan(input: {
   weekly: WeeklyPlan;
   workouts: DatedSession[];
 }) {
-  const names = new Map<string, string>();
+  const names = new Map<string, { name: string; bodyPart: string }>();
   for (const session of input.weekly.sessions) {
     for (const exercise of session.exercises) {
       const id = toExerciseId(exercise.name);
       if (!id) {
         throw new Error(`exercise name cannot be slugged: ${exercise.name}`);
       }
-      if (!names.has(id)) {
-        names.set(id, exercise.name);
+      const existing = names.get(id);
+      if (!existing) {
+        names.set(id, { name: exercise.name, bodyPart: exercise.bodyPart });
+      } else if (existing.bodyPart !== exercise.bodyPart) {
+        logger.info(
+          `exercise ${id} keeps body part ${existing.bodyPart}, ignored ${exercise.bodyPart}`,
+        );
       }
     }
   }
+  logger.info(
+    `upserting ${names.size} exercises for user ${input.userId}: ${[...names.entries()]
+      .map(([id, exercise]) => `${id}=${exercise.bodyPart}`)
+      .join(", ")}`,
+  );
 
   return prisma.$transaction(async (tx) => {
     const plan = await tx.plan.create({
@@ -56,17 +67,17 @@ export async function insertPlan(input: {
       },
     });
 
-    for (const [id, name] of names) {
+    for (const [id, exercise] of names) {
       await tx.exercise.upsert({
         where: { id },
         create: {
           id,
-          name,
+          name: exercise.name,
           gifUrl: null,
-          bodyPart: null,
+          bodyPart: exercise.bodyPart,
           equipment: null,
         },
-        update: {},
+        update: { bodyPart: exercise.bodyPart },
       });
     }
 

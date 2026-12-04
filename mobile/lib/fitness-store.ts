@@ -1,30 +1,23 @@
 import { create } from "zustand";
-import {
-  ACTIVITIES,
-  Activity,
-  BodyPart,
-  Equipment,
-  Environment,
-  Goal,
-  Level,
-  Muscle,
-} from "@/lib/config/fitness";
+import { ACTIVITIES, Activity } from "@/lib/config/fitness";
 import type {
   GymbroPlan,
   GymbroScheduleWorkout,
   FitnessChallenge,
-  FitnessNutritionPlan,
-  FitnessPlanExercise,
   FitnessStats,
   FitnessStatsWithChallenges,
   FitnessUserProfile,
-  FitnessWeekSchedule,
   PlanGeneratorAgentResult,
 } from "@/lib/types/fitness";
 import type { WorkoutFormData } from "./types/workout";
 import { api } from "./api";
 import { mapWorkoutDetail, type ServerWorkoutDetail } from "./mapServerPlan";
 import { showErrorToast } from "./toast";
+import type { UserAnthropometrics } from "../utils/computeDerivedWorkoutMetrics";
+import {
+  classifyExercise,
+  estimateExerciseMetrics,
+} from "../utils/planExerciseMetrics";
 
 const USER_ID = "local-user";
 
@@ -69,7 +62,7 @@ type FitnessState = {
   createChallenge: (input: ChallengeInput) => string;
   updateChallenge: (id: string, input: ChallengeInput) => void;
   deleteChallenge: (id: string) => void;
-  deletePlan: (planId: string) => void;
+  deletePlan: (planId: string) => Promise<void>;
   togglePlanWorkoutExercise: (planWorkoutId: string, exerciseId: string) => void;
   setExerciseCompleted: (
     planWorkoutId: string,
@@ -78,7 +71,6 @@ type FitnessState = {
   ) => Promise<void>;
   setWorkoutCompleted: (planWorkoutId: string, completed: boolean) => Promise<void>;
   moveWorkout: (planWorkoutId: string, date: string) => Promise<void>;
-  commitGeneratedPlan: (draft: LocalPlanDraft) => void;
   saveExpandedPlan: (plan: GymbroPlan, workouts: GymbroScheduleWorkout[]) => void;
   replacePlans: (plans: GymbroPlan[], workouts: GymbroScheduleWorkout[]) => void;
 };
@@ -241,6 +233,101 @@ export const computeStats = (
   return stats;
 };
 
+const addCredit = (stats: FitnessStats, credit: FitnessStats): void => {
+  stats.minutes += credit.minutes;
+  stats.durationMin += credit.durationMin;
+  stats.caloriesBurned += credit.caloriesBurned;
+  stats.distanceKm += credit.distanceKm;
+  stats.steps += credit.steps;
+  stats.workouts += credit.workouts;
+};
+
+export const creditPlanWorkout = (
+  workout: GymbroScheduleWorkout,
+  anthropo?: UserAnthropometrics,
+): FitnessStats => {
+  const stats = emptyStats();
+  const total = workout.exercisesIds.length;
+  if (total === 0) {
+    console.error("Plan workout has no exercises, credit skipped", {
+      workoutId: workout._id,
+    });
+    return stats;
+  }
+
+  const completed = workout.exercisesIds.filter(
+    (exercise) => exercise.isCompleted,
+  ).length;
+  const sessionFinished = workout.completed === true || completed === total;
+  if (completed === 0 && !sessionFinished) return stats;
+
+  const minutesPerExercise = workout.durationMin / total;
+  let durationMin = 0;
+  let caloriesBurned = 0;
+  let distanceKm = 0;
+  let steps = 0;
+  const kinds: string[] = [];
+  let credited = 0;
+
+  for (const exercise of workout.exercisesIds) {
+    if (!exercise.isCompleted && !workout.completed) continue;
+    credited += 1;
+    const kind = classifyExercise(exercise.exerciseId, workout.type);
+    const metrics = estimateExerciseMetrics(kind, minutesPerExercise, anthropo);
+    durationMin += metrics.durationMin;
+    caloriesBurned += metrics.caloriesBurned;
+    distanceKm += metrics.distanceKm;
+    steps += metrics.steps;
+    kinds.push(`${exercise.exerciseId}:${kind}`);
+  }
+
+  if (typeof workout.targetKm === "number" && workout.targetKm > 0) {
+    distanceKm = workout.targetKm * (credited / total);
+  }
+
+  stats.minutes = Math.round(durationMin);
+  stats.durationMin = Math.round(durationMin);
+  stats.caloriesBurned = Math.round(caloriesBurned);
+  stats.distanceKm = distanceKm;
+  stats.steps = Math.round(steps);
+  stats.workouts = sessionFinished ? 1 : 0;
+
+  console.log("Credited plan workout", {
+    workoutId: workout._id,
+    credited,
+    total,
+    kinds,
+    durationMin: stats.durationMin,
+    caloriesBurned: stats.caloriesBurned,
+    distanceKm,
+    steps: stats.steps,
+    workouts: stats.workouts,
+  });
+  return stats;
+};
+
+const statsForBounds = (
+  loggedWorkouts: LoggedWorkout[],
+  planWorkouts: GymbroScheduleWorkout[],
+  start: number,
+  end: number,
+  anthropo: UserAnthropometrics | undefined,
+  creditCache: Map<string, FitnessStats>,
+): FitnessStats => {
+  const stats = computeStats(loggedWorkouts, start, end);
+  for (const workout of planWorkouts) {
+    if (workout.date < start || workout.date >= end) continue;
+    let credit = creditCache.get(workout._id);
+    if (!credit) {
+      credit = creditPlanWorkout(workout, anthropo);
+      creditCache.set(workout._id, credit);
+    }
+    addCredit(stats, credit);
+  }
+  stats.distanceKm = Math.round(stats.distanceKm * 100) / 100;
+  return stats;
+};
+
 const challengeCurrent = (
   challenge: FitnessChallenge,
   stats: FitnessStats,
@@ -272,21 +359,52 @@ const challengeCurrent = (
 export const deriveStatsWithChallenges = (
   challenges: FitnessChallenge[],
   loggedWorkouts: LoggedWorkout[],
+  planWorkouts: GymbroScheduleWorkout[] = [],
+  anthropo?: UserAnthropometrics,
   now = Date.now(),
 ): FitnessStatsWithChallenges => {
   const today = periodBounds("daily", now);
   const week = periodBounds("weekly", now);
   const month = periodBounds("monthly", now);
-  const todayStats = computeStats(loggedWorkouts, today.start, today.end);
-  const weeklyStats = computeStats(loggedWorkouts, week.start, week.end);
-  const monthlyStats = computeStats(loggedWorkouts, month.start, month.end);
+  const creditCache = new Map<string, FitnessStats>();
+  const todayStats = statsForBounds(
+    loggedWorkouts,
+    planWorkouts,
+    today.start,
+    today.end,
+    anthropo,
+    creditCache,
+  );
+  const weeklyStats = statsForBounds(
+    loggedWorkouts,
+    planWorkouts,
+    week.start,
+    week.end,
+    anthropo,
+    creditCache,
+  );
+  const monthlyStats = statsForBounds(
+    loggedWorkouts,
+    planWorkouts,
+    month.start,
+    month.end,
+    anthropo,
+    creditCache,
+  );
 
   const withProgress = challenges.map((challenge) => {
     const bounds = periodBounds(challenge.period, now);
     const periodWorkouts = loggedWorkouts.filter(
       (workout) => workout.date >= bounds.start && workout.date < bounds.end,
     );
-    const stats = computeStats(loggedWorkouts, bounds.start, bounds.end);
+    const stats = statsForBounds(
+      loggedWorkouts,
+      planWorkouts,
+      bounds.start,
+      bounds.end,
+      anthropo,
+      creditCache,
+    );
     const current = challengeCurrent(challenge, stats, periodWorkouts);
     const percentage =
       challenge.targetNumber > 0
@@ -308,277 +426,6 @@ export const deriveStatsWithChallenges = (
   };
 };
 
-const FIXTURE_EXERCISES: FitnessPlanExercise[] = [
-  {
-    exerciseId: "ex_pushup",
-    name: "Push-up",
-    bodyParts: [BodyPart.CHEST, BodyPart.ARMS],
-    targetMuscles: [Muscle.PECTORALS, Muscle.TRICEPS],
-    secondaryMuscles: [Muscle.ABS],
-    gifUrl: "",
-    sets: 3,
-    reps: [10, 10, 8],
-    equipments: [Equipment.BODY_WEIGHT],
-    restTime: 60,
-    instructions: [
-      "Keep a straight line from head to heels.",
-      "Lower until your chest is just above the floor.",
-    ],
-  },
-  {
-    exerciseId: "ex_squat",
-    name: "Bodyweight squat",
-    bodyParts: [BodyPart.UPPER_LEGS],
-    targetMuscles: [Muscle.QUADS, Muscle.GLUTES],
-    secondaryMuscles: [Muscle.HAMSTRINGS],
-    gifUrl: "",
-    sets: 3,
-    reps: [12, 12, 10],
-    equipments: [Equipment.BODY_WEIGHT],
-    restTime: 60,
-    instructions: [
-      "Sit back and down, knees tracking over the toes.",
-      "Drive through the heels to stand.",
-    ],
-  },
-  {
-    exerciseId: "ex_row",
-    name: "Inverted row",
-    bodyParts: [BodyPart.BACK],
-    targetMuscles: [Muscle.LATS, Muscle.UPPER_BACK],
-    secondaryMuscles: [Muscle.BICEPS],
-    gifUrl: "",
-    sets: 3,
-    reps: [8, 8, 8],
-    equipments: [Equipment.BODY_WEIGHT],
-    restTime: 75,
-    instructions: [
-      "Pull your chest toward the bar.",
-      "Squeeze the shoulder blades at the top.",
-    ],
-  },
-];
-
-const FIXTURE_NUTRITION: FitnessNutritionPlan = {
-  proteinsPerDay: 140,
-  carbohydratesPerDay: 200,
-  fatsPerDay: 60,
-  caloriesPerDay: 2200,
-  meals: [
-    {
-      name: "Breakfast",
-      foods: [
-        { name: "Oats", quantity: 80, unit: "g" },
-        { name: "Greek yogurt", quantity: 150, unit: "g" },
-      ],
-    },
-    {
-      name: "Lunch",
-      foods: [
-        { name: "Chicken breast", quantity: 150, unit: "g" },
-        { name: "Rice", quantity: 150, unit: "g" },
-      ],
-    },
-    {
-      name: "Dinner",
-      foods: [
-        { name: "Salmon", quantity: 140, unit: "g" },
-        { name: "Vegetables", quantity: 200, unit: "g" },
-      ],
-    },
-  ],
-  notes: "Sample day. Adjust portions to how you feel.",
-};
-
-const formatDateKey = (date: Date): string => {
-  const year = date.getFullYear();
-  const month = `${date.getMonth() + 1}`.padStart(2, "0");
-  const day = `${date.getDate()}`.padStart(2, "0");
-  return `${year}-${month}-${day}`;
-};
-
-export const buildLocalPlan = (input: {
-  goal: Goal | string;
-  level?: Level | string;
-  environments?: Environment[];
-  sessionsPerWeek?: string;
-  duration?: string;
-  language?: string;
-}): LocalPlanDraft => {
-  const sessions = Math.min(
-    6,
-    Math.max(2, input.sessionsPerWeek ? parseInt(input.sessionsPerWeek, 10) || 3 : 3),
-  );
-  const today = new Date();
-  const preferredDays = [1, 3, 5, 2, 4, 6];
-  const days = new Set<number>([today.getDay()]);
-  for (const day of preferredDays) {
-    if (days.size >= sessions) break;
-    days.add(day);
-  }
-  const weeklySchedules: FitnessWeekSchedule[] = [...days]
-    .sort((a, b) => a - b)
-    .map((dayInWeek) => ({
-      dayInWeek,
-      workouts: [
-        {
-          workoutId: `session_${dayInWeek}`,
-          type: "strength" as const,
-          name: "Full body session",
-          durationMin: 45,
-          exercisesIds: FIXTURE_EXERCISES.map((exercise) => exercise.exerciseId),
-        },
-      ],
-    }));
-
-  const weeks = Math.min(
-    12,
-    Math.max(1, input.duration ? parseInt(input.duration, 10) || 4 : 4),
-  );
-
-  return {
-    planId: createId("plan"),
-    name: "Local training plan",
-    goal: String(input.goal),
-    level: String(input.level ?? Level.INTERMEDIATE),
-    environments: input.environments,
-    language: input.language ?? "en",
-    planDurationInWeeks: weeks,
-    planStartDate: formatDateKey(today),
-    sessionsPerWeek: sessions,
-    nutritionPlan: FIXTURE_NUTRITION,
-    weeklySchedules,
-    exercises: FIXTURE_EXERCISES,
-  };
-};
-
-const expandDraftToWorkouts = (
-  draft: LocalPlanDraft,
-): GymbroScheduleWorkout[] => {
-  const start = new Date(`${draft.planStartDate}T00:00:00`);
-  const workouts: GymbroScheduleWorkout[] = [];
-  const now = Date.now();
-
-  for (let week = 0; week < draft.planDurationInWeeks; week += 1) {
-    for (const day of draft.weeklySchedules) {
-      for (const workout of day.workouts) {
-        const date = new Date(start);
-        let delta = day.dayInWeek - start.getDay();
-        if (delta < 0) delta += 7;
-        date.setDate(start.getDate() + delta + week * 7);
-        date.setHours(8, 0, 0, 0);
-        workouts.push({
-          _id: createId("plan_workout"),
-          userId: USER_ID,
-          planId: draft.planId,
-          date: date.getTime(),
-          type: workout.type,
-          name: workout.name,
-          durationMin: workout.durationMin,
-          targetKm: workout.targetKm,
-          exercisesIds: workout.exercisesIds.map((exerciseId) => ({
-            exerciseId,
-            isCompleted: false,
-          })),
-          notes: workout.notes,
-          completed: false,
-          createdAt: now,
-          updatedAt: now,
-        });
-      }
-    }
-  }
-
-  return workouts;
-};
-
-const draftToPlan = (draft: LocalPlanDraft): GymbroPlan => {
-  const now = Date.now();
-  return {
-    _id: draft.planId,
-    userId: USER_ID,
-    name: draft.name,
-    goal: draft.goal,
-    level: draft.level,
-    environments: draft.environments,
-    language: draft.language,
-    planDurationInWeeks: draft.planDurationInWeeks,
-    planStartDate: draft.planStartDate,
-    sessionsPerWeek: draft.sessionsPerWeek,
-    nutritionPlan: draft.nutritionPlan,
-    exercises: draft.exercises,
-    createdAt: now,
-    updatedAt: now,
-  };
-};
-
-const seedLoggedWorkouts = (): LoggedWorkout[] => {
-  const today = startOfLocalDay(new Date());
-  const yesterday = addDays(today, -1);
-  const now = Date.now();
-  return [
-    {
-      _id: createId("workout"),
-      _creationTime: now,
-      userId: USER_ID,
-      date: today + 7 * 60 * 60 * 1000,
-      activityType: Activity.STRENGTH,
-      environment: Environment.HOME,
-      equipments: Equipment.BODY_WEIGHT,
-      durationMin: 40,
-      caloriesBurned: 280,
-      steps: 4200,
-      notes: "Morning strength session",
-      createdAt: now,
-    },
-    {
-      _id: createId("workout"),
-      _creationTime: now,
-      userId: USER_ID,
-      date: yesterday + 18 * 60 * 60 * 1000,
-      activityType: Activity.RUNNING,
-      environment: Environment.OUTDOOR,
-      durationMin: 30,
-      distanceKm: 5,
-      caloriesBurned: 320,
-      steps: 6500,
-      averagePace: 6,
-      createdAt: now,
-    },
-  ];
-};
-
-const seedDemoData = (): Pick<
-  FitnessState,
-  "plans" | "planWorkouts" | "loggedWorkouts" | "challenges"
-> => {
-  const draft = buildLocalPlan({
-    goal: Goal.MUSCLE_GAIN_STRENGTH,
-    level: Level.INTERMEDIATE,
-    environments: [Environment.HOME],
-    sessionsPerWeek: "3",
-    duration: "4",
-  });
-  const now = Date.now();
-  return {
-    plans: [draftToPlan(draft)],
-    planWorkouts: expandDraftToWorkouts(draft),
-    loggedWorkouts: seedLoggedWorkouts(),
-    challenges: [
-      {
-        _id: createId("challenge"),
-        userId: USER_ID,
-        period: "weekly",
-        type: "workouts",
-        targetNumber: 4,
-        active: true,
-        createdAt: now,
-        updatedAt: now,
-      },
-    ],
-  };
-};
-
 export const useFitnessStore = create<FitnessState>((set, get) => ({
   profile: null,
   plans: [],
@@ -596,13 +443,8 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
-    const shouldSeed = get().plans.length === 0;
-    const seeded = shouldSeed ? seedDemoData() : {};
-    set({ profile, ...seeded });
-    console.log("Profile saved", {
-      profileId: profile._id,
-      seeded: shouldSeed,
-    });
+    set({ profile });
+    console.log("Profile saved", { profileId: profile._id });
     return profile._id;
   },
 
@@ -655,7 +497,14 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
     console.log("Challenge deleted", id);
   },
 
-  deletePlan: (planId) => {
+  deletePlan: async (planId) => {
+    console.log("Deleting plan", planId);
+    try {
+      await api(`/plans/${planId}`, { method: "DELETE" });
+    } catch (error) {
+      console.error("Failed to delete plan", planId, error);
+      throw error;
+    }
     set((state) => ({
       plans: state.plans.filter((plan) => plan._id !== planId),
       planWorkouts: state.planWorkouts.filter(
@@ -731,7 +580,7 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
       },
     );
   },
-    moveWorkout: async (planWorkoutId, date) => {
+  moveWorkout: async (planWorkoutId, date) => {
     const previous = get().planWorkouts;
     console.log("Moving workout", { planWorkoutId, date });
     await patchWorkout(
@@ -772,20 +621,6 @@ export const useFitnessStore = create<FitnessState>((set, get) => ({
       }),
     }));
     console.log("Toggled exercise", { planWorkoutId, exerciseId });
-  },
-
-  commitGeneratedPlan: (draft) => {
-    if (get().plans.some((plan) => plan._id === draft.planId)) {
-      console.log("Plan already saved", draft.planId);
-      return;
-    }
-    const plan = draftToPlan(draft);
-    const workouts = expandDraftToWorkouts(draft);
-    set((state) => ({
-      plans: [plan, ...state.plans],
-      planWorkouts: [...workouts, ...state.planWorkouts],
-    }));
-    console.log("Local plan saved", { planId: plan._id, name: plan.name });
   },
 
   saveExpandedPlan: (plan, workouts) => {

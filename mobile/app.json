@@ -8,7 +8,11 @@
     "newArchEnabled": true,
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.gymbro.app"
+      "bundleIdentifier": "com.gymbro.app",
+      "infoPlist": {
+        "CFBundleLocalizations": ["en", "fr"],
+        "CFBundleDevelopmentRegion": "en"
+      }
     },
     "android": {
       "package": "com.gymbro.app"
