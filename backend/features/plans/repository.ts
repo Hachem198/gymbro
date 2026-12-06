@@ -3,10 +3,22 @@
  * No Express types in this file.
  */
 import { prisma } from "../../db/client";
+import type { Prisma } from "../../generated/prisma/client";
 import { logger } from "../../utils/logger";
 import type { DatedSession } from "./expandToDates";
-import type { PlanRequest, WeeklyPlan } from "./schemas";
+import type { PlanSpec, WeeklyPlan } from "./schemas";
 import { toExerciseId } from "./slug";
+
+type Tx = Prisma.TransactionClient;
+
+export type PlanInsert = {
+  userId: number;
+  request: PlanSpec;
+  weekly: WeeklyPlan;
+  workouts: DatedSession[];
+  previousPlanId?: number;
+  profileSnapshot?: Prisma.InputJsonValue;
+};
 
 function utcMidnight(isoDate: string): Date {
   return new Date(`${isoDate}T00:00:00.000Z`);
@@ -21,12 +33,11 @@ const workoutInclude = {
   },
 };
 
-export async function insertPlan(input: {
-  userId: number;
-  request: PlanRequest;
-  weekly: WeeklyPlan;
-  workouts: DatedSession[];
-}) {
+export async function insertPlan(input: PlanInsert) {
+  return prisma.$transaction((tx) => insertPlanTx(tx, input));
+}
+
+async function insertPlanTx(tx: Tx, input: PlanInsert) {
   const names = new Map<string, { name: string; bodyPart: string }>();
   for (const session of input.weekly.sessions) {
     for (const exercise of session.exercises) {
@@ -50,64 +61,95 @@ export async function insertPlan(input: {
       .join(", ")}`,
   );
 
-  return prisma.$transaction(async (tx) => {
-    const plan = await tx.plan.create({
+  const plan = await tx.plan.create({
+    data: {
+      userId: input.userId,
+      name: input.weekly.name,
+      goal: input.request.goal,
+      level: input.request.level,
+      durationInWeeks: input.request.durationInWeeks,
+      startDate: utcMidnight(input.request.startDate),
+      sessionsPerWeek: input.request.sessionsPerWeek,
+      environments: input.request.environments,
+      bodyParts: input.request.bodyParts,
+      equipment: input.request.equipment,
+      notes: input.request.notes ?? null,
+      previousPlanId: input.previousPlanId ?? null,
+      profileSnapshot: input.profileSnapshot,
+    },
+  });
+
+  for (const [id, exercise] of names) {
+    await tx.exercise.upsert({
+      where: { id },
+      create: {
+        id,
+        name: exercise.name,
+        gifUrl: null,
+        bodyPart: exercise.bodyPart,
+        equipment: null,
+      },
+      update: { bodyPart: exercise.bodyPart },
+    });
+  }
+
+  const workouts = [];
+  for (const workout of input.workouts) {
+    const created = await tx.planWorkout.create({
       data: {
-        userId: input.userId,
-        name: input.weekly.name,
-        goal: input.request.goal,
-        level: input.request.level,
-        durationInWeeks: input.request.durationInWeeks,
-        startDate: utcMidnight(input.request.startDate),
-        sessionsPerWeek: input.request.sessionsPerWeek,
-        environments: input.request.environments,
-        bodyParts: input.request.bodyParts,
-        equipment: input.request.equipment,
-        notes: input.request.notes ?? null,
+        planId: plan.id,
+        date: utcMidnight(workout.date),
+        type: workout.type,
+        name: workout.name,
+        durationMin: workout.durationMin,
+        completed: false,
+        exercises: {
+          create: workout.exercises.map((exercise, index) => ({
+            exerciseId: toExerciseId(exercise.name),
+            position: index,
+            sets: exercise.sets,
+            reps: exercise.reps ?? [],
+            notes: exercise.notes,
+            isCompleted: false,
+          })),
+        },
+      },
+      include: workoutInclude,
+    });
+    workouts.push(created);
+  }
+
+  return { plan, workouts };
+}
+
+export async function replacePlan(input: {
+  userId: number;
+  oldPlanId: number;
+  today: string;
+  next: PlanInsert;
+}) {
+  return prisma.$transaction(async (tx) => {
+    const marked = await tx.plan.updateMany({
+      where: { id: input.oldPlanId, userId: input.userId, status: "active" },
+      data: { status: "replaced" },
+    });
+    if (marked.count === 0) return null;
+
+    const trimmed = await tx.planWorkout.deleteMany({
+      where: {
+        planId: input.oldPlanId,
+        date: { gte: utcMidnight(input.today) },
+        completed: false,
+        exercises: {
+          none: {
+            OR: [{ isCompleted: true }, { performedReps: { isEmpty: false } }],
+          },
+        },
       },
     });
 
-    for (const [id, exercise] of names) {
-      await tx.exercise.upsert({
-        where: { id },
-        create: {
-          id,
-          name: exercise.name,
-          gifUrl: null,
-          bodyPart: exercise.bodyPart,
-          equipment: null,
-        },
-        update: { bodyPart: exercise.bodyPart },
-      });
-    }
-
-    const workouts = [];
-    for (const workout of input.workouts) {
-      const created = await tx.planWorkout.create({
-        data: {
-          planId: plan.id,
-          date: utcMidnight(workout.date),
-          type: workout.type,
-          name: workout.name,
-          durationMin: workout.durationMin,
-          completed: false,
-          exercises: {
-            create: workout.exercises.map((exercise, index) => ({
-              exerciseId: toExerciseId(exercise.name),
-              position: index,
-              sets: exercise.sets,
-              reps: exercise.reps ?? [],
-              notes: exercise.notes,
-              isCompleted: false,
-            })),
-          },
-        },
-        include: workoutInclude,
-      });
-      workouts.push(created);
-    }
-
-    return { plan, workouts };
+    const created = await insertPlanTx(tx, input.next);
+    return { trimmed: trimmed.count, ...created };
   });
 }
 
@@ -115,6 +157,9 @@ export async function listPlansByUser(userId: number) {
   return prisma.plan.findMany({
     where: { userId },
     orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    include: {
+      workouts: { select: { date: true }, orderBy: { date: "desc" }, take: 1 },
+    },
   });
 }
 

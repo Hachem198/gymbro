@@ -27,6 +27,14 @@ export async function findProfileByUserId(
   return record ? toProfile(record) : null;
 }
 
+export async function updateProfileByUserId(
+  userId: number,
+  data: Partial<ProfileData>,
+): Promise<Profile> {
+  const record = await prisma.profile.update({ where: { userId }, data });
+  return toProfile(record);
+}
+
 export async function upsertProfile(
   userId: number,
   data: ProfileData,

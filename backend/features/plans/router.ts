@@ -9,6 +9,7 @@ import {
   deleteMyPlan,
   getMyPlan,
   listMyPlans,
+  regenerateMyPlan,
 } from "./controller";
 
 export const plansRouter = Router();
@@ -17,4 +18,5 @@ plansRouter.use(authenticate);
 plansRouter.get("/", asyncHandler(listMyPlans));
 plansRouter.post("/", asyncHandler(createMyPlan));
 plansRouter.get("/:id", asyncHandler(getMyPlan));
+plansRouter.post("/:id/regenerate", asyncHandler(regenerateMyPlan));
 plansRouter.delete("/:id", asyncHandler(deleteMyPlan));

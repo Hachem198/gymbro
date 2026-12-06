@@ -5,8 +5,19 @@ import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
 import { sendSuccess } from "../../utils/respond";
 import { parseBody } from "../auth/schemas";
-import { createGoalSchema, progressSchema } from "./schemas";
-import { createGoal, listGoals, removeGoal, updateProgress } from "./service";
+import {
+  createGoalSchema,
+  progressSchema,
+  todayQuerySchema,
+  updateGoalSchema,
+} from "./schemas";
+import {
+  createGoal,
+  editGoal,
+  listGoals,
+  removeGoal,
+  updateProgress,
+} from "./service";
 
 function currentUserId(req: Request): number {
   if (!req.user) {
@@ -24,12 +35,20 @@ function goalId(req: Request): number {
 }
 
 export async function listMyGoals(req: Request, res: Response): Promise<void> {
-  sendSuccess(res, await listGoals(currentUserId(req)));
+  const { today } = parseBody(todayQuerySchema, req.query);
+  sendSuccess(res, await listGoals(currentUserId(req), today));
 }
 
 export async function createMyGoal(req: Request, res: Response): Promise<void> {
   const input = parseBody(createGoalSchema, req.body);
-  sendSuccess(res, await createGoal(currentUserId(req), input), 201);
+  const { today } = parseBody(todayQuerySchema, req.query);
+  sendSuccess(res, await createGoal(currentUserId(req), input, today), 201);
+}
+
+export async function updateMyGoal(req: Request, res: Response): Promise<void> {
+  const input = parseBody(updateGoalSchema, req.body);
+  const { today } = parseBody(todayQuerySchema, req.query);
+  sendSuccess(res, await editGoal(currentUserId(req), goalId(req), input, today));
 }
 
 export async function updateMyGoalProgress(
@@ -37,9 +56,10 @@ export async function updateMyGoalProgress(
   res: Response,
 ): Promise<void> {
   const { currentValue } = parseBody(progressSchema, req.body);
+  const { today } = parseBody(todayQuerySchema, req.query);
   sendSuccess(
     res,
-    await updateProgress(currentUserId(req), goalId(req), currentValue),
+    await updateProgress(currentUserId(req), goalId(req), currentValue, today),
   );
 }
 

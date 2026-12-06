@@ -17,6 +17,7 @@ interface PlanCardProps {
     planDurationInWeeks: number;
     sessionsPerWeek: number;
     planStartDate: string;
+    status?: string;
     createdAt?: number;
   };
   workouts?: GymbroScheduleWorkout[];
@@ -90,10 +91,15 @@ export const PlanCard: React.FC<PlanCardProps> = ({
     0,
   );
 
+  const isReplaced = plan.status === "replaced";
+
   return (
     <TouchableOpacity
       className="mb-6 rounded-3xl p-6"
-      style={{ backgroundColor: colors.gymbro.card }}
+      style={{
+        backgroundColor: colors.gymbro.card,
+        opacity: isReplaced ? 0.6 : 1,
+      }}
       onPress={onPress}
       activeOpacity={0.8}
       accessible
@@ -104,6 +110,19 @@ export const PlanCard: React.FC<PlanCardProps> = ({
       <View className="mb-8">
         <View className="mb-4 flex-row items-center justify-between">
           <View className="flex-1">
+            {isReplaced && (
+              <View
+                className="mb-2 self-start rounded-full px-3 py-1"
+                style={{ backgroundColor: colors.gymbro.muted }}
+              >
+                <Text
+                  className="text-xs font-semibold"
+                  style={{ color: colors.gymbro.mutedForeground }}
+                >
+                  {t("gymbro.plans.replaced", "Replaced")}
+                </Text>
+              </View>
+            )}
             <Text
               className="text-2xl font-bold"
               style={{ color: colors.gymbro.foreground }}

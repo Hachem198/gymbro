@@ -25,3 +25,10 @@ export const profileSchema = z.object({
     .min(currentYear - 100, "Year of birth is too old")
     .max(currentYear - 10, "Year of birth is too recent"),
 });
+
+export const profileUpdateSchema = profileSchema
+  .partial()
+  .refine(
+    (value) => Object.values(value).some((field) => field !== undefined),
+    "Nothing to update",
+  );

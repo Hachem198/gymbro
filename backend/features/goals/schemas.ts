@@ -1,5 +1,5 @@
 /**
- * Input rules for the custom goals (zod).
+ * Input rules for objectives (zod).
  */
 import { z } from "zod";
 
@@ -13,31 +13,74 @@ const dateString = z
     );
   }, "Invalid date");
 
-export const createGoalSchema = z
+export const objectiveMetricSchema = z.enum([
+  "custom",
+  "workouts",
+  "activeMinutes",
+  "caloriesBurned",
+  "steps",
+  "distanceKm",
+  "exercises",
+  "volumeKg",
+]);
+
+const sharedGoalFields = {
+  metric: objectiveMetricSchema,
+  title: z
+    .string()
+    .trim()
+    .min(1, "Title is required")
+    .max(80, "Title is too long")
+    .optional(),
+  unit: z.string().trim().max(20, "Unit is too long").optional(),
+  targetValue: z
+    .number("targetValue must be a number")
+    .positive("targetValue must be greater than 0")
+    .max(1_000_000_000, "targetValue is too large"),
+};
+
+const requiresTitle = (goal: { metric: string; title?: string }): boolean =>
+  goal.metric !== "custom" || Boolean(goal.title);
+
+const rangeGoalSchema = z
   .object({
-    title: z
-      .string("Title is required")
-      .trim()
-      .min(1, "Title is required")
-      .max(80, "Title is too long"),
-    unit: z.string().trim().max(20, "Unit is too long").optional(),
-    targetValue: z
-      .number("targetValue must be a number")
-      .positive("targetValue must be greater than 0")
-      .max(1_000_000_000, "targetValue is too large"),
+    ...sharedGoalFields,
+    recurrence: z.null(),
     startDate: dateString,
     endDate: dateString,
   })
   .refine((goal) => goal.startDate <= goal.endDate, {
     message: "endDate must be after startDate",
     path: ["endDate"],
+  })
+  .refine(requiresTitle, {
+    message: "Title is required",
+    path: ["title"],
   });
+
+const recurringGoalSchema = z
+  .object({
+    ...sharedGoalFields,
+    recurrence: z.enum(["daily", "weekly", "monthly"]),
+    startDate: dateString.optional(),
+  })
+  .refine(requiresTitle, {
+    message: "Title is required",
+    path: ["title"],
+  });
+
+export const createGoalSchema = z.union([rangeGoalSchema, recurringGoalSchema]);
+export const updateGoalSchema = createGoalSchema;
 
 export const progressSchema = z.object({
   currentValue: z
     .number("currentValue must be a number")
     .min(0, "currentValue cannot be negative")
     .max(1_000_000_000, "currentValue is too large"),
+});
+
+export const todayQuerySchema = z.object({
+  today: dateString.optional(),
 });
 
 export type CreateGoalInput = z.infer<typeof createGoalSchema>;

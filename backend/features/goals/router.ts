@@ -8,6 +8,7 @@ import {
   createMyGoal,
   deleteMyGoal,
   listMyGoals,
+  updateMyGoal,
   updateMyGoalProgress,
 } from "./controller";
 
@@ -16,5 +17,6 @@ export const goalsRouter = Router();
 goalsRouter.use(authenticate);
 goalsRouter.get("/", asyncHandler(listMyGoals));
 goalsRouter.post("/", asyncHandler(createMyGoal));
+goalsRouter.put("/:id", asyncHandler(updateMyGoal));
 goalsRouter.patch("/:id/progress", asyncHandler(updateMyGoalProgress));
 goalsRouter.delete("/:id", asyncHandler(deleteMyGoal));

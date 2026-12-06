@@ -127,7 +127,7 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
 
       {/* Stats Grid */}
       <View className="flex-row flex-wrap gap-2">
-        {workout.durationMin && (
+        {workout.durationMin > 0 && (
           <View className="flex-1 flex-row items-center rounded-lg bg-opacity-50 p-2">
             <Clock
               size={14}
@@ -147,7 +147,7 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
           </View>
         )}
 
-        {workout.caloriesBurned && (
+        {workout.caloriesBurned > 0 && (
           <View className="flex-1 flex-row items-center rounded-lg bg-opacity-50 p-2">
             <Flame
               size={14}
@@ -167,7 +167,7 @@ const WorkoutItem: React.FC<{ workout: Workout }> = ({ workout }) => {
           </View>
         )}
 
-        {workout.distanceKm && (
+        {workout.distanceKm > 0 && (
           <View className="flex-1 flex-row items-center rounded-lg bg-opacity-50 p-2">
             <TrendingUp
               size={14}

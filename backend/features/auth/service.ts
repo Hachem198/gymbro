@@ -14,6 +14,7 @@ import {
   resetPasswordRecord,
   toUser,
 } from "./repository";
+import { sendPasswordResetEmail } from "./mail";
 import { signAccessToken } from "./token";
 
 export type AuthResult = {
@@ -72,9 +73,16 @@ export async function requestPasswordReset(
   const codeHash = await bcrypt.hash(code, SALT_ROUNDS);
   const expiresAt = new Date(Date.now() + RESET_CODE_TTL_MIN * 60 * 1000);
   await createPasswordReset({ userId: record.id, codeHash, expiresAt });
+  logger.info(`password reset created for ${email}, sending code`);
 
-  logger.info(`password reset code for ${email}: ${code}`);
-  // sans service d'e-mail, le code est renvoyé seulement si on l'active (démo)
+  try {
+    await sendPasswordResetEmail(email, code, RESET_CODE_TTL_MIN);
+  } catch (error) {
+    logger.error(`password reset email failed for ${email}`, error);
+    throw new AppError(503, "Could not send reset email");
+  }
+
+  // démo locale : renvoyer le code dans le JSON seulement si on l'active
   return process.env.RESET_CODE_IN_RESPONSE === "true"
     ? { message, resetCode: code }
     : { message };

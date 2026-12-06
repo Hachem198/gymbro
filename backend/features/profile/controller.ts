@@ -6,8 +6,8 @@ import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
 import { sendSuccess } from "../../utils/respond";
 import { parseBody } from "../auth/schemas";
-import { profileSchema } from "./schemas";
-import { getProfile, saveProfile } from "./service";
+import { profileSchema, profileUpdateSchema } from "./schemas";
+import { getProfile, saveProfile, updateProfile } from "./service";
 
 function currentUserId(req: Request): number {
   if (!req.user) {
@@ -24,5 +24,14 @@ export async function getMyProfile(req: Request, res: Response): Promise<void> {
 export async function saveMyProfile(req: Request, res: Response): Promise<void> {
   const input = parseBody(profileSchema, req.body);
   const profile = await saveProfile(currentUserId(req), input);
+  sendSuccess(res, profile);
+}
+
+export async function updateMyProfile(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const input = parseBody(profileUpdateSchema, req.body);
+  const profile = await updateProfile(currentUserId(req), input);
   sendSuccess(res, profile);
 }

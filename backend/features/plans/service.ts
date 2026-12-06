@@ -1,6 +1,8 @@
 /**
  * Plan business rules. Calls repositories. Does not touch req or res.
  */
+import type { Environment, Goal, Level, Profile } from "@gymbro/models";
+import type { Prisma } from "../../generated/prisma/client";
 import { AppError } from "../../utils/AppError";
 import { logger } from "../../utils/logger";
 import { findProfileByUserId } from "../profile/repository";
@@ -11,8 +13,9 @@ import {
   findPlanForUser,
   insertPlan,
   listPlansByUser,
+  replacePlan,
 } from "./repository";
-import type { PlanRequest } from "./schemas";
+import type { PlanRequest, PlanSpec, RegenerateRequest } from "./schemas";
 
 export type PlanSummary = {
   id: number;
@@ -26,6 +29,9 @@ export type PlanSummary = {
   bodyParts: string[];
   equipment: string[];
   notes: string | null;
+  status: string;
+  previousPlanId: number | null;
+  endDate: string | null;
 };
 
 export type PlanDetail = PlanSummary & {
@@ -78,13 +84,15 @@ type PlanRow = {
   bodyParts: string[];
   equipment: string[];
   notes: string | null;
+  status: string;
+  previousPlanId: number | null;
 };
 
 function formatDate(value: Date): string {
   return value.toISOString().slice(0, 10);
 }
 
-function toSummary(plan: PlanRow): PlanSummary {
+function toSummary(plan: PlanRow, endDate: Date | null): PlanSummary {
   return {
     id: plan.id,
     name: plan.name,
@@ -97,7 +105,14 @@ function toSummary(plan: PlanRow): PlanSummary {
     bodyParts: plan.bodyParts,
     equipment: plan.equipment,
     notes: plan.notes,
+    status: plan.status,
+    previousPlanId: plan.previousPlanId,
+    endDate: endDate ? formatDate(endDate) : null,
   };
+}
+
+function toSnapshot(profile: Profile): Prisma.InputJsonValue {
+  return { ...profile };
 }
 
 function toDetail(plan: PlanRow, workouts: WorkoutRow[]): PlanDetail {
@@ -109,7 +124,7 @@ function toDetail(plan: PlanRow, workouts: WorkoutRow[]): PlanDetail {
   const seen = new Set<string>();
 
   return {
-    ...toSummary(plan),
+    ...toSummary(plan, ordered.at(-1)?.date ?? null),
     exercises,
     workouts: ordered.map((workout) => ({
       id: workout.id,
@@ -167,6 +182,7 @@ export async function createPlan(
       request: input,
       weekly,
       workouts,
+      profileSnapshot: toSnapshot(profile),
     });
     const detail = toDetail(created.plan, created.workouts);
     logger.info(
@@ -186,7 +202,7 @@ export async function listPlans(userId: number): Promise<PlanSummary[]> {
   logger.info(`listing plans for user ${userId}`);
   const plans = await listPlansByUser(userId);
   logger.info(`listed ${plans.length} plans for user ${userId}`);
-  return plans.map(toSummary);
+  return plans.map((plan) => toSummary(plan, plan.workouts[0]?.date ?? null));
 }
 
 export async function getPlan(userId: number, id: number): Promise<PlanDetail> {
@@ -211,4 +227,79 @@ export async function removePlan(
   }
   logger.info(`deleted plan ${id} for user ${userId}`);
   return { id };
+}
+
+export async function regeneratePlan(
+  userId: number,
+  id: number,
+  input: RegenerateRequest,
+): Promise<PlanDetail> {
+  logger.info(
+    `regenerating plan ${id} user ${userId} weeks ${input.durationInWeeks} start ${input.startDate}`,
+  );
+
+  const old = await findPlanForUser(userId, id);
+  if (!old) {
+    logger.error(`plan regenerate failed, plan ${id} not found user ${userId}`);
+    throw new AppError(404, "Plan not found");
+  }
+  if (old.status !== "active") {
+    logger.error(`plan regenerate failed, plan ${id} is ${old.status}`);
+    throw new AppError(409, "Plan already replaced");
+  }
+
+  const profile = await findProfileByUserId(userId);
+  if (!profile) {
+    logger.error(`plan regenerate failed, profile missing user ${userId}`);
+    throw new AppError(404, "Profile not found");
+  }
+  logger.info(`loaded profile for user ${userId}`);
+
+  const request: PlanSpec = {
+    goal: input.goal ?? (old.goal as Goal),
+    level: input.level ?? (old.level as Level),
+    environments: old.environments as Environment[],
+    bodyParts: old.bodyParts,
+    equipment: old.equipment,
+    sessionsPerWeek: old.sessionsPerWeek,
+    durationInWeeks: input.durationInWeeks,
+    notes: old.notes ?? undefined,
+    startDate: input.startDate,
+  };
+
+  const weekly = await generatePlan(profile, request);
+  const workouts = expandToDates(weekly, input.startDate, input.durationInWeeks);
+  logger.info(
+    `expanded regenerated plan ${id} user ${userId} goal ${request.goal} workouts ${workouts.length}`,
+  );
+
+  try {
+    const result = await replacePlan({
+      userId,
+      oldPlanId: id,
+      today: input.startDate,
+      next: {
+        userId,
+        request,
+        weekly,
+        workouts,
+        previousPlanId: id,
+        profileSnapshot: toSnapshot(profile),
+      },
+    });
+    if (!result) {
+      logger.error(`plan regenerate failed, plan ${id} replaced concurrently`);
+      throw new AppError(409, "Plan already replaced");
+    }
+    logger.info(`trimmed ${result.trimmed} future workouts plan ${id}`);
+    const detail = toDetail(result.plan, result.workouts);
+    logger.info(
+      `regenerated plan ${id} -> ${detail.id} user ${userId} workouts ${detail.workouts.length}`,
+    );
+    return detail;
+  } catch (error) {
+    if (error instanceof AppError) throw error;
+    logger.error(`plan regenerate transaction failed plan ${id} user ${userId}`, error);
+    throw error;
+  }
 }

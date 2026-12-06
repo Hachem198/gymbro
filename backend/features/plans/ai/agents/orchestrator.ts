@@ -1,7 +1,7 @@
 import type { Profile } from "@gymbro/models";
 import { generateText, Output, stepCountIs } from "ai";
 import { logger } from "../../../../utils/logger";
-import { weeklyPlanSchema, type PlanRequest, type WeeklyPlan } from "../../schemas";
+import { weeklyPlanSchema, type PlanSpec, type WeeklyPlan } from "../../schemas";
 import { planModel } from "../model";
 import { ORCHESTRATOR_PROMPT } from "../prompts/orchestrator.prompt";
 import { makeCardioAgent } from "./cardio.agent";
@@ -10,7 +10,7 @@ import { makeStrengthAgent } from "./strength.agent";
 
 export async function runOrchestrator(
   profile: Profile,
-  request: PlanRequest,
+  request: PlanSpec,
 ): Promise<WeeklyPlan> {
   const userContext: PlanUserContext = {
     profile: {

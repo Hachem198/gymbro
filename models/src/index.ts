@@ -9,8 +9,11 @@ export type {
   Streak,
   Stats,
   GoalStatus,
+  ObjectiveMetric,
+  ObjectiveRecurrence,
   CustomGoalItem,
 } from "./schedule";
 export * from "./apiResponse";
 export * from "./fitness/enums";
+export * from "./fitness/metrics";
 export * from "./fitness/types";

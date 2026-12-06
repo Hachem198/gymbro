@@ -12,6 +12,7 @@ const commonEn = {
   ...enCommon.common,
   back: "Back",
   generate: "Generate",
+  regenerate: "Regenerate",
   today: "Today",
   tomorrow: "Tomorrow",
   days: {
@@ -29,6 +30,7 @@ const commonFr = {
   ...frCommon.common,
   back: "Retour",
   generate: "Générer",
+  regenerate: "Régénérer",
   today: "Aujourd'hui",
   tomorrow: "Demain",
   days: {

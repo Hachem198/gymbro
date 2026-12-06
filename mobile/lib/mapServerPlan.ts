@@ -44,6 +44,9 @@ export type ServerPlan = {
   bodyParts: string[];
   equipment: string[];
   notes: string | null;
+  status: string;
+  previousPlanId: number | null;
+  endDate: string | null;
   exercises: ServerPlanExercise[];
   workouts: ServerPlanWorkout[];
 };
@@ -181,6 +184,10 @@ export function mapServerPlan(server: ServerPlan): {
     planDurationInWeeks: server.durationInWeeks,
     planStartDate: server.startDate,
     sessionsPerWeek: server.sessionsPerWeek,
+    status: server.status === "replaced" ? "replaced" : "active",
+    previousPlanId:
+      server.previousPlanId === null ? null : String(server.previousPlanId),
+    endDate: server.endDate,
     exercises,
     weeklySchedules: weekOneSchedules(server),
     createdAt: now,

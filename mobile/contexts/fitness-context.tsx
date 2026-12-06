@@ -164,7 +164,6 @@ export const GymbroProvider: React.FC<{ children: React.ReactNode }> = ({
   const plans = useFitnessStore((state) => state.plans);
   const planWorkouts = useFitnessStore((state) => state.planWorkouts);
   const loggedWorkouts = useFitnessStore((state) => state.loggedWorkouts);
-  const challenges = useFitnessStore((state) => state.challenges);
   const upsertProfile = useFitnessStore((state) => state.upsertProfile);
   const profileRequest = useRef(0);
 
@@ -235,7 +234,6 @@ export const GymbroProvider: React.FC<{ children: React.ReactNode }> = ({
   const statsWithChallenges = useMemo(
     () =>
       deriveStatsWithChallenges(
-        challenges,
         loggedWorkouts,
         planWorkouts,
         profile
@@ -246,7 +244,7 @@ export const GymbroProvider: React.FC<{ children: React.ReactNode }> = ({
             }
           : undefined,
       ),
-    [challenges, loggedWorkouts, planWorkouts, profile],
+    [loggedWorkouts, planWorkouts, profile],
   );
 
   const upcomingWorkouts = useMemo(() => {

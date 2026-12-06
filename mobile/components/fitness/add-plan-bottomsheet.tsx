@@ -313,6 +313,11 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
     bottomSheetRef?.current?.close();
   }, [generatedPlan, handleConfirmPlanFromHook, bottomSheetRef]);
 
+  const handleRegenerate = useCallback(() => {
+    console.log("Regenerating plan", generatedPlan?.planId);
+    void handleSubmit();
+  }, [generatedPlan, handleSubmit]);
+
   const renderFormView = () => (
     <View className="flex-1">
       <View
@@ -380,43 +385,69 @@ export const AddPlanBottomSheet: React.FC<AddPlanBottomSheetProps> = ({
 
     return (
       <View className="flex-1">
-        <View className="mb-4 flex-row items-center justify-between border-b px-6 pb-4 pt-4">
-          <TouchableOpacity
-            onPress={() => setCurrentView("form")}
-            className="flex-row items-center"
-            activeOpacity={0.7}
-            accessible
-            accessibilityRole="button"
-            accessibilityLabel={t("common.back", "Back")}
-          >
-            <Icon name="chevron-back"
-              size={24}
-              color={colors.gymbro.foreground}
-            />
+        <View
+          className="mb-4 border-b px-6 pb-4 pt-4"
+          style={{ borderBottomColor: colors.gymbro.border }}
+        >
+          <View className="flex-row items-center justify-between">
+            <TouchableOpacity
+              onPress={() => setCurrentView("form")}
+              className="flex-row items-center"
+              activeOpacity={0.7}
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel={t("common.back", "Back")}
+            >
+              <Icon name="chevron-back"
+                size={24}
+                color={colors.gymbro.foreground}
+              />
+              <Text
+                className="ml-1 text-base font-medium"
+                style={{ color: colors.gymbro.foreground }}
+              >
+                {t("common.back", "Back")}
+              </Text>
+            </TouchableOpacity>
             <Text
-              className="ml-1 text-base font-medium"
+              className="text-lg font-bold"
               style={{ color: colors.gymbro.foreground }}
             >
-              {t("common.back", "Back")}
+              {t("gymbro.addPlan.reviewTitle", "Review Generated Plan")}
             </Text>
-          </TouchableOpacity>
-          <Text
-            className="text-lg font-bold"
-            style={{ color: colors.gymbro.foreground }}
-          >
-            {t("gymbro.addPlan.reviewTitle", "Review Generated Plan")}
-          </Text>
+            <TouchableOpacity
+              onPress={handleConfirmPlan}
+              className="rounded-full px-4 py-2"
+              style={{ backgroundColor: colors.gymbro.primary }}
+              activeOpacity={0.8}
+            >
+              <Text
+                className="text-sm font-semibold"
+                style={{ color: colors.gymbro.foreground }}
+              >
+                {t("common.confirm", "Confirm")}
+              </Text>
+            </TouchableOpacity>
+          </View>
           <TouchableOpacity
-            onPress={handleConfirmPlan}
-            className="rounded-full px-4 py-2"
-            style={{ backgroundColor: colors.gymbro.primary }}
+            onPress={handleRegenerate}
+            disabled={!canSubmit}
+            className="mt-4 flex-row items-center justify-center gap-2 rounded-full border py-3"
+            style={{
+              borderColor: colors.gymbro.border,
+              opacity: canSubmit ? 1 : 0.5,
+            }}
             activeOpacity={0.8}
+            accessible
+            accessibilityRole="button"
+            accessibilityLabel={t("common.regenerate", "Regenerate")}
           >
+            <Icon name="refresh-cw" size={16} color={colors.gymbro.foreground} />
             <Text
               className="text-sm font-semibold"
               style={{ color: colors.gymbro.foreground }}
             >
-              {t("common.confirm", "Confirm")}
+              {t("common.regenerate", "Regenerate")}
             </Text>
           </TouchableOpacity>
         </View>

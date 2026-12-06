@@ -1,12 +1,9 @@
 import { Activity } from "@/lib/config/fitness";
+import type { UserAnthropometrics } from "@gymbro/models";
 import type { WorkoutFormData } from "../lib/types/workout";
 import { estimateDistance } from "./distanceHeuristics";
 
-export type UserAnthropometrics = {
-  heightCm?: number;
-  weightKg?: number;
-  gender?: "male" | "female" | "other";
-};
+export type { UserAnthropometrics };
 
 export type DerivedMetrics = Pick<
   WorkoutFormData,

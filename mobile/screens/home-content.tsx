@@ -5,7 +5,7 @@ import Dumbbell from "lucide-react-native/dist/esm/icons/dumbbell";
 import Home from "lucide-react-native/dist/esm/icons/house";
 // import Plus from "lucide-react-native/dist/esm/icons/plus";
 import Sparkles from "lucide-react-native/dist/esm/icons/sparkles";
-import Trophy from "lucide-react-native/dist/esm/icons/trophy";
+import Target from "lucide-react-native/dist/esm/icons/target";
 import BarChart3 from "lucide-react-native/dist/esm/icons/chart-column";
 import User from "lucide-react-native/dist/esm/icons/user";
 import React, { useMemo, useRef, useState } from "react";
@@ -17,7 +17,7 @@ import "../styles/global.css";
 import { AddPlanBottomSheet, AddWorkoutBottomSheet } from "../components/fitness";
 import { useGymbroContext } from "../contexts/fitness-context";
 import { GymbroOnboarding } from "./onboarding";
-import { ChallengesTab } from "./tabs/challenges";
+import { ObjectivesTab } from "./tabs/objectives";
 import { DailyPlanTab } from "./tabs/daily-plan";
 import { OverviewTab } from "./tabs/overview";
 import { PlansTab } from "./tabs/plans";
@@ -28,12 +28,10 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 type RouteKey =
   | "dailyPlan"
   | "overview"
-  | "challenges"
+  | "objectives"
   | "plans"
   | "stats"
   | "profile";
-
-const HIDDEN_TAB_KEYS = new Set<RouteKey>(["challenges", "stats"]);
 // const SHOW_ADD_WORKOUT_BUTTON = true;
 
 interface TabBarProps {
@@ -173,9 +171,9 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
         icon: Dumbbell,
       },
       {
-        key: "challenges",
-        title: t("gymbro.tabs.challenges", "Challenges"),
-        icon: Trophy,
+        key: "objectives",
+        title: t("gymbro.tabs.objectives", "Objectives"),
+        icon: Target,
       },
       {
         key: "plans",
@@ -194,14 +192,11 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
       },
     ];
 
-    const visibleRoutes = allRoutes.filter(
-      (route) => !HIDDEN_TAB_KEYS.has(route.key),
-    );
     console.log(
       "Fitness tabs visible:",
-      visibleRoutes.map((route) => route.key).join(", "),
+      allRoutes.map((route) => route.key).join(", "),
     );
-    return visibleRoutes;
+    return allRoutes;
   }, [t]);
 
   const renderScene = React.useCallback(
@@ -213,8 +208,8 @@ export const GymbroPageContent: React.FC<{ onLogout: () => void }> = ({
           );
         case "overview":
           return <OverviewTab onNavigateToTab={setIndex} />;
-        case "challenges":
-          return <ChallengesTab />;
+        case "objectives":
+          return <ObjectivesTab />;
         case "plans":
           return (
             <PlansTab onGeneratePlanPress={handleAddPlanPress} />

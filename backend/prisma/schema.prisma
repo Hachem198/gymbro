@@ -77,12 +77,18 @@ model Plan {
   bodyParts       String[] @default([]) @map("body_parts")
   equipment       String[] @default([])
   notes           String?
+  status          String   @default("active")
+  previousPlanId  Int?     @map("previous_plan_id")
+  profileSnapshot Json?    @map("profile_snapshot")
   createdAt       DateTime @default(now()) @map("created_at")
 
-  user     User          @relation(fields: [userId], references: [id], onDelete: Cascade)
-  workouts PlanWorkout[]
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workouts     PlanWorkout[]
+  previousPlan Plan?         @relation("PlanVersions", fields: [previousPlanId], references: [id], onDelete: SetNull)
+  nextPlans    Plan[]        @relation("PlanVersions")
 
   @@index([userId])
+  @@index([previousPlanId])
   @@map("plans")
 }
 
@@ -121,15 +127,19 @@ model PlanWorkoutExercise {
   @@map("plan_workout_exercises")
 }
 model CustomGoal {
-  id           Int      @id @default(autoincrement())
-  userId       Int      @map("user_id")
+  id           Int       @id @default(autoincrement())
+  userId       Int       @map("user_id")
   title        String
   unit         String?
-  targetValue  Float    @map("target_value")
-  currentValue Float    @default(0) @map("current_value")
-  startDate    DateTime @map("start_date") @db.Date
-  endDate      DateTime @map("end_date") @db.Date
-  createdAt    DateTime @default(now()) @map("created_at")
+  metric       String    @default("custom")
+  recurrence   String?
+  targetValue  Float     @map("target_value")
+  currentValue Float     @default(0) @map("current_value")
+  startDate    DateTime  @map("start_date") @db.Date
+  endDate      DateTime? @map("end_date") @db.Date
+  active       Boolean   @default(true)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

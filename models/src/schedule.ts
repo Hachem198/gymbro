@@ -50,14 +50,32 @@ export type Stats = {
 };
 export type GoalStatus = "active" | "achieved" | "expired";
 
+export type ObjectiveMetric =
+  | "custom"
+  | "workouts"
+  | "activeMinutes"
+  | "caloriesBurned"
+  | "steps"
+  | "distanceKm"
+  | "exercises"
+  | "volumeKg";
+
+export type ObjectiveRecurrence = "daily" | "weekly" | "monthly";
+
 export type CustomGoalItem = {
   id: string;
   title: string;
   unit: string | null;
+  metric: ObjectiveMetric;
+  recurrence: ObjectiveRecurrence | null;
   targetValue: number;
   currentValue: number;
   startDate: string; // "YYYY-MM-DD"
-  endDate: string; // "YYYY-MM-DD"
+  endDate: string | null;
+  periodStart: string; // "YYYY-MM-DD"
+  periodEnd: string; // "YYYY-MM-DD"
+  isAuto: boolean;
+  active: boolean;
   successRate: number; // 0 à 100
   status: GoalStatus;
 };

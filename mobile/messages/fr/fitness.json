@@ -235,7 +235,7 @@
     "allBudgets": "Tous les budgets",
     "dailyPlan": "Plan quotidien",
     "plans": "Programmes",
-    "challenges": "Défis"
+    "objectives": "Objectifs"
   },
   "onboarding": {
     "welcome": {
@@ -343,6 +343,23 @@
       "beginner": "Débutant",
       "intermediate": "Intermédiaire",
       "advanced": "Avancé"
+    },
+    "replaced": "Remplacé",
+    "regenerate": {
+      "action": "Régénérer",
+      "title": "Régénérer le programme",
+      "subtitle": "Utilise ton profil actuel. Tes séances passées restent dans ton historique.",
+      "duration": "Durée (semaines)",
+      "weeksLeft": "Semaines restantes ({count})",
+      "fullLength": "Durée complète ({count})",
+      "kept": "Conservé de ton programme",
+      "sessions": "Séances par semaine",
+      "environments": "Environnements",
+      "startsOn": "Début",
+      "today": "Aujourd'hui",
+      "confirm": "Régénérer {count} semaines",
+      "success": "Ton programme a été régénéré",
+      "error": "Impossible de régénérer le programme"
     }
   },
   "planDetails": {
@@ -465,8 +482,6 @@
         "message": "Nous n'ajouterons que la nouvelle activité enregistrée depuis votre dernière synchro."
       }
     },
-    "activeChallenges": "Défis Actifs",
-    "challengesCompleted": "{completed}/{total} terminés",
     "upcomingWorkouts": "Entraînements à Venir",
     "emptyState": {
       "title": "Commencez Votre Parcours Fitness",
@@ -477,103 +492,83 @@
     "title": "Repas Suggérés",
     "dailyTarget": "{calories} cal objectif quotidien"
   },
-  "challenge": {
-    "thisWeek": "Cette Semaine",
-    "thisMonth": "Ce Mois",
-    "completed": "Terminé !",
-    "almostThere": "Presque fini !",
-    "goodProgress": "Bon progrès !",
-    "keepGoing": "Continuez !",
-    "left": "restant",
-    "challengeLabel": "Défi",
-    "titles": {
-      "steps": "Défi de pas",
-      "caloriesBurned": "Défi de calories",
-      "distanceKm": "Défi de distance",
-      "durationMin": "Défi de durée",
-      "walks": "Défi de marches",
-      "runs": "Défi de courses",
-      "activities": "Défi d'activités",
-      "workouts": "Défi d'entraînements"
-    },
-    "loading": "Chargement des défis...",
+  "objectives": {
+    "loading": "Chargement des objectifs...",
+    "auto": "Auto",
+    "listTitle": "Mes objectifs",
     "empty": {
-      "title": "Aucun défi pour le moment",
-      "description": "Créez votre premier défi fitness pour commencer à suivre vos progrès et rester motivé !",
-      "cta": "Créer un défi"
+      "title": "Aucun objectif",
+      "description": "Fixe une cible. Les pas, les calories et les séances se mettent à jour tout seuls.",
+      "cta": "Créer un objectif"
     },
-    "listTitle": "Mes défis",
     "actions": {
-      "add": "Ajouter un défi"
+      "add": "Ajouter un objectif"
     },
-    "types": {
-      "steps": "Pas",
+    "metrics": {
+      "custom": "Personnalisé",
+      "workouts": "Séances",
+      "activeMinutes": "Minutes actives",
       "caloriesBurned": "Calories",
+      "steps": "Pas",
       "distanceKm": "Distance",
-      "durationMin": "Durée",
-      "walks": "Marches",
-      "runs": "Courses",
-      "activities": "Activités",
-      "workouts": "Entraînements"
+      "exercises": "Exercices",
+      "volumeKg": "Volume"
     },
     "units": {
-      "steps": "pas",
+      "workouts": "séances",
+      "activeMinutes": "min",
       "caloriesBurned": "kcal",
+      "steps": "pas",
       "distanceKm": "km",
-      "durationMin": "min",
-      "walks": "marches",
-      "runs": "courses",
-      "activities": "activités",
-      "workouts": "entraînements"
+      "exercises": "exercices",
+      "volumeKg": "kg"
     },
-    "periods": {
+    "recurrence": {
       "daily": "Quotidien",
       "weekly": "Hebdomadaire",
       "monthly": "Mensuel"
     },
     "status": {
-      "completed": "Terminé",
-      "inactive": "Inactif",
-      "onTrack": "Dans les temps",
-      "behind": "En retard"
+      "active": "En cours",
+      "achieved": "Atteint",
+      "expired": "Expiré"
     },
     "labels": {
       "current": "Actuel",
-      "target": "Objectif",
+      "target": "Cible",
       "remaining": "Restant",
       "percentComplete": "{percent} % terminé",
-      "expected": "Attendu : {percent} %"
+      "progressPlaceholder": "Ma progression",
+      "update": "Mettre à jour"
     },
     "form": {
-      "editTitle": "Modifier le défi",
-      "newTitle": "Nouveau défi",
-      "periodLabel": "Période",
-      "typeLabel": "Type de défi",
-      "targetLabel": "Objectif numérique",
-      "targetPlaceholder": "Saisissez un objectif",
+      "editTitle": "Modifier l'objectif",
+      "newTitle": "Nouvel objectif",
+      "metricLabel": "Quoi suivre",
+      "windowLabel": "Fenêtre",
+      "range": "Période",
+      "recurring": "Récurrent",
+      "periodLabel": "Durée",
+      "recurrenceLabel": "Répétition",
+      "days": "{count} jours",
+      "titleLabel": "Nom",
+      "titlePlaceholder": "Ex. Lire",
+      "unitLabel": "Unité (facultatif)",
+      "unitPlaceholder": "pages",
+      "targetLabel": "Cible",
+      "targetPlaceholder": "10000",
       "createButton": "Créer",
       "updateButton": "Mettre à jour"
     },
     "delete": {
-      "title": "Supprimer le défi",
-      "message": "Voulez-vous vraiment supprimer ce défi ?",
-      "success": "Défi supprimé avec succès"
-    },
-    "notifications": {
-      "reminderTitle": "{typeLabel} : {current}/{target} - {message}",
-      "reminderBody": "Votre défi {typeLabel} {periodLabel} : {current}/{target}\nIl vous reste {remaining} pour atteindre votre objectif !",
-      "completed": "🎉 Incroyable ! Vous avez terminé votre défi ! Continuez comme ça !",
-      "almostThere": "🔥 Vous y êtes presque ! Encore un petit effort pour atteindre votre objectif !",
-      "goodProgress": "💪 Excellent progrès ! Vous êtes à mi-chemin. Continuez à avancer !",
-      "keepGoing": "🌟 Vous pouvez le faire ! Chaque pas compte. Continuez !"
+      "title": "Supprimer cet objectif ?",
+      "message": "Tu ne pourras pas revenir en arrière.",
+      "success": "Objectif supprimé"
     }
   },
   "errors": {
     "saveWorkout": "Échec de l'enregistrement de l'entraînement",
     "processImages": "Impossible de traiter les images",
-    "createChallenge": "Échec de la création du défi. Veuillez réessayer.",
-    "updateChallenge": "Échec de la mise à jour du défi. Veuillez réessayer.",
-    "deleteChallenge": "Échec de la suppression du défi. Veuillez réessayer.",
     "deletePlan": "Échec de la suppression du plan. Veuillez réessayer."
   },
   "common": {
@@ -586,7 +581,8 @@
     "delete": "Supprimer",
     "back": "Retour",
     "edit": "Modifier",
-    "apply": "Appliquer"
+    "apply": "Appliquer",
+    "later": "Plus tard"
   },
   "stats": {
     "title": "Statistiques",
@@ -660,6 +656,21 @@
     "age": "Âge",
     "gender": "Genre",
     "goal": "Objectif",
-    "birthYear": "Année de naissance"
+    "birthYear": "Année de naissance",
+    "level": "Niveau",
+    "male": "Homme",
+    "female": "Femme",
+    "edit": {
+      "button": "Modifier le profil",
+      "title": "Modifier le profil",
+      "save": "Enregistrer",
+      "success": "Profil mis à jour",
+      "error": "Impossible d'enregistrer le profil",
+      "heightError": "Entre 80 et 260 cm",
+      "weightError": "Entre 20 et 400 kg",
+      "birthYearError": "Année de naissance invalide",
+      "regenerateTitle": "Régénérer ton programme ?",
+      "regenerateMessage": "Ton profil a changé. Régénérer « {name} » pour l'adapter à ta nouvelle situation ? Tes séances passées restent dans ton historique."
+    }
   }
 }

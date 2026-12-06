@@ -235,7 +235,7 @@
     "allBudgets": "All Budgets",
     "dailyPlan": "Daily Plan",
     "plans": "Plans",
-    "challenges": "Challenges"
+    "objectives": "Objectives"
   },
   "onboarding": {
     "welcome": {
@@ -343,6 +343,23 @@
       "beginner": "Beginner",
       "intermediate": "Intermediate",
       "advanced": "Advanced"
+    },
+    "replaced": "Replaced",
+    "regenerate": {
+      "action": "Regenerate",
+      "title": "Regenerate plan",
+      "subtitle": "Uses your current profile. Past workouts stay in your history.",
+      "duration": "Duration (weeks)",
+      "weeksLeft": "Weeks left ({count})",
+      "fullLength": "Full length ({count})",
+      "kept": "Kept from your plan",
+      "sessions": "Sessions per week",
+      "environments": "Environments",
+      "startsOn": "Starts",
+      "today": "Today",
+      "confirm": "Regenerate {count} weeks",
+      "success": "Your plan has been regenerated",
+      "error": "Failed to regenerate plan"
     }
   },
   "planDetails": {
@@ -465,8 +482,6 @@
         "message": "We will only add the new activity recorded since your last sync."
       }
     },
-    "activeChallenges": "Active Challenges",
-    "challengesCompleted": "{completed}/{total} completed",
     "upcomingWorkouts": "Upcoming Workouts",
     "emptyState": {
       "title": "Start Your Fitness Journey",
@@ -477,103 +492,83 @@
     "title": "Suggested Meals",
     "dailyTarget": "{calories} cal daily target"
   },
-  "challenge": {
-    "thisWeek": "This Week",
-    "thisMonth": "This Month",
-    "completed": "Completed!",
-    "almostThere": "Almost there!",
-    "goodProgress": "Good progress!",
-    "keepGoing": "Keep going!",
-    "left": "left",
-    "challengeLabel": "Challenge",
-    "titles": {
-      "steps": "Steps Challenge",
-      "caloriesBurned": "Calories Challenge",
-      "distanceKm": "Distance Challenge",
-      "durationMin": "Duration Challenge",
-      "walks": "Walks Challenge",
-      "runs": "Runs Challenge",
-      "activities": "Activities Challenge",
-      "workouts": "Workouts Challenge"
-    },
-    "loading": "Loading challenges...",
+  "objectives": {
+    "loading": "Loading objectives...",
+    "auto": "Auto",
+    "listTitle": "My objectives",
     "empty": {
-      "title": "No Challenges Yet",
-      "description": "Create your first fitness challenge to start tracking your progress and staying motivated!",
-      "cta": "Create Challenge"
+      "title": "No objectives yet",
+      "description": "Set a target. Steps, calories and workouts update on their own.",
+      "cta": "Create objective"
     },
-    "listTitle": "My Challenges",
     "actions": {
-      "add": "Add Challenge"
+      "add": "Add objective"
     },
-    "types": {
-      "steps": "Steps",
+    "metrics": {
+      "custom": "Custom",
+      "workouts": "Workouts",
+      "activeMinutes": "Active minutes",
       "caloriesBurned": "Calories",
+      "steps": "Steps",
       "distanceKm": "Distance",
-      "durationMin": "Duration",
-      "walks": "Walks",
-      "runs": "Runs",
-      "activities": "Activities",
-      "workouts": "Workouts"
+      "exercises": "Exercises",
+      "volumeKg": "Volume"
     },
     "units": {
-      "steps": "steps",
+      "workouts": "workouts",
+      "activeMinutes": "min",
       "caloriesBurned": "kcal",
+      "steps": "steps",
       "distanceKm": "km",
-      "durationMin": "min",
-      "walks": "walks",
-      "runs": "runs",
-      "activities": "activities",
-      "workouts": "workouts"
+      "exercises": "exercises",
+      "volumeKg": "kg"
     },
-    "periods": {
+    "recurrence": {
       "daily": "Daily",
       "weekly": "Weekly",
       "monthly": "Monthly"
     },
     "status": {
-      "completed": "Completed",
-      "inactive": "Inactive",
-      "onTrack": "On Track",
-      "behind": "Behind"
+      "active": "In progress",
+      "achieved": "Achieved",
+      "expired": "Expired"
     },
     "labels": {
       "current": "Current",
       "target": "Target",
       "remaining": "Remaining",
       "percentComplete": "{percent}% complete",
-      "expected": "Expected: {percent}%"
+      "progressPlaceholder": "My progress",
+      "update": "Update"
     },
     "form": {
-      "editTitle": "Edit Challenge",
-      "newTitle": "New Challenge",
-      "periodLabel": "Period",
-      "typeLabel": "Challenge Type",
-      "targetLabel": "Target Number",
-      "targetPlaceholder": "Enter target number",
+      "editTitle": "Edit objective",
+      "newTitle": "New objective",
+      "metricLabel": "What to track",
+      "windowLabel": "Window",
+      "range": "Period",
+      "recurring": "Recurring",
+      "periodLabel": "Length",
+      "recurrenceLabel": "Repeats",
+      "days": "{count} days",
+      "titleLabel": "Name",
+      "titlePlaceholder": "e.g. Read",
+      "unitLabel": "Unit (optional)",
+      "unitPlaceholder": "pages",
+      "targetLabel": "Target",
+      "targetPlaceholder": "10000",
       "createButton": "Create",
       "updateButton": "Update"
     },
     "delete": {
-      "title": "Delete Challenge",
-      "message": "Are you sure you want to delete this challenge?",
-      "success": "Challenge deleted successfully"
-    },
-    "notifications": {
-      "reminderTitle": "{typeLabel}: {current}/{target} - {message}",
-      "reminderBody": "Your {typeLabel} challenge {periodLabel}: {current}/{target}\n{remaining} left to reach your goal!",
-      "completed": "🎉 Amazing! You've completed your challenge! Keep up the great work!",
-      "almostThere": "🔥 You're almost there! Just a little more to reach your goal!",
-      "goodProgress": "💪 Great progress! You're halfway there. Keep pushing forward!",
-      "keepGoing": "🌟 You've got this! Every step counts. Keep going!"
+      "title": "Delete objective",
+      "message": "Are you sure you want to delete this objective?",
+      "success": "Objective deleted"
     }
   },
   "errors": {
     "saveWorkout": "Failed to save workout",
     "processImages": "Failed to process images",
-    "createChallenge": "Failed to create challenge. Please try again.",
-    "updateChallenge": "Failed to update challenge. Please try again.",
-    "deleteChallenge": "Failed to delete challenge. Please try again.",
     "deletePlan": "Failed to delete plan. Please try again."
   },
   "common": {
@@ -585,7 +580,8 @@
     "delete": "Delete",
     "back": "Back",
     "edit": "Edit",
-    "apply": "Apply"
+    "apply": "Apply",
+    "later": "Later"
   },
   "stats": {
     "title": "Statistics",
@@ -659,6 +655,21 @@
     "age": "Age",
     "gender": "Gender",
     "goal": "Goal",
-    "birthYear": "Year of birth"
+    "birthYear": "Year of birth",
+    "level": "Level",
+    "male": "Male",
+    "female": "Female",
+    "edit": {
+      "button": "Edit profile",
+      "title": "Edit profile",
+      "save": "Save",
+      "success": "Profile updated",
+      "error": "Failed to save profile",
+      "heightError": "Between 80 and 260 cm",
+      "weightError": "Between 20 and 400 kg",
+      "birthYearError": "Invalid year of birth",
+      "regenerateTitle": "Regenerate your plan?",
+      "regenerateMessage": "Your profile changed. Regenerate \"{name}\" so it fits your new situation? Past workouts stay in your history."
+    }
   }
 }

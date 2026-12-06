@@ -10,5 +10,11 @@ services:
     volumes:
       - gymbro_pg:/var/lib/postgresql/data
 
+  mailpit:
+    image: axllent/mailpit:v1.28
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
 volumes:
   gymbro_pg:

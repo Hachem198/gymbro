@@ -6,8 +6,14 @@ import type { Request, Response } from "express";
 import { AppError } from "../../utils/AppError";
 import { sendSuccess } from "../../utils/respond";
 import { parseBody } from "../auth/schemas";
-import { planRequestSchema } from "./schemas";
-import { createPlan, getPlan, listPlans, removePlan } from "./service";
+import { planRequestSchema, regenerateRequestSchema } from "./schemas";
+import {
+  createPlan,
+  getPlan,
+  listPlans,
+  regeneratePlan,
+  removePlan,
+} from "./service";
 
 function currentUserId(req: Request): number {
   if (!req.user) {
@@ -36,6 +42,15 @@ export async function createMyPlan(req: Request, res: Response): Promise<void> {
 
 export async function getMyPlan(req: Request, res: Response): Promise<void> {
   sendSuccess(res, await getPlan(currentUserId(req), planId(req)));
+}
+
+export async function regenerateMyPlan(
+  req: Request,
+  res: Response,
+): Promise<void> {
+  const input = parseBody(regenerateRequestSchema, req.body);
+  const plan = await regeneratePlan(currentUserId(req), planId(req), input);
+  sendSuccess(res, plan, 201);
 }
 
 export async function deleteMyPlan(req: Request, res: Response): Promise<void> {

@@ -1,15 +1,22 @@
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { Goal } from "@/lib/config/fitness";
+import type { GymbroPlan } from "@/lib/types/fitness";
 import type { Profile } from "@gymbro/models";
 import Activity from "lucide-react-native/dist/esm/icons/activity";
 import Dumbbell from "lucide-react-native/dist/esm/icons/dumbbell";
 import Heart from "lucide-react-native/dist/esm/icons/heart";
+import Pencil from "lucide-react-native/dist/esm/icons/pencil";
 import Zap from "lucide-react-native/dist/esm/icons/zap";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { RegeneratePlanSheet } from "../../components/fitness/RegeneratePlanSheet";
+import { EditProfileSheet } from "../../components/profile/EditProfileSheet";
 import { api } from "../../lib/api";
+import { useFitnessStore } from "../../lib/fitness-store";
+import { findActivePlan } from "../../lib/planRegeneration";
 import { clearToken, getUserName } from "../../lib/session";
+import { showSuccessToast } from "../../lib/toast";
 
 type IconType = React.ComponentType<{ size: number; color: string }>;
 
@@ -34,6 +41,15 @@ function goalLabel(goal: string): string {
 function genderLabel(gender: string): string {
   return gender.toLowerCase() === "male" ? "Homme" : "Femme";
 }
+
+// iOS drops alerts presented while a modal is still animating out.
+const MODAL_DISMISS_MS = 450;
+
+const LEVEL_LABELS: Record<string, string> = {
+  beginner: "Débutant",
+  intermediate: "Intermédiaire",
+  advanced: "Avancé",
+};
 
 function StatTile({
   value,
@@ -121,6 +137,11 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
     const [profileLoading, setProfileLoading] = useState(true);
     const [profileError, setProfileError] = useState<string | null>(null);
     const [name, setName] = useState<string | null>(null);
+    const [isEditing, setIsEditing] = useState(false);
+    const [regenPlan, setRegenPlan] = useState<GymbroPlan | null>(null);
+    const plans = useFitnessStore((state) => state.plans);
+    const storeProfile = useFitnessStore((state) => state.profile);
+    const upsertStoreProfile = useFitnessStore((state) => state.upsertProfile);
 
     useEffect(() => {
       getUserName()
@@ -140,6 +161,52 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
         })
         .finally(() => setProfileLoading(false));
     }, []);
+
+    function handleProfileSaved(updated: Profile, previous: Profile) {
+      setProfile(updated);
+      setIsEditing(false);
+      upsertStoreProfile({
+        gender: updated.gender,
+        level: updated.level,
+        heightCm: updated.heightCm,
+        weightKg: updated.weightKg,
+        yearOfBirth: updated.yearOfBirth,
+        overallGoal: updated.goal,
+        healthCondition: storeProfile?.healthCondition,
+        timeZone:
+          storeProfile?.timeZone ??
+          Intl.DateTimeFormat().resolvedOptions().timeZone,
+      });
+      showSuccessToast(t("gymbro.profile.edit.success", "Profile updated"));
+
+      const affectsPlan =
+        updated.goal !== previous.goal ||
+        updated.level !== previous.level ||
+        updated.weightKg !== previous.weightKg;
+      const activePlan = affectsPlan ? findActivePlan(plans) : undefined;
+      if (!activePlan) return;
+
+      console.log("Profile change affects active plan", activePlan._id);
+      setTimeout(() => promptRegenerate(activePlan), MODAL_DISMISS_MS);
+    }
+
+    function promptRegenerate(activePlan: GymbroPlan) {
+      Alert.alert(
+        t("gymbro.profile.edit.regenerateTitle", "Regenerate your plan?"),
+        t(
+          "gymbro.profile.edit.regenerateMessage",
+          "Your profile changed. Regenerate \"{name}\" so it fits your new situation? Past workouts stay in your history.",
+          { name: activePlan.name },
+        ),
+        [
+          { text: t("gymbro.common.later", "Later"), style: "cancel" },
+          {
+            text: t("gymbro.plans.regenerate.action", "Regenerate"),
+            onPress: () => setRegenPlan(activePlan),
+          },
+        ],
+      );
+    }
 
     async function logout() {
       setLoading(true);
@@ -174,19 +241,43 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
       >
         <View className="p-4 pb-24">
           {/* Header */}
-          <View className="mb-6">
-            <Text
-              className="mb-2 text-3xl font-bold"
-              style={{ color: colors.gymbro.foreground }}
-            >
-              {t("gymbro.tabs.profile", "Profile")}
-            </Text>
-            <Text
-              className="text-base"
-              style={{ color: colors.gymbro.mutedForeground }}
-            >
-              {t("gymbro.profile.subtitle", "Your personal information")}
-            </Text>
+          <View className="mb-6 flex-row items-start justify-between">
+            <View className="mr-3 flex-1">
+              <Text
+                className="mb-2 text-3xl font-bold"
+                style={{ color: colors.gymbro.foreground }}
+              >
+                {t("gymbro.tabs.profile", "Profile")}
+              </Text>
+              <Text
+                className="text-base"
+                style={{ color: colors.gymbro.mutedForeground }}
+              >
+                {t("gymbro.profile.subtitle", "Your personal information")}
+              </Text>
+            </View>
+            {profile && (
+              <TouchableOpacity
+                className="flex-row items-center rounded-full px-4 py-2"
+                style={{ backgroundColor: colors.gymbro.card }}
+                onPress={() => setIsEditing(true)}
+                activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel={t("gymbro.profile.edit.button", "Edit profile")}
+              >
+                <Pencil
+                  size={16}
+                  color={colors.gymbro.primary}
+                  style={{ marginRight: 6 }}
+                />
+                <Text
+                  className="text-sm font-semibold"
+                  style={{ color: colors.gymbro.foreground }}
+                >
+                  {t("gymbro.common.edit", "Edit")}
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
 
           {profileLoading && (
@@ -287,13 +378,32 @@ export const ProfileTab: React.FC<{ onLogout: () => void }> = React.memo(
                     icon={<GoalIcon size={16} color={colors.gymbro.primary} />}
                   />
                   <InfoRow
+                    label={t("gymbro.profile.level", "Niveau")}
+                    value={LEVEL_LABELS[profile.level] ?? profile.level}
+                  />
+                  <InfoRow
                     last
                     label={t("gymbro.profile.birthYear", "Année de naissance")}
                     value={String(profile.yearOfBirth)}
                   />
                 </View>
               </View>
+
+              <EditProfileSheet
+                visible={isEditing}
+                profile={profile}
+                onClose={() => setIsEditing(false)}
+                onSaved={handleProfileSaved}
+              />
             </>
+          )}
+
+          {regenPlan && (
+            <RegeneratePlanSheet
+              visible
+              plan={regenPlan}
+              onClose={() => setRegenPlan(null)}
+            />
           )}
 
           <TouchableOpacity

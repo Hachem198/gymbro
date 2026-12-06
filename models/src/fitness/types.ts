@@ -66,10 +66,15 @@ export type CardioAgentResult = {
   workouts: Workout[];
 };
 
+export type PlanStatus = "active" | "replaced";
+
 export interface GymbroPlan
   extends Omit<PlanGeneratorAgentResult, "weeklySchedules"> {
   _id: string;
   userId: string;
+  status?: PlanStatus;
+  previousPlanId?: string | null;
+  endDate?: string | null; // "YYYY-MM-DD", last scheduled workout
   createdAt?: number;
   updatedAt?: number;
 }
@@ -154,30 +159,7 @@ export type FitnessPlanExercise = {
   tips?: string[];
 };
 
-export type FitnessChallenge = {
-  _id: string;
-  userId: string;
-  period: "daily" | "weekly" | "monthly";
-  type:
-    | "steps"
-    | "caloriesBurned"
-    | "distanceKm"
-    | "durationMin"
-    | "walks"
-    | "runs"
-    | "activities"
-    | "workouts";
-  targetNumber: number;
-  current?: number;
-  percentage?: number;
-  isCompleted?: boolean;
-  active: boolean;
-  createdAt: number;
-  updatedAt: number;
-};
-
 export interface FitnessStatsWithChallenges {
-  challenges: FitnessChallenge[];
   weeklyStats: FitnessStats;
   todayStats: FitnessStats;
   monthlyStats: FitnessStats;

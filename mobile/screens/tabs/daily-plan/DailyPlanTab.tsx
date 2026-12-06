@@ -114,6 +114,7 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
     if (!movingWorkout) return;
     const pad = (n: number) => String(n).padStart(2, "0");
     const iso = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    console.log("Moving workout", { workoutId: movingWorkout._id, iso });
     try {
       await moveWorkout(movingWorkout._id, iso);
       Toast.show({ type: "success", text1: "Séance déplacée" });
@@ -137,10 +138,8 @@ export const DailyPlanTab: React.FC<DailyPlanTabProps> = React.memo(({
 
   return (
     <View className="flex-1">
-      {/* Day selector */}
       <DaySelector selectedDate={selectedDate} onDateSelect={setSelectedDate} />
 
-      {/* Day title */}
       <View className="px-4 pb-2">
         <Text
           className="text-lg font-bold"

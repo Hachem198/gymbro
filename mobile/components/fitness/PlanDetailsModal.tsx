@@ -1,15 +1,22 @@
-import React, { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Modal, View, Text, TouchableOpacity, Alert } from "react-native";
 import X from "lucide-react-native/dist/esm/icons/x";
 import Trash2 from "lucide-react-native/dist/esm/icons/trash-2";
+import RefreshCw from "lucide-react-native/dist/esm/icons/refresh-cw";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
 import type { GymbroPlan } from "@/lib/types/fitness";
 import { PlanOverviewTab } from "./PlanOverviewTab";
 import { PlanExercisesTab } from "./PlanExercisesTab";
+import { RegeneratePlanSheet } from "./RegeneratePlanSheet";
+import { isPlanActive } from "../../lib/planRegeneration";
+import { useGymbroContext } from "../../contexts/fitness-context";
 // MVP: nutrition hidden
 // import { PlanNutritionTab } from "./PlanNutritionTab";
-import { SafeAreaView } from "react-native-safe-area-context";
+import {
+  initialWindowMetrics,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import { useFitnessStore } from "../../lib/fitness-store";
 import { showSuccessToast } from "@/lib/toast";
 
@@ -28,13 +35,27 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
 }) => {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const insets = useSafeAreaInsets();
+  const topInset = insets.top || initialWindowMetrics?.insets.top || 0;
+  const bottomInset = insets.bottom || initialWindowMetrics?.insets.bottom || 0;
   const [activeTab, setActiveTab] = useState<"overview" | "exercises">(
     "overview",
   );
   // MVP: nutrition tab hidden ("nutrition")
   const [isDeleting, setIsDeleting] = useState(false);
   const deletePlan = useFitnessStore((state) => state.deletePlan);
+  const [isRegenerateOpen, setIsRegenerateOpen] = useState(false);
+  const { isGeneratingPlan } = useGymbroContext();
 
+
+  useEffect(() => {
+    if (!visible || !plan) return;
+    console.log("Plan details sheet opened", {
+      planId: plan._id,
+      topInset,
+      bottomInset,
+    });
+  }, [visible, plan, topInset, bottomInset]);
 
   if (!plan) return null;
 
@@ -97,10 +118,14 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
       transparent
       onRequestClose={onClose}
     >
-      <SafeAreaView
+      <View
         className="flex-1"
-        style={{ backgroundColor: colors.gymbro.background }}
-        edges={["top", "bottom"]}
+        style={{
+          flex: 1,
+          backgroundColor: colors.gymbro.background,
+          paddingTop: topInset,
+          paddingBottom: bottomInset,
+        }}
       >
         {/* Header */}
         <View
@@ -230,21 +255,54 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
 
         {/* Bottom sticky action */}
         <View
-          className="px-6 pb-4 pt-2"
+          className="flex-row gap-3 px-6 pb-4 pt-2"
           style={{
             backgroundColor: colors.gymbro.background,
             borderTopWidth: 1,
             borderTopColor: colors.gymbro.border,
           }}
         >
+          {isPlanActive(plan) && (
+            <TouchableOpacity
+              className="flex-1 flex-row items-center justify-center rounded-2xl py-4"
+              style={{
+                backgroundColor: colors.gymbro.primary,
+                opacity: isGeneratingPlan ? 0.7 : 1,
+              }}
+              onPress={() => {
+                console.log("Regenerate requested", plan._id);
+                setIsRegenerateOpen(true);
+              }}
+              disabled={isGeneratingPlan || isDeleting}
+              activeOpacity={0.85}
+              accessible
+              accessibilityRole="button"
+              accessibilityLabel={t(
+                "gymbro.plans.regenerate.action",
+                "Regenerate",
+              )}
+            >
+              <RefreshCw
+                size={18}
+                color={colors.gymbro.primaryForeground}
+                style={{ marginRight: 10 }}
+              />
+              <Text
+                className="text-base font-semibold"
+                style={{ color: colors.gymbro.primaryForeground }}
+              >
+                {t("gymbro.plans.regenerate.action", "Regenerate")}
+              </Text>
+            </TouchableOpacity>
+          )}
           <TouchableOpacity
-            className="flex-row items-center justify-center rounded-2xl py-4"
+            className="flex-1 flex-row items-center justify-center rounded-2xl py-4"
             style={{
               backgroundColor: colors.gymbro.destructive,
               opacity: isDeleting ? 0.7 : 1,
             }}
             onPress={handleDeletePlan}
-            disabled={isDeleting}
+            disabled={isDeleting || isGeneratingPlan}
             activeOpacity={0.85}
             accessible
             accessibilityRole="button"
@@ -263,7 +321,19 @@ export const PlanDetailsModal: React.FC<PlanDetailsModalProps> = ({
             </Text>
           </TouchableOpacity>
         </View>
-      </SafeAreaView>
+      </View>
+
+      {isRegenerateOpen && (
+        <RegeneratePlanSheet
+          visible
+          plan={plan}
+          onClose={() => setIsRegenerateOpen(false)}
+          onRegenerated={() => {
+            setIsRegenerateOpen(false);
+            onClose();
+          }}
+        />
+      )}
     </Modal>
   );
 };

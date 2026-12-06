@@ -46,6 +46,23 @@ export const planRequestSchema = z.object({
 
 export type PlanRequest = z.infer<typeof planRequestSchema>;
 
+export type PlanSpec = Omit<PlanRequest, "durationInWeeks"> & {
+  durationInWeeks: number;
+};
+
+export const regenerateRequestSchema = z.object({
+  durationInWeeks: z
+    .number("Duration must be a number")
+    .int("Duration must be a whole number")
+    .min(1, "Duration must be at least 1 week")
+    .max(24, "Duration must be at most 24 weeks"),
+  goal: z.enum(Goal, "Invalid goal").optional(),
+  level: z.enum(Level, "Invalid level").optional(),
+  startDate: dateString,
+});
+
+export type RegenerateRequest = z.infer<typeof regenerateRequestSchema>;
+
 const workoutTypes = ["strength", "cardio"] as const;
 
 export const exerciseItemSchema = z.object({

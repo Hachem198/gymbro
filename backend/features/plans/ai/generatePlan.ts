@@ -1,12 +1,12 @@
 import type { Profile } from "@gymbro/models";
 import { AppError } from "../../../utils/AppError";
 import { logger } from "../../../utils/logger";
-import type { PlanRequest, WeeklyPlan } from "../schemas";
+import type { PlanSpec, WeeklyPlan } from "../schemas";
 import { runOrchestrator } from "./agents/orchestrator";
 
 export async function generatePlan(
   profile: Profile,
-  request: PlanRequest,
+  request: PlanSpec,
 ): Promise<WeeklyPlan> {
   logger.info(
     `plan generation attempt 1 goal ${request.goal} sessions ${request.sessionsPerWeek}`,

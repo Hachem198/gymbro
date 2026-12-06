@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { View, Text, ScrollView, RefreshControl } from "react-native";
 import Flame from "lucide-react-native/dist/esm/icons/flame";
 import TrendingUp from "lucide-react-native/dist/esm/icons/trending-up";
@@ -8,7 +8,7 @@ import Activity from "lucide-react-native/dist/esm/icons/activity";
 import Heart from "lucide-react-native/dist/esm/icons/heart";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { useTranslation } from "react-i18next";
-import { useFitnessStore, statsForPeriod } from "../../../lib/fitness-store";
+import { useFitnessStore, statsForPeriodWithPlans } from "../../../lib/fitness-store";
 import { PeriodSelector, type PeriodType } from "./PeriodSelector";
 import { StatsCard } from "./StatsCard";
 import { WorkoutsList } from "./WorkoutsList";
@@ -20,11 +20,24 @@ export const StatsTab: React.FC = React.memo(() => {
   const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 
   const loggedWorkouts = useFitnessStore((state) => state.loggedWorkouts);
-  const statsData = statsForPeriod(
-    loggedWorkouts,
-    selectedPeriod,
-    selectedDate.getTime(),
-  );
+  const planWorkouts = useFitnessStore((state) => state.planWorkouts);
+  const profile = useFitnessStore((state) => state.profile);
+  const statsData = useMemo(() => {
+    const anthropo = profile
+      ? {
+          heightCm: profile.heightCm,
+          weightKg: profile.weightKg,
+          gender: profile.gender === "female" ? ("female" as const) : ("male" as const),
+        }
+      : undefined;
+    return statsForPeriodWithPlans(
+      loggedWorkouts,
+      planWorkouts,
+      selectedPeriod,
+      selectedDate.getTime(),
+      anthropo,
+    );
+  }, [loggedWorkouts, planWorkouts, profile, selectedPeriod, selectedDate]);
 
   const isLoading = false;
   const stats = statsData?.stats;
@@ -166,16 +179,18 @@ export const StatsTab: React.FC = React.memo(() => {
                 value={Math.round(stats?.steps || 0).toLocaleString()}
                 iconColor="#F59E0B"
               />
-              <StatsCard
-                icon={Heart}
-                label={t(
-                  "gymbro.stats.metrics.avgHeartRate",
-                  "Avg Heart Rate",
-                )}
-                value={Math.round(stats?.heartRateAvg || 0)}
-                unit={unitBpm}
-                iconColor="#EC4899"
-              />
+              {(stats?.heartRateAvg ?? 0) > 0 && (
+                <StatsCard
+                  icon={Heart}
+                  label={t(
+                    "gymbro.stats.metrics.avgHeartRate",
+                    "Avg Heart Rate",
+                  )}
+                  value={Math.round(stats?.heartRateAvg || 0)}
+                  unit={unitBpm}
+                  iconColor="#EC4899"
+                />
+              )}
             </View>
 
               {/* Average Speed and Pace */}

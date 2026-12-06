@@ -12,11 +12,8 @@ import { useThemeColors } from "@/contexts/ThemeContext";
 import { useGymbroContext } from "../../contexts/fitness-context";
 import { WeekSummaryCard } from "../../components/fitness/WeekSummaryCard";
 import { StreakCard } from "../../components/fitness/StreakCard";
-import { StatsSummaryCard } from "../../components/fitness/StatsSummaryCard";
-import { GoalsCard } from "../../components/fitness/GoalsCard";
 import {
   StatCard,
-  ChallengeProgress,
   UpcomingWorkout,
   // MVP: nutrition hidden
   // SuggestedMeal,
@@ -40,11 +37,6 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
     } = useGymbroContext();
     const todayStats = statsWithChallenges?.todayStats;
     const weeklyStats = statsWithChallenges?.weeklyStats;
-    const challenges = statsWithChallenges?.challenges || [];
-    const activeChallenges = challenges.filter((challenge) => challenge.active);
-    const completedChallenges = activeChallenges.filter(
-      (challenge) => challenge.isCompleted,
-    );
 
     // Format upcoming workouts for display
     const formattedUpcomingWorkouts = useMemo(() => {
@@ -58,11 +50,6 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
         exercisesCount: workout.exercisesIds.length,
       }));
     }, [upcomingWorkouts]);
-
-    const challengeLabel = t(
-      "gymbro.challenge.challengeLabel",
-      "Challenge",
-    );
 
     const onRefresh = (): void => {
       console.log("Overview refresh skipped; data is local");
@@ -117,8 +104,6 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
             {/* Week, streak and stats (US11, US15, US16) */}
           <WeekSummaryCard />
           <StreakCard />
-          <StatsSummaryCard />
-          <GoalsCard />
 
           {/* Today's Stats */}
           <View className="mb-6">
@@ -180,69 +165,6 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
               />
             </View>
           </View>
-
-          {/* Active Challenges */}
-          {activeChallenges.length > 0 && (
-            <View className="mb-6">
-              <View className="mb-4 flex-row items-center justify-between">
-                <Text
-                  className="text-xl font-semibold"
-                  style={{ color: colors.gymbro.foreground }}
-                >
-                  {t(
-                    "gymbro.overview.activeChallenges",
-                    "Active Challenges",
-                  )}
-                </Text>
-                <Text
-                  className="text-sm"
-                  style={{ color: colors.gymbro.mutedForeground }}
-                >
-                  {t(
-                    "gymbro.overview.challengesCompleted",
-                    "{{completed}}/{{total}} completed",
-                    {
-                      completed: completedChallenges.length,
-                      total: activeChallenges.length,
-                    },
-                  )}
-                </Text>
-              </View>
-              {activeChallenges.slice(0, 2).map((challenge) => {
-                const defaultTypeLabel = challenge.type
-                  .replace(/([A-Z])/g, " $1")
-                  .replace(/_/g, " ")
-                  .trim()
-                  .split(/\s+/)
-                  .map(
-                    (word) =>
-                      word.charAt(0).toUpperCase() +
-                      word.slice(1).toLowerCase(),
-                  )
-                  .join(" ");
-                const defaultTitle = `${defaultTypeLabel} ${challengeLabel}`;
-
-                return (
-                  <ChallengeProgress
-                    key={challenge._id}
-                    title={t(
-                      `gymbro.challenge.types.${challenge.type}`,
-                      defaultTitle,
-                    )}
-                    current={challenge.current || 0}
-                    target={challenge.targetNumber}
-                    period={challenge.period}
-                    isCompleted={challenge.isCompleted}
-                    onPress={() => {
-                      console.log(
-                        "Challenges tab is hidden; navigation skipped",
-                      );
-                    }}
-                  />
-                );
-              })}
-            </View>
-          )}
 
           {/* Upcoming Workouts */}
           {formattedUpcomingWorkouts.length > 0 && (
@@ -312,9 +234,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = React.memo(
           */}
 
           {/* Empty State */}
-          {!todayStats &&
-            !activeChallenges.length &&
-            !formattedUpcomingWorkouts.length && (
+          {!todayStats && !formattedUpcomingWorkouts.length && (
               <View className="flex-1 items-center justify-center py-12">
                 <Calendar
                   size={48}

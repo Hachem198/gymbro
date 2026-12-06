@@ -4,6 +4,7 @@ import type { ScheduledWorkoutDetail } from "@gymbro/models";
 import { useThemeColors } from "@/contexts/ThemeContext";
 import { showErrorToast, showSuccessToast } from "@/lib/toast";
 import { api } from "../../../lib/api";
+import { useObjectivesStore } from "../../../lib/objectives-store";
 
 type Row = { reps: string; weight: string };
 
@@ -78,6 +79,7 @@ export function ExerciseLogCard({
         method: "PUT",
         body: { sets },
       });
+      void useObjectivesStore.getState().load({ silent: true });
       showSuccessToast("Enregistré", "Tes séries ont été sauvegardées.");
     } catch (error) {
       console.error("Save exercise log failed", error);

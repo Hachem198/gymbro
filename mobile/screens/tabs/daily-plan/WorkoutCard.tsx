@@ -77,6 +77,7 @@ const WorkoutHeader: React.FC<{
   colors: ReturnType<typeof useThemeColors>;
   showWarning: boolean;
   warningLabel: string;
+  contentPaddingRight?: number;
 }> = ({
   planName,
   planLabel,
@@ -86,10 +87,14 @@ const WorkoutHeader: React.FC<{
   colors,
   showWarning,
   warningLabel,
+  contentPaddingRight = 0,
 }) => (
   <View className="mb-4">
     {planName ? (
-      <View className="mb-2">
+      <View
+        className="mb-2"
+        style={contentPaddingRight ? { paddingRight: contentPaddingRight } : undefined}
+      >
         <Text
           className="text-[11px] font-semibold uppercase tracking-wide"
           style={{ color: colors.gymbro.mutedForeground }}
@@ -106,7 +111,14 @@ const WorkoutHeader: React.FC<{
       </View>
     ) : null}
 
-    <View className="flex-row items-center gap-2">
+    <View
+      className="flex-row items-center gap-2"
+      style={
+        !planName && contentPaddingRight
+          ? { paddingRight: contentPaddingRight }
+          : undefined
+      }
+    >
       <TypeIcon size={20} color={colors.gymbro.primary} />
       <Text
         className="flex-1 text-lg font-semibold capitalize"
@@ -478,16 +490,18 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
   };
 
   return (
-    <View className="mb-6">
+    <View
+      className="mb-6 rounded-3xl"
+      style={{
+        backgroundColor: colors.gymbro.card,
+        borderColor: hasOverdueExercises
+          ? colors.warning
+          : colors.gymbro.border,
+        borderWidth: 0,
+      }}
+    >
       <TouchableOpacity
-        className="flex-1 rounded-3xl p-4"
-        style={{
-          backgroundColor: colors.gymbro.card,
-          borderColor: hasOverdueExercises
-            ? colors.warning
-            : colors.gymbro.border,
-          borderWidth: 0,
-        }}
+        className="flex-1 p-4"
         onPress={handleCardPress}
         activeOpacity={0.85}
       >
@@ -504,6 +518,9 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
           colors={colors}
           showWarning={hasOverdueExercises}
           warningLabel={warningLabel}
+          contentPaddingRight={
+            onMovePress && !workout.completed ? 156 : 0
+          }
         />
 
         <WorkoutProgress
@@ -528,20 +545,24 @@ export const WorkoutCard: React.FC<WorkoutCardProps> = ({
           label={notesLabel}
           colors={colors}
         />
-            </TouchableOpacity>
+      </TouchableOpacity>
 
       {onMovePress && !workout.completed ? (
         <TouchableOpacity
-          className="mt-2 items-center rounded-full px-4 py-2"
-          style={{ backgroundColor: colors.gymbro.muted }}
+          className="absolute right-3 top-3 rounded-full px-3 py-1.5"
+          style={{ backgroundColor: colors.gymbro.primary, zIndex: 2 }}
           onPress={() => {
+            console.log("Move session pressed", {
+              workoutId: workout._id,
+              workoutName: workout.name,
+            });
             triggerHapticSoft();
             onMovePress();
           }}
           activeOpacity={0.8}
         >
           <Text
-            className="text-sm font-semibold"
+            className="text-xs font-semibold"
             style={{ color: colors.gymbro.foreground }}
           >
             Déplacer la séance
